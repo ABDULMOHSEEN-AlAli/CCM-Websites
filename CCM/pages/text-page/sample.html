@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ccm-live-url" content="https://ccm.kfupm.edu.sa/it-services/remote-login-and-vpn/ssh">
+  <title>Sample Text Page: All Parts (CCM preview)</title>
+  <!-- The live site's theme, as on the real page (its header, side menu and footer use it). -->
+  <link rel="stylesheet" href="https://ccm.kfupm.edu.sa/ResourcePackages/CCM/assets/dist/css/main.min.css?package=CCM">
+  <link rel="stylesheet" href="https://ccm.kfupm.edu.sa/ResourcePackages/CCM/assets/dist/css/all-style.min.css?package=CCM">
+  <link rel="stylesheet" href="https://ccm.kfupm.edu.sa/ResourcePackages/CCM/assets/dist/css/custom-ccm.css?package=CCM">
+  <!-- Shared design system: one stylesheet for all five sites. -->
+  <link rel="stylesheet" href="../../../design-system/ccm.css">
+  <!-- Preview only, never uploaded: the bar with the option picker, and the live header, side menu and footer around the design. -->
+  <link rel="stylesheet" href="../../../design-system/preview.css">
+  <script src="live-frame.js" defer></script>
+  <script src="../../../design-system/preview.js" defer></script>
+  <script src="choices.js"></script>
+  <style>
+    /* The option picker in the preview bar (preview only) */
+    .tx-picker { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: .35rem; }
+    .tx-picker label { display: inline-flex; align-items: center; gap: .35rem; font-size: .85em; }
+    .tx-picker select { padding: .1rem .3rem; border: 1px solid #C9A24A; border-radius: 6px; background: #FFFFFF; font: inherit; }
+  </style>
+</head>
+<body>
+  <nav class="preview-bar" aria-label="Sample page">
+    <a href="index.html">&larr; All parts</a>
+    <span><strong>Sample text page.</strong> Real CCM text from several IT pages, shortened, to show every part together. It follows the choices you made on the parts page; switch any option here too.</span>
+    <div class="tx-picker" id="picker"></div>
+  </nav>
+
+  <div class="ccm-scope">
+    <!-- SITEFINITY:START (everything down to SITEFINITY:END is what gets uploaded; a Content block is fine: <details> works there) -->
+    <!-- The ccm-tx-* classes on the wrapper pick one option per part while we choose;
+         after the choice they go away and the chosen look becomes the default. -->
+    <div class="ccm-section">
+      <div class="ccm-prose ccm-tx-head-1 ccm-tx-list-1 ccm-tx-steps-1 ccm-tx-shot-1 ccm-tx-note-1 ccm-tx-table-1 ccm-tx-files-1 ccm-tx-faq-1 ccm-tx-help-1">
+        <p class="ccm-lead">Use SSH to run command-line sessions on the CCM Unix machines from your PC. You get the same home directory and programs on every machine.</p>
+
+        <h2>Connect from Inside KFUPM</h2>
+        <p>You need an SSH client such as PuTTY, your CCM Unix account, and the machine's name.</p>
+        <ol class="ccm-steps">
+          <li><strong>Download PuTTY</strong><p>PuTTY is the most popular SSH client. <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">Download PuTTY</a> and open it.</p></li>
+          <li><strong>Enter the Machine Name</strong><p>In Host Name, type the machine's name, for example <code>remote1.ccse.kfupm.edu.sa</code>. Choose SSH and click Open.</p>
+            <figure class="ccm-shot">
+              <img src="https://ccm.kfupm.edu.sa/images/default-source/ccm---it-services/remote_login_-_vpn_ssh_1.png?sfvrsn=325039c2_1" width="454" height="438" alt="The PuTTY window, with the Host Name field and the SSH option">
+              <figcaption>PuTTY: type the machine's name in Host Name, choose SSH, then click Open.</figcaption>
+            </figure>
+          </li>
+          <li><strong>Log In</strong><p>Enter your CCM Unix username and password. You then see the command prompt.</p></li>
+        </ol>
+
+        <h3>From Outside KFUPM</h3>
+        <p>You can reach your CCM Unix account from anywhere through <code>remote1.ccse.kfupm.edu.sa</code>.</p>
+        <div class="ccm-note"><p><strong>Note:</strong> From outside KFUPM, connect through the KFUPM VPN first, then follow the steps above.</p></div>
+
+        <h2>Present Without Cables</h2>
+        <p>The LiteShow 3 adapter lets you present on any projector or screen without cables:</p>
+        <ul>
+          <li>No cables, so presentations start sooner</li>
+          <li>Smooth video playback</li>
+          <li>Guests connect with the LiteShow USB drive</li>
+          <li>Works with Windows, Mac, iOS and Android</li>
+        </ul>
+        <h3>Manuals and Software</h3>
+        <ul class="ccm-files">
+          <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/liteshow3-manual.pdf?sfvrsn=8a9c040e_1"><span class="ccm-files__name">LiteShow 3 Manual</span> <span class="ccm-files__type">PDF</span></a></li>
+          <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/liteshow3-software-guides.rar?sfvrsn=2e075489_1&amp;download=true"><span class="ccm-files__name">LiteShow 3 Software and Guides</span> <span class="ccm-files__type">RAR</span></a></li>
+          <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/smartscreen---userinstructions-a4-portrait-1c-v3.pdf?sfvrsn=2275527c_1"><span class="ccm-files__name">Smart Screen User Manual</span> <span class="ccm-files__type">PDF</span></a></li>
+          <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/interact_for_windows_v7-5-611dc44b2e0-9646-4923-a42c-416e56a524bd.rar?sfvrsn=8a2cd410_1&amp;download=true"><span class="ccm-files__name">Interact for Windows 7.5</span> <span class="ccm-files__type">RAR</span></a></li>
+        </ul>
+
+        <h2>PC Labs in CCM</h2>
+        <p>CCM has PC labs for teaching, projects and research. Some of them:</p>
+        <div class="ccm-table">
+          <table>
+            <thead><tr><th scope="col">Lab</th><th scope="col">Location</th><th scope="col">Purpose</th><th scope="col">Seats</th></tr></thead>
+            <tbody>
+              <tr><td>Database and Data Warehousing Lab</td><td>22-334</td><td>Teaching and general purpose</td><td>28</td></tr>
+              <tr><td>Senior Projects Lab</td><td>22-343</td><td>General purpose and research</td><td>18</td></tr>
+              <tr><td>General Purpose PC Lab</td><td>23-070</td><td>Teaching and general purpose</td><td>31</td></tr>
+              <tr><td>Software Engineering Graduate Lab</td><td>22-228</td><td>Software engineering</td><td>10</td></tr>
+              <tr><td>Competition Lab</td><td>22-222</td><td>Competitions</td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ccm-note ccm-note--warn"><p><strong>Important:</strong> After you send a print job, sign in at the printer to release it.</p></div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="ccm-faq">
+          <details open><summary>Where can I get basic and academic software?</summary><div><p>From the CCM software repository. <a href="https://ccm.kfupm.edu.sa/it-services/software">See Software</a>.</p></div></details>
+          <details><summary>Can graduate students get a virtual machine for research?</summary><div><p>Yes. Email CCM IT with your details, purpose and requirements. If the resources allow, you get a virtual machine.</p></div></details>
+          <details><summary>Is there printing for students and faculty in CCM?</summary><div><p>Yes, for both faculty and students of CCM. <a href="https://ccm.kfupm.edu.sa/it-services/printing">See Printing</a>.</p></div></details>
+          <details><summary>What is the monthly print quota?</summary><div><p>Undergraduate students: 50 pages a month. Graduate students: 100 pages a month.</p></div></details>
+        </div>
+
+        <aside class="ccm-help" aria-label="Help"><p><strong>Need help?</strong> CCM IT can help with accounts, printing, software and remote access.</p><a class="ccm-help__link" href="https://ccm.kfupm.edu.sa/it-services/contacts-for-services">Contacts for services</a></aside>
+      </div>
+    </div>
+    <!-- SITEFINITY:END -->
+  </div>
+
+<script>
+// Preview only: apply the choices (from the link, else from this browser) and
+// let the reader switch any option here; the parts page sees the same choices.
+(() => {
+  const { PARTS, load, save, fromHash, pick, hash, apply } = window.CCM_TX;
+  const s = load();
+  const linked = fromHash();
+  if (Object.keys(linked).length) { s.picks = { ...s.picks, ...linked }; save(s); }
+  const prose = document.querySelector('.ccm-scope .ccm-prose');
+  const picker = document.getElementById('picker');
+  picker.innerHTML = PARTS.map((p) => `<label>${p.name}<select data-part="${p.id}">${p.options.map((o, k) =>
+    `<option value="${k + 1}">${k + 1} ${o.name}${o.wow ? ' (WOW)' : ''}</option>`).join('')}</select></label>`).join('');
+  function render() {
+    apply(prose, s);
+    picker.querySelectorAll('select').forEach((sel) => { sel.value = String(pick(s, { id: sel.dataset.part })); });
+    history.replaceState(null, '', hash(s));
+  }
+  picker.addEventListener('change', (e) => {
+    const sel = e.target.closest('select');
+    if (!sel) return;
+    s.picks[sel.dataset.part] = Number(sel.value);
+    save(s);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

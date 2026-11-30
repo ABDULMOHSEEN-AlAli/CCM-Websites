@@ -35,15 +35,16 @@ export function splitAtContent(html) {
 
 // Split the page around everything between the site header and the footer,
 // for a whole-page design (a new home page). The header is the template's
-// last "CustomNav" <nav> (the main menu); the footer is the first <footer>.
+// last "CustomNav" <nav> (the main menu; the department sites' template calls
+// it "Nav"); the footer is the first <footer>.
 //   before  = the header
 //   content = everything between header and footer (replaced by the design)
 //   after   = the footer and the rest
 export function splitAtMain(html) {
   const footer = html.search(/<footer\b/i);
   if (footer < 0) throw new Error('no <footer> on the page');
-  const navs = [...html.slice(0, footer).matchAll(/<nav\b[^>]*data-sf-element="CustomNav"[^>]*>/gi)];
-  if (!navs.length) throw new Error('no header (CustomNav) found');
+  const navs = [...html.slice(0, footer).matchAll(/<nav\b[^>]*data-sf-element="(?:Custom)?Nav"[^>]*>/gi)];
+  if (!navs.length) throw new Error('no header (CustomNav or Nav) found');
   const start = navs[navs.length - 1].index;
   // The main menu leaves a <div> open, so find its end by counting tags like a browser.
   const masked = html.replace(/<(script|style)\b[\s\S]*?<\/(script|style)\s*>|<!--[\s\S]*?-->/gi, (m) => ' '.repeat(m.length));

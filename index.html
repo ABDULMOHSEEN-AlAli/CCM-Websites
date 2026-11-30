@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCM Website: Design Options</title>
+  <!-- PREVIEW ONLY: the start page for teammates. Never uploaded. -->
+  <!-- Every link opens in a new tab, so this start page stays open. -->
+  <base target="_blank">
+  <link rel="stylesheet" href="design-system/ccm.css">
+  <style>
+    body { margin: 0; background: var(--ccm-surface-soft); }
+    .hp { max-width: 1120px; margin-inline: auto; padding: var(--ccm-space-10) var(--ccm-page-margin) var(--ccm-space-12); }
+    .hp h1 { margin: 0; font: 700 var(--ccm-text-h1)/1.15 var(--ccm-font-display); color: var(--ccm-turquoise); }
+    .hp-lead { max-width: 62ch; margin: var(--ccm-space-3) 0 var(--ccm-space-8); color: var(--ccm-text-muted); }
+    .hp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--ccm-space-5); margin: 0; padding: 0; list-style: none; }
+    .hp-card { display: flex; flex-direction: column; gap: var(--ccm-space-3); padding: var(--ccm-space-6); border: 1px solid var(--ccm-line); border-radius: var(--ccm-radius-lg); background: var(--ccm-surface); }
+    .hp-card h2 { margin: 0; font: 700 var(--ccm-text-h4)/1.25 var(--ccm-font-display); color: var(--ccm-text); }
+    .hp-round { margin: 0; font-size: var(--ccm-text-xs); font-weight: 600; letter-spacing: var(--ccm-tracking-caps); text-transform: uppercase; color: var(--ccm-link); }
+    .hp-list { margin: 0; padding: 0; list-style: none; font-size: var(--ccm-text-sm); }
+    .hp-list li { padding: var(--ccm-space-1) 0; border-top: 1px solid var(--ccm-line); color: var(--ccm-text); }
+    .hp-list b { color: var(--ccm-turquoise-d1); }
+    .hp-more { display: inline-block; margin-left: var(--ccm-space-1); padding: 0 var(--ccm-space-2); border-radius: var(--ccm-radius-pill); background: #B3261E; color: #FFFFFF; font-size: var(--ccm-text-xs); font-weight: 700; white-space: nowrap; }
+    .hp-card .ccm-actions { margin-top: auto; padding-top: var(--ccm-space-2); }
+  </style>
+</head>
+<body>
+  <div class="ccm-scope">
+    <main class="hp">
+      <h1>CCM Website</h1>
+      <p class="hp-lead">The redesign options for each page. Open a page and use <strong>Next</strong> and <strong>Previous</strong> at the top to flip through its options. A red badge means the page has <strong>more versions inside it</strong>: try the buttons at the top before moving on. To give feedback, use <strong>Compare and give feedback</strong>.</p>
+
+      <ul class="hp-grid">
+        <li class="hp-card">
+          <p class="hp-round">Round 6</p>
+          <h2>Home Page</h2>
+          <ul class="hp-list">
+            <li><b>Concept 1</b> Classic, made clear</li>
+            <li><b>Concept 3</b> Classic, with lines</li>
+            <li><b>Concept 4</b> Classic, compact</li>
+          </ul>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="CCM/pages/home/option-1-classic.html">Start</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="CCM/pages/home/index.html">Compare and give feedback</a>
+          </div>
+        </li>
+
+        <li class="hp-card">
+          <p class="hp-round">Round 3</p>
+          <h2>Dean &amp; Chairmen</h2>
+          <ul class="hp-list">
+            <li><b>Option 1A</b> Profile cards + pop-up</li>
+            <li><b>Option 1B</b> Profile cards, no pop-up</li>
+            <li><b>Option 2</b> Departments</li>
+            <li><b>Option 3</b> Portraits</li>
+          </ul>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="CCM/pages/dean-chairmen/option-1a-cards-popup.html">Start</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="CCM/pages/dean-chairmen/index.html">Compare and give feedback</a>
+          </div>
+        </li>
+
+        <li class="hp-card">
+          <p class="hp-round">Round 2</p>
+          <h2>Programs</h2>
+          <ul class="hp-list">
+            <li><b>Option 1B</b> Two columns</li>
+            <li><b>Option 2</b> Department cards</li>
+            <li><b>Option 3</b> Program tiles</li>
+          </ul>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="CCM/pages/programs/option-1b-two-columns-clear-headings.html">Start</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="CCM/pages/programs/index.html">Compare and give feedback</a>
+          </div>
+        </li>
+
+        <li class="hp-card">
+          <p class="hp-round">Round 6</p>
+          <h2>Research Groups</h2>
+          <ul class="hp-list">
+            <li><b>Option 1</b> Center cards</li>
+            <li><b>Option 5</b> Research map <span class="hp-more">3 colours inside</span></li>
+            <li><b>Option 6</b> Mosaic <span class="hp-more">5 colours inside</span></li>
+          </ul>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="CCM/pages/research-groups/option-1-center-cards.html">Start</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="CCM/pages/research-groups/index.html">Compare and give feedback</a>
+          </div>
+        </li>
+
+        <li class="hp-card">
+          <p class="hp-round">Round 1 · choices made</p>
+          <h2>Text Page</h2>
+          <ul class="hp-list">
+            <li><b>Parts sheet</b> 9 parts, 3 or 4 options each</li>
+            <li><b>Sample page</b> All the chosen parts together</li>
+          </ul>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="CCM/pages/text-page/index.html">Start</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="CCM/pages/text-page/sample.html#head=2&amp;list=1&amp;steps=2&amp;shot=2&amp;note=1&amp;table=3&amp;files=2&amp;faq=1&amp;help=1">Sample page</a>
+          </div>
+        </li>
+
+        <li class="hp-card">
+          <p class="hp-round">Round 5</p>
+          <h2>Person Profile</h2>
+          <ul class="hp-list">
+            <li><b>Option 1</b> Side card <span class="hp-more">3 number looks inside</span></li>
+            <li><b>Option 2</b> Header band <span class="hp-more">3 layouts, 2 button bars inside</span></li>
+            <li><b>Option 3</b> At a glance <span class="hp-more">3 layouts inside</span></li>
+            <li><b>Option 4</b> Spotlight (WOW) <span class="hp-more">3 layouts inside</span></li>
+          </ul>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="CCM/pages/person-profile/option-1-side-card.html">Start</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="CCM/pages/person-profile/index.html">Compare and give feedback</a>
+          </div>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # CCM Websites
 
-The redesign of the KFUPM College of Computing and Mathematics website (https://ccm.kfupm.edu.sa) and its department websites (ICS, COE, MATH and ISE), with one shared design system.
+The redesign of the KFUPM College of Computing and Mathematics website (https://ccm.kfupm.edu.sa) and its department websites (ICS, ISE, COE and MATH), with one shared design system.
 
 **Start here: [docs/README.md](docs/README.md)**: what the system is, how to use it, and how to put pages into Sitefinity.
 

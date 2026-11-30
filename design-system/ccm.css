@@ -40,3 +40,10 @@
 /* Research page: KFUPM research centers and the CCM faculty affiliated with them
    (CCM/pages/research-groups). */
 @import url("components/research.css");
+/* Text page parts: round 1 options, one class per choice on the .ccm-prose
+   wrapper (CCM/pages/text-page). When chosen, the choice becomes the default
+   and the other options are deleted. */
+@import url("components/text.css");
+/* Person profile page: round 1 options, one class on the article
+   (CCM/pages/person-profile). When one is chosen, delete the others' rules. */
+@import url("components/person.css");

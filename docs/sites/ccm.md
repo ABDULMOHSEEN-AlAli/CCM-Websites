@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Dean & Chairmen | `/peoples/dean-chairmen` | Round 3: 4 design options. Waiting for a choice. | [CCM/pages/dean-chairmen/](../../CCM/pages/dean-chairmen/): open `index.html` |
 | Research Groups | `/research/research-groups` | Round 6: three options (research map, mosaic, center cards); the map and the mosaic have colour looks to choose from in the preview. The mosaic shows the totals, then equal tiles. Names confirmed: 13 centers, 119 affiliated faculty (133 center entries), none to check. | [CCM/pages/research-groups/](../../CCM/pages/research-groups/): open `index.html` |
-| Programs | `/academics/programs` | Round 2: option 1 (first choice), 1B (clearer headings), 2 (cards) and 3 (tiles); departments in the order ICS, ISE, COE, MATH. Waiting for a choice. | [CCM/pages/programs/](../../CCM/pages/programs/): open `index.html` |
+| Programs | `/academics/programs` | Three options: 1B (two columns with clear headings; option 1 removed on 2026-11-23), 2 (cards) and 3 (tiles); departments in the order ICS, ISE, COE, MATH. Waiting for a choice. | [CCM/pages/programs/](../../CCM/pages/programs/): open `index.html` |
 | Home page | `/` | Round 6: concepts 1 ("good"), 3 (lines) and 4 (compact), all with the same hero photo and no FAST Matrix. To be presented to the Dr., who chooses and mixes. Option 1 of round 4 was tested on the hidden draft *Home TEST* (2026-11-22): works. | [CCM/pages/home/](../../CCM/pages/home/): open `index.html` |
 | Sitefinity test (hidden, never published) | `/peoples/sitefinity-test` | Done 2026-11-21 | [Sitefinity test results](../reference/sitefinity-test-results-ccm.md) |
 

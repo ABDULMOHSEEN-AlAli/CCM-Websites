@@ -18,6 +18,20 @@ The list of types, their pages, their status and the order of work is in [`desig
 
 **Not re-opened for each page:** colours, fonts, sizes, spacing, the header and footer, and designs that were already approved. To change an approved design, we change it in `design-system/`, so every page changes together.
 
+## One department first, then the others
+We design on one department (CCM first) and then apply the same designs to the other departments. A test on 23 November 2026 showed this works: the CCM options were applied to 8 ICS, COE and MATH pages, picked by random draw and as the hardest cases, and all 8 fit once the text was rewritten.
+
+What to expect when we move to the next department:
+- **The text is the real work.** Long texts are rewritten shorter to fit the design, keeping every fact. Some pages need their content reorganised; for example, MATH's 20 research topics would be grouped under its 6 research areas, which MATH must agree to.
+- **Small fixes, kept aside until then.** The test found five small fixes for the shared design. They are not made yet:
+  1. Numbers fill their row for any count from 3 to 6 (department homes have 4).
+  2. The research map takes any number of circles (it is built for exactly 13), with sizes that still differ at small numbers.
+  3. A short description line under a link (program lists), plus a small text-link line and a source note under numbers (home).
+  4. A row of 5 cards (facilities).
+  5. A page width for pages without a side menu (MATH builds some pages that way).
+- **Department homes use a different page template** from CCM, with fixed slots ("Add Banner Here", "Add Statistics Here", "Add News Here" …). On ICS they line up with the CCM home's bands. The CCM "Our Departments" band has no department version: use it for facilities or a short "about".
+- **Colours:** our turquoise sits next to the departments' green header and footer. It looks acceptable but mixed.
+
 ## Reviewing on a compare page
 1. Open `<SITE>/pages/<page>/index.html`, for example [`CCM/pages/home/index.html`](../CCM/pages/home/index.html).
 2. Open each option. Make the window narrow to see the phone layout.

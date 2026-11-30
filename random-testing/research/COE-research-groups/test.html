@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ccm-live-url" content="https://coe.kfupm.edu.sa/research/research-groups">
+  <title>Test: Research map on COE Research Groups</title>
+
+  <!-- The live COE site's theme (its header, side menu and footer use it). -->
+  <link href="https://coe.kfupm.edu.sa/ResourcePackages/COE/assets/dist/css/main.min.css?package=COE" rel="stylesheet" type="text/css">
+  <link href="https://coe.kfupm.edu.sa/ResourcePackages/COE/assets/dist/css/all-style.min.css?package=COE" rel="stylesheet" type="text/css">
+  <link href="https://coe.kfupm.edu.sa/ResourcePackages/COE/assets/dist/css/custom-physics.css?package=COE" rel="stylesheet" type="text/css">
+
+  <link rel="stylesheet" href="../../../design-system/ccm.css">
+  <link rel="stylesheet" href="../../../design-system/preview.css">
+  <script src="live-frame.js" defer></script>
+  <script src="../../../design-system/preview.js" defer></script>
+</head>
+<body>
+  <nav class="preview-bar" aria-label="Test pages">
+    <a href="../../index.html">&larr; All tests</a>
+    <span>TEST v2 (content reorganised, small fixes): Research map (option 5, light) applied to COE Research Groups. Picked by random draw.</span>
+  </nav>
+
+  <div class="ccm-scope">
+    <!-- SITEFINITY:START -->
+    <!-- rt- additions (gaps: the ring is built for 13 circles, this page has 3; and its height is too tall for 3). Delete when the design supports any number. -->
+    <style>
+      @supports (top: calc(1px * sin(1deg))) and (width: hypot(1px, 1px)) {
+        @container (min-width: 720px) {
+          .rt-ring3 .ccm-rmap__map { --rx: 30cqi; --ry: 22cqi; --cy: 27cqi; height: 50cqi; }
+          .rt-ring3 .ccm-rmap__node { --a: calc(var(--i) * 360deg / 3); }
+          .rt-ring3 .ccm-rmap__node:nth-child(3) > a {
+            flex-direction: row-reverse;
+            text-align: right;
+            translate: calc(var(--d) / 2 - 100%) -50%;
+          }
+        }
+      }
+    </style>
+    <section class="ccm-section ccm-rmap ccm-look-light rt-ring3" aria-labelledby="rmap-h">
+      <div class="ccm-rmap__intro">
+        <p class="ccm-rmap__eyebrow">Computer Engineering Department</p>
+        <h2 class="ccm-rmap__title" id="rmap-h">Our Faculty Across 3 Research Groups</h2>
+        <p class="ccm-rmap__text">16 faculty members are listed under the department’s three research groups. The bigger the circle, the more faculty listed in that group (7, 6 and 4; circle sizes show the order, not exact scale). Choose one to read about it.</p>
+      </div>
+      <div class="ccm-rmap__map">
+        <p class="ccm-rmap__hub"><span class="ccm-rmap__hub-num">16</span> <span class="ccm-rmap__hub-label">Listed COE Faculty</span></p>
+        <ol class="ccm-rmap__nodes">
+          <li class="ccm-rmap__node ccm-rmap__node--m"><a href="#group-computer-systems" aria-label="Computer Systems: 7 listed faculty"><span class="ccm-rmap__num">7</span> <span class="ccm-rmap__name">Computer Systems</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--s"><a href="#group-networking-security" aria-label="Networking And Security: 6 listed faculty"><span class="ccm-rmap__num">6</span> <span class="ccm-rmap__name">Networking And Security</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--xs"><a href="#group-applications" aria-label="Applications: 4 listed faculty"><span class="ccm-rmap__num">4</span> <span class="ccm-rmap__name">Applications</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ccm-section" aria-labelledby="groups-h">
+      <h2 class="ccm-section__title" id="groups-h">Research Groups</h2>
+      <ol class="ccm-center-list">
+        <li class="ccm-center-row" id="group-computer-systems">
+          <p class="ccm-center-row__num">7 <span class="ccm-sr-only">Listed faculty</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Computer Systems</h3>
+            <p class="ccm-center-row__desc">Computer architecture, digital design and testing, parallel and vector processors, embedded systems, VLSI and low-power design, and compilers.</p>
+            <p class="ccm-affil__dept"><strong>Associated Faculty</strong></p>
+            <ul class="ccm-affil__names">
+              <li><a href="http://www.ccse.kfupm.edu.sa/~sadiq">Dr. Sadiq Sait</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/COE/aimane/">Dr. Aiman El-Maleh</a></li>
+              <li><a href="https://faculty.kfupm.edu.sa/coe/elrabaa/">Dr. Muhammad Elrabaa</a></li>
+              <li><a href="http://www.ccse.kfupm.edu.sa/~talal">Dr. Talal Alkharobi</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/coe/yosais">Dr. Yahya Osais</a></li>
+              <li><a href="http://www.ccse.kfupm.edu.sa/~mudawar">Dr. Mohamed Mudawar</a></li>
+              <li>Dr. Ali Al-Suwaiyan</li>
+            </ul>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="group-networking-security">
+          <p class="ccm-center-row__num">6 <span class="ccm-sr-only">Listed faculty</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Networking And Security</h3>
+            <p class="ccm-center-row__desc">Network design, network and information security, testing and programming, wireless and mobile ad-hoc networks, cryptography, and distributed systems.</p>
+            <p class="ccm-affil__dept"><strong>Associated Faculty</strong></p>
+            <ul class="ccm-affil__names">
+              <li><a href="http://faculty.kfupm.edu.sa/coe/tarek">Dr. Tarek Sheltami</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/coe/barnawi/">Dr. Abdul-Aziz Barnawi</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/coe/ashraf/">Dr. Ashraf Mahmoud</a></li>
+              <li><a href="http://www.ccse.kfupm.edu.sa/~ubaroudi">Dr. Uthman Baroudi</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/coe/mimam/">Dr. Muhammad Mahmoud</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/COE/louai/">Dr. Louai Al-Awami</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="group-applications">
+          <p class="ccm-center-row__num">4 <span class="ccm-sr-only">Listed faculty</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Applications</h3>
+            <p class="ccm-center-row__desc">Computing applications such as machine learning, neural networks, image processing, computer arithmetic, middleware, system integration, digital forensics and RFID.</p>
+            <p class="ccm-affil__dept"><strong>Associated Faculty</strong></p>
+            <ul class="ccm-affil__names">
+              <li><a href="https://coe.kfupm.edu.sa/faculty/dr.-abdul-jabbar-siddiqui">Dr. Abdul Jabbar Siddiqui</a></li>
+              <li><a href="https://faculty.kfupm.edu.sa/coe/ahmadsm/">Dr. Ahmad Almulhem</a></li>
+              <li><a href="http://faculty.kfupm.edu.sa/COE/mbasem/">Dr. Basem Al-Madani</a></li>
+              <li><a href="http://www.ccse.kfupm.edu.sa/~talal">Dr. Talal Alkharobi</a></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <!-- SITEFINITY:END -->
+  </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ccm-live-url" content="https://ics.kfupm.edu.sa/">
+  <meta name="ccm-live-section" content="main">
+  <title>Home concept 1 on the ICS home page (random test)</title>
+
+  <!-- The ICS site's own theme, as on the real page (its header and footer use it). -->
+  <link rel="stylesheet" href="https://ics.kfupm.edu.sa/ResourcePackages/ICS/assets/dist/css/main.min.css?package=ICS">
+  <link rel="stylesheet" href="https://ics.kfupm.edu.sa/ResourcePackages/ICS/assets/dist/css/all-style.min.css?package=ICS">
+  <link rel="stylesheet" href="https://ics.kfupm.edu.sa/ResourcePackages/ICS/assets/dist/css/custom-physics.css?package=ICS">
+
+  <link rel="stylesheet" href="../../../design-system/ccm.css">
+
+  <link rel="stylesheet" href="../../../design-system/preview.css">
+  <script src="live-frame.js" defer></script>
+  <script src="../../../design-system/preview.js" defer></script>
+
+  <style>
+    /* rt- additions (random test v2): each one is evidence of a design gap */
+    @media (min-width: 768px) { .ccm-stats.rt-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .rt-gap { margin-top: var(--ccm-space-8); }
+    .rt-note { margin: var(--ccm-space-5) 0 0; font-size: var(--ccm-text-sm); color: var(--ccm-text-muted); text-align: center; }
+    .rt-linkline { margin: var(--ccm-space-4) 0 0; font-size: var(--ccm-text-sm); color: var(--ccm-text-muted); }
+    @media (min-width: 1200px) { .ccm-grid.rt-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <nav class="preview-bar" aria-label="Random tests">
+    <a href="../../index.html">&larr; All tests</a>
+    <span><strong>TEST v2 (text shortened, small fixes):</strong> Home concept 1 applied to the ICS home page. Picked as the harder case.</span>
+  </nav>
+
+  <div class="ccm-scope">
+    <!-- SITEFINITY:START (test: a whole-page proposal for the ICS home) -->
+    <section class="ccm-band ccm-hero ccm-hero--split" aria-labelledby="hero-h">
+      <div class="ccm-band__inner ccm-hero__grid">
+        <div class="ccm-hero__text">
+          <p class="ccm-eyebrow">King Fahd University of Petroleum &amp; Minerals</p>
+          <h1 class="ccm-hero__title" id="hero-h">Information &amp; Computer Science Department</h1>
+          <p class="ccm-hero__lead">Our vision is to be a regional leader that is recognized worldwide in education, research, and professional development in the areas of Computer Science and Software Engineering.</p>
+          <div class="ccm-actions">
+            <a class="ccm-btn ccm-btn--primary" href="https://ics.kfupm.edu.sa/about/our-vision-and-mission">Read our vision and mission</a>
+          </div>
+        </div>
+        <img class="ccm-hero__img" src="https://ics.kfupm.edu.sa/images/default-source/default-album/sae_9368.jpg?sfvrsn=fd91ad3f_2" alt="" width="8256" height="4167">
+      </div>
+    </section>
+
+    <section class="ccm-band" aria-labelledby="about-h">
+      <div class="ccm-band__inner">
+        <div class="ccm-section">
+          <div class="ccm-feed__head">
+            <h2 class="ccm-section__title" id="about-h">About the Department</h2>
+          </div>
+          <div class="ccm-prose">
+            <p>The Information and Computer Science (ICS) Department at KFUPM was established in September 1979 and has about 37 full-time faculty members. It offers three B.S. programs, two undergraduate concentrations, and M.S. and Ph.D. programs. The department is recognized throughout the Gulf and many parts of the world for its excellence in education and research.</p>
+            <p><a href="https://ics.kfupm.edu.sa/about/our-vision-and-mission">Read more about the department</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ccm-band ccm-band--alt ccm-band--tight" aria-labelledby="facts-h">
+      <div class="ccm-band__inner">
+        <div class="ccm-section">
+          <h2 class="ccm-sr-only" id="facts-h">Research and Academic Activity Statistics up to 2026</h2>
+          <ul class="ccm-stats rt-stats-4">
+            <li class="ccm-stat ccm-c-external"><span class="ccm-stat__num">19,678</span><span class="ccm-stat__label">Citations</span></li>
+            <li class="ccm-stat ccm-c-award"><span class="ccm-stat__num">66</span><span class="ccm-stat__label">h-index</span></li>
+            <li class="ccm-stat ccm-c-group"><span class="ccm-stat__num">527</span><span class="ccm-stat__label">Conference contributions</span></li>
+            <li class="ccm-stat ccm-c-document"><span class="ccm-stat__num">665</span><span class="ccm-stat__label">Articles</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ccm-band" aria-labelledby="study-h">
+      <div class="ccm-band__inner">
+        <div class="ccm-section">
+          <div class="ccm-feed__head">
+            <h2 class="ccm-section__title" id="study-h">Academic Programs</h2>
+          </div>
+          <div class="ccm-feed__cols">
+            <section class="ccm-section" aria-labelledby="ug-h">
+              <h3 class="ccm-news__title" id="ug-h">Undergraduate Programs</h3>
+              <ul class="ccm-rows">
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/undergraduate-programs/b.s.-in-computer-science"><span class="ccm-row__body"><span class="ccm-row__title">B.S. in Computer Science</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/undergraduate-programs/b.s.-in-software-engineering"><span class="ccm-row__body"><span class="ccm-row__title">B.S. in Software Engineering</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/undergraduate-programs/b.s.-in-artificial-intelligence-and-cybersecurity"><span class="ccm-row__body"><span class="ccm-row__title">B.S. in Artificial Intelligence and Cybersecurity</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/undergraduate-programs/concentration-programs-(cx)/cx-in-artificial-intelligence-and-machine-learning"><span class="ccm-row__body"><span class="ccm-row__title">CX in Artificial Intelligence and Machine Learning</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/undergraduate-programs/concentration-programs-(cx)/cx-in-cybersecurity-and-blockchain"><span class="ccm-row__body"><span class="ccm-row__title">CX in Cybersecurity and Blockchain</span></span></a></li>
+              </ul>
+            </section>
+            <section class="ccm-section" aria-labelledby="gr-h">
+              <h3 class="ccm-news__title" id="gr-h">Graduate Programs</h3>
+              <ul class="ccm-rows">
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/thesis-based/m.s.-in-computer-science"><span class="ccm-row__body"><span class="ccm-row__title">M.S. in Computer Science</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/thesis-based/m.s.-in-software-engineering"><span class="ccm-row__body"><span class="ccm-row__title">M.S. in Software Engineering</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/thesis-based/m.s.-in-security-info-assurance"><span class="ccm-row__body"><span class="ccm-row__title">M.S. in Security &amp; Info Assurance</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/project-based/m.s.-in-artificial-intelligence"><span class="ccm-row__body"><span class="ccm-row__title">M.S. in Artificial Intelligence</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/project-based/m.s.-in-cybersecurity"><span class="ccm-row__body"><span class="ccm-row__title">M.S. in Cybersecurity</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/project-based/m.s.-in-visual-and-spatial-computing"><span class="ccm-row__body"><span class="ccm-row__title">M.S. in Visual and Spatial Computing</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/ph.d.-in-computer-science"><span class="ccm-row__body"><span class="ccm-row__title">Ph.D. in Computer Science</span></span></a></li>
+                <li><a class="ccm-row" href="https://ics.kfupm.edu.sa/academics/graduate-programs/direct-ph.d.-in-computer-science"><span class="ccm-row__body"><span class="ccm-row__title">Direct Ph.D. in Computer Science</span></span></a></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ccm-band" aria-labelledby="fac-h">
+      <div class="ccm-band__inner">
+        <div class="ccm-section">
+          <div class="ccm-feed__head">
+            <h2 class="ccm-section__title" id="fac-h">Facilities</h2>
+            <a class="ccm-more" href="https://ics.kfupm.edu.sa/facilities">View all Facilities</a>
+          </div>
+          <ul class="ccm-grid ccm-grid--3 rt-grid-5">
+            <li><article class="ccm-news"><img class="ccm-news__img" src="https://ics.kfupm.edu.sa/images/default-source/default-album/netlab-1.tmb-facility.png?Culture=en&amp;sfvrsn=d3ab02c7_1" alt="" width="288" height="288" loading="lazy"><div class="ccm-news__body"><h3 class="ccm-news__title"><a class="ccm-news__link" href="https://ics.kfupm.edu.sa/facilities/facilities-detail/coe-networks-communication-lab">[COE] Networks &amp; Communication Lab</a></h3></div></article></li>
+            <li><article class="ccm-news"><img class="ccm-news__img" src="https://ics.kfupm.edu.sa/images/default-source/default-album/gplab.tmb-facility.png?Culture=en&amp;sfvrsn=b9cc02fc_1" alt="" width="288" height="288" loading="lazy"><div class="ccm-news__body"><h3 class="ccm-news__title"><a class="ccm-news__link" href="https://ics.kfupm.edu.sa/facilities/facilities-detail/ics.kfupm.edu.sa">[ICS] General Purpose Lab</a></h3></div></article></li>
+            <li><article class="ccm-news"><img class="ccm-news__img" src="https://ics.kfupm.edu.sa/images/default-source/default-album/dblab.tmb-facility.png?Culture=en&amp;sfvrsn=c0579157_1" alt="" width="288" height="288" loading="lazy"><div class="ccm-news__body"><h3 class="ccm-news__title"><a class="ccm-news__link" href="https://ics.kfupm.edu.sa/facilities/facilities-detail/facility-4">[ICS] Database and Warehouse Lab</a></h3></div></article></li>
+            <li><article class="ccm-news"><img class="ccm-news__img" src="https://ics.kfupm.edu.sa/images/default-source/default-album/splab.tmb-facility.png?Culture=en&amp;sfvrsn=a9b1e07f_1" alt="" width="288" height="288" loading="lazy"><div class="ccm-news__body"><h3 class="ccm-news__title"><a class="ccm-news__link" href="https://ics.kfupm.edu.sa/facilities/facilities-detail/facility-1">[ICS] Senior Project Lab</a></h3></div></article></li>
+            <li><article class="ccm-news"><img class="ccm-news__img" src="https://ics.kfupm.edu.sa/images/default-source/default-album/dllab.tmb-facility.png?Culture=en&amp;sfvrsn=507665e4_1" alt="" width="288" height="288" loading="lazy"><div class="ccm-news__body"><h3 class="ccm-news__title"><a class="ccm-news__link" href="https://ics.kfupm.edu.sa/facilities/facilities-detail/facility3">[COE &amp; ICS] Digital Logic Lab</a></h3></div></article></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ccm-band ccm-band--alt" aria-labelledby="events-h">
+      <div class="ccm-band__inner">
+        <div class="ccm-section">
+          <div class="ccm-feed__head">
+            <h2 class="ccm-section__title" id="events-h">Recent Events</h2>
+            <a class="ccm-more" href="https://ics.kfupm.edu.sa/events">View all Events</a>
+          </div>
+          <ul class="ccm-grid ccm-grid--3">
+            <li>
+              <article class="ccm-event">
+                <time class="ccm-event__date" datetime="2026-05-19"><span class="ccm-event__day">19</span> <span class="ccm-event__month">May</span></time>
+                <div class="ccm-event__body">
+                  <p class="ccm-event__kind">MS Thesis Defense</p>
+                  <h3 class="ccm-event__title"><a class="ccm-event__link" href="https://ics.kfupm.edu.sa/home/ics---ms-thesis-defense---mohammed-abdul-sami---19-may-2026">Mohammed Abdul Sami</a></h3>
+                  <ul class="ccm-event__meta"><li class="ccm-c-clock">01:00 PM - 02:00 PM</li></ul>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="ccm-event">
+                <time class="ccm-event__date" datetime="2026-05-12"><span class="ccm-event__day">12</span> <span class="ccm-event__month">May</span></time>
+                <div class="ccm-event__body">
+                  <p class="ccm-event__kind">PhD Dissertation Defense</p>
+                  <h3 class="ccm-event__title"><a class="ccm-event__link" href="https://ics.kfupm.edu.sa/home/ics---phd-dissertation-defense---ms.-nehal-al-otaiby---12-may-2026">Ms. Nehal Al-Otaiby</a></h3>
+                  <ul class="ccm-event__meta"><li class="ccm-c-clock">03:00 PM - 04:00 PM</li></ul>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="ccm-event">
+                <time class="ccm-event__date" datetime="2026-05-19"><span class="ccm-event__day">19</span> <span class="ccm-event__month">May</span></time>
+                <div class="ccm-event__body">
+                  <p class="ccm-event__kind">MS Thesis Defense</p>
+                  <h3 class="ccm-event__title"><a class="ccm-event__link" href="https://ics.kfupm.edu.sa/home/ics---ms-thesis-defense---ms.-kaniz-fatima-daya---19-may-2026">Ms. Kaniz Fatima Daya</a></h3>
+                  <ul class="ccm-event__meta"><li class="ccm-c-clock">04:00 PM - 05:00 PM</li></ul>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- SITEFINITY:END -->
+  </div>
+</body>
+</html>

@@ -652,7 +652,7 @@
 /* ---- Option 6: the mosaic ------------------------------------------------------------
    First the totals (how many centers, how many of our faculty are affiliated,
    counted once each), then every center as an equal tile: no center is
-   highlighted over another. A last tile links to all KFUPM research centers.
+   highlighted over another.
    A tile whose names are open takes the full width.
    <section class="ccm-section ccm-mosaic-wrap ccm-look-kfupm" aria-labelledby="mosaic-h">
      <p class="ccm-eyebrow">…</p>
@@ -674,7 +674,6 @@
          <ul class="ccm-dept-line">…</ul>
          <details class="ccm-reveal">…</details>
        </li>
-       <li class="ccm-mosaic__tile ccm-mosaic__tile--more"> … (all KFUPM research centers)
      </ul>
    </section>
    Looks (one class on the section; each colours the totals band and ALL tiles
@@ -696,8 +695,6 @@
   --tile-text: var(--ccm-text);
   --tile-muted: var(--ccm-text-muted);
   --tile-accent: var(--ccm-college);
-  --more-bg: var(--ccm-beige-l2);
-  --more-line: var(--ccm-beige-l2);
 }
 .ccm-mosaic-wrap.ccm-look-simple {
   --totals-bg: var(--ccm-surface);
@@ -708,8 +705,6 @@
   --totals-divider: var(--ccm-line);
   --totals-ring: transparent;
   --tile-accent: transparent;
-  --more-bg: var(--ccm-surface);
-  --more-line: var(--ccm-line);
 }
 .ccm-mosaic-wrap.ccm-look-soft {
   --totals-bg: var(--ccm-beige);
@@ -722,8 +717,6 @@
   --tile-bg: var(--ccm-beige-l3);
   --tile-line: var(--ccm-beige-l1);
   --tile-accent: var(--ccm-sand-l1);
-  --more-bg: var(--ccm-surface);
-  --more-line: var(--ccm-beige);
 }
 .ccm-mosaic-wrap.ccm-look-green {
   --totals-bg: var(--ccm-green-d1);
@@ -731,8 +724,6 @@
   --totals-ring: var(--ccm-green);
   --tile-num: var(--ccm-green-d1);
   --tile-accent: var(--ccm-green-l2);
-  --more-bg: var(--ccm-green-l3);
-  --more-line: var(--ccm-green-l3);
 }
 .ccm-mosaic-wrap.ccm-look-ccm {
   --totals-bg: var(--ccm-college);
@@ -743,8 +734,6 @@
   --totals-divider: var(--ccm-turquoise-l1);
   --totals-ring: var(--ccm-fill-inverse-strong);
   --tile-accent: var(--ccm-college);
-  --more-bg: var(--ccm-turquoise-l3);
-  --more-line: var(--ccm-turquoise-l3);
 }
 
 /* The totals band */
@@ -837,7 +826,6 @@
 }
 @container (min-width: 860px) {
   .ccm-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ccm-mosaic__tile--more { grid-column: span 2; }
 }
 .ccm-mosaic > .ccm-mosaic__tile:has(details[open]) {
   grid-column: 1 / -1;
@@ -912,19 +900,3 @@
   color: var(--tile-num);
 }
 
-/* The last tile: all KFUPM research centers */
-.ccm-mosaic__tile--more {
-  --tile-bg: var(--more-bg);
-  --tile-line: var(--more-line);
-  --tile-accent: transparent;
-  --tile-muted: var(--ccm-text);
-  justify-content: center;
-  padding-bottom: var(--ccm-space-6);
-}
-.ccm-mosaic__tile--more .ccm-mosaic__count {
-  margin: 0;
-  padding: 0;
-}
-.ccm-mosaic__tile--more .ccm-mosaic__desc {
-  max-width: 34rem;
-}

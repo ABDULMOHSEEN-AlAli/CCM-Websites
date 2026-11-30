@@ -93,8 +93,10 @@ const used = new Map(); // design-system path → 'cms' | fallback description
 // ---- 1. CSS (one file for everything) -------------------------------------
 async function inline(file) {
   const dir = path.dirname(file);
+  // Line endings are made the same first, so Windows (CRLF) and Unix (LF) copies of a
+  // file give the same build code: the code changes only when the design changes.
   // Local @font-face rules point at font files; the build adds its own embedded one.
-  let css = (await readFile(file, 'utf8')).replace(/@font-face\s*\{[^}]*\}\s*/g, '');
+  let css = (await readFile(file, 'utf8')).replace(/\r\n?/g, '\n').replace(/@font-face\s*\{[^}]*\}\s*/g, '');
 
   let out = '';
   let last = 0;

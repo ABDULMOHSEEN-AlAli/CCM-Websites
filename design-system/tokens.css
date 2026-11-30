@@ -200,6 +200,7 @@
      only picks up Arabic letters. Segoe UI: fallback (p47). */
   --ccm-font-display: "KFUPM Display", "Segoe UI", system-ui, sans-serif;
   --ccm-font-body: "Open Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --ccm-font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace; /* machine names and commands only (text pages) */
 
   --ccm-weight-regular: 400;
   --ccm-weight-medium: 500;  /* Arabic (IBM Plex) only: Open Sans has no 500 */

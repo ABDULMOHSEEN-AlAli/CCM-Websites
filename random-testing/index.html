@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Testing: CCM designs on department sites</title>
+  <!-- TEMPORARY: this whole folder is a test and will be deleted. -->
+  <link rel="stylesheet" href="../design-system/ccm.css">
+  <link rel="stylesheet" href="../design-system/preview.css">
+</head>
+<body>
+  <div class="ccm-scope">
+    <header class="ccm-page-head">
+      <div class="ccm-container">
+        <nav aria-label="Breadcrumb">
+          <ol class="ccm-page-head__crumbs">
+            <li>Test, to be deleted</li>
+            <li aria-current="page">random-testing, round 2</li>
+          </ol>
+        </nav>
+        <h1 class="ccm-page-head__title">Do the CCM Designs Fit the Departments?</h1>
+      </div>
+    </header>
+
+    <main class="cmp">
+      <p class="cmp__lead">For each page type with options ready, the option you were happy with was applied to two department pages: the same shared stylesheet and parts, the department's real content, inside the department's live header, side menu and footer. Pages were not hand-picked: one per type came from a <strong>random draw</strong> among all ICS, COE and MATH pages of that type, and one is the <strong>hardest case</strong>, chosen before the draw. ISE was left out: it is on hold and not built on Sitefinity.</p>
+      <p class="cmp__lead"><strong>Round 2, the realistic version:</strong> text that was too long for the design is <strong>rewritten shorter</strong>, as we will do in the real redesign, keeping every fact (nothing invented), and <strong>small layout fixes</strong> are allowed, such as numbers that fill their row. Every fix lives inside the test page; the shared design files are unchanged.</p>
+
+      <section class="cmp__notes cmp__notes--first" aria-labelledby="sum-h">
+        <h2 id="sum-h">The Short Answer</h2>
+        <p><strong>All 8 pages fit.</strong> With shorter text and small fixes, every page looks like the CCM design and sits well inside its department site. Round 1 had 2 misfits; both were content problems, and rewriting solved them.</p>
+        <ul>
+          <li><strong>Home, concept 1:</strong> fits ICS and MATH. Long "about" text became 2 to 3 sentences; numbers fill the row; facilities sit in one row.</li>
+          <li><strong>People list, profile cards:</strong> fits ICS and MATH, with a "jump to rank" bar and tidier groups (no lone cards).</li>
+          <li><strong>Section page, two columns:</strong> fits ICS, and now MATH too: its promotion text became short points, numbers and tags.</li>
+          <li><strong>Research map:</strong> fits COE's 3 groups, and now MATH too: its 20 topics are grouped under MATH's own 6 research areas (a proposal to agree with MATH).</li>
+        </ul>
+      </section>
+
+      <ul class="cmp__grid">
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="home/MATH-home/test.html" aria-label="Open the MATH home test">
+          <img class="cmp__desktop" src="home/MATH-home/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="home/MATH-home/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">Home concept 1 · MATH home · random draw</p>
+          <h2 class="cmp__title">Fits</h2>
+          <p class="cmp__desc">Hero, research numbers, programs, about, news, seminars and research areas from MATH's real home page.</p>
+          <dl class="cmp__facts">
+            <dt>Rewritten</dt><dd>Hero text 41 → 25 words, about 69 → 40 words, two long seminar titles shortened. Quick links became hero buttons; two videos became one link.</dd>
+            <dt>Small fixes</dt><dd>4 numbers fill the row; a tidy source note under them; a small text-link line.</dd>
+            <dt>Still to note</dt><dd>The three hero buttons wrap to two lines. MATH's seminar list is out of date and its news has no dates (content, not design).</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="home/MATH-home/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://math.kfupm.edu.sa/">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="home/ICS-home/test.html" aria-label="Open the ICS home test">
+          <img class="cmp__desktop" src="home/ICS-home/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="home/ICS-home/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">Home concept 1 · ICS home · hardest case</p>
+          <h2 class="cmp__title">Fits</h2>
+          <p class="cmp__desc">Hero, about, numbers, programs, facilities and events from ICS's real home page.</p>
+          <dl class="cmp__facts">
+            <dt>Rewritten</dt><dd>About: 6 paragraphs (about 330 words) → 3 sentences and a "Read more" link. Event titles shortened (the date and type already show on the card). "19.678" citations shown as 19,678: probably a typo on the live site, to confirm with ICS.</dd>
+            <dt>Small fixes</dt><dd>4 numbers fill the row; the 5 facilities sit in one row.</dd>
+            <dt>Still to note</dt><dd>ICS has no news on its home and its events are all past (content, not design). The hero photo file is very large.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="home/ICS-home/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://ics.kfupm.edu.sa/">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="people-list/ICS-faculty/test.html" aria-label="Open the ICS faculty test">
+          <img class="cmp__desktop" src="people-list/ICS-faculty/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="people-list/ICS-faculty/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">People list option 1B · ICS Faculty · random draw</p>
+          <h2 class="cmp__title">Fits</h2>
+          <p class="cmp__desc">All 50 faculty in profile cards, each card opening the person's profile.</p>
+          <dl class="cmp__facts">
+            <dt>Tidied</dt><dd>The chairperson was listed twice on the live page; now once, in a "Leadership" group with the two chair professors. Instructors, senior lecturers and lecturers share one group, each with their rank under the name.</dd>
+            <dt>Small fixes</dt><dd>A "jump to rank" bar, using the jump buttons we already have. No new styles needed.</dd>
+            <dt>Still to note</dt><dd>The Associate Professor group is 26 cards long. One live photo is blank.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="people-list/ICS-faculty/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://ics.kfupm.edu.sa/people/faculty">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="people-list/MATH-faculty/test.html" aria-label="Open the MATH faculty test">
+          <img class="cmp__desktop" src="people-list/MATH-faculty/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="people-list/MATH-faculty/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">People list option 1B · MATH Faculty · hardest case (58 people)</p>
+          <h2 class="cmp__title">Fits</h2>
+          <p class="cmp__desc">All 58 faculty in profile cards, with each person's title from the live page.</p>
+          <dl class="cmp__facts">
+            <dt>Tidied</dt><dd>The one-person groups (Chairman, Visiting Professor) joined "Professors", Chairman first.</dd>
+            <dt>Small fixes</dt><dd>A "jump to rank" bar; a page width limit, because MATH's page has no side menu.</dd>
+            <dt>Still to note</dt><dd>A gap under the page title. MATH's live filters and research tags are not in the cards. A few live photos are grey placeholders.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="people-list/MATH-faculty/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://math.kfupm.edu.sa/people/math-faculty-directory">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="section-page/MATH-undergraduate-program/test.html" aria-label="Open the MATH undergraduate program test">
+          <img class="cmp__desktop" src="section-page/MATH-undergraduate-program/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="section-page/MATH-undergraduate-program/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">Programs option 1B · MATH Undergraduate Program · random draw</p>
+          <h2 class="cmp__title">Fits (Round 1: Only Partly)</h2>
+          <p class="cmp__desc">Bachelor's programs beside Minor and Concentrations, plus MATH's numbers, "Why Study" points and areas of study.</p>
+          <dl class="cmp__facts">
+            <dt>Rewritten</dt><dd>Program descriptions 140–215 → about 90 characters each; "Why Study" 4 paragraphs → 4 one-line points; tag lists removed. The page is about a fifth shorter.</dd>
+            <dt>Small fixes</dt><dd>Parts we already have: number boxes (filling the row), clear headings for "Why Study", tags for areas of study. A short line under each program link.</dd>
+            <dt>Still to note</dt><dd>The design has no official "short description under a link" yet; the test adds one.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="section-page/MATH-undergraduate-program/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://math.kfupm.edu.sa/undergraduateprogram">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="section-page/ICS-graduate-programs/test.html" aria-label="Open the ICS graduate programs test">
+          <img class="cmp__desktop" src="section-page/ICS-graduate-programs/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="section-page/ICS-graduate-programs/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">Programs option 1B · ICS Graduate Programs · hardest case</p>
+          <h2 class="cmp__title">Fits</h2>
+          <p class="cmp__desc">Thesis-based and project-based M.S. on the left, Ph.D. and graduate resources on the right.</p>
+          <dl class="cmp__facts">
+            <dt>Rewritten</dt><dd>Nothing: the live page is already short. One heading was added for three resource links that had none ("Graduate Resources").</dd>
+            <dt>Small fixes</dt><dd>None needed.</dd>
+            <dt>Still to note</dt><dd>The two columns end at different heights.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="section-page/ICS-graduate-programs/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://ics.kfupm.edu.sa/academics/graduate-programs">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="research/COE-research-groups/test.html" aria-label="Open the COE research groups test">
+          <img class="cmp__desktop" src="research/COE-research-groups/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="research/COE-research-groups/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">Research map (light) · COE Research Groups · random draw</p>
+          <h2 class="cmp__title">Fits</h2>
+          <p class="cmp__desc">COE in the middle with its 3 research groups; the numbers are the faculty the live page lists under each group (16 people).</p>
+          <dl class="cmp__facts">
+            <dt>Rewritten</dt><dd>Each group description shortened to one sentence.</dd>
+            <dt>Small fixes</dt><dd>The ring set for 3 circles (it was built for exactly 13); 7, 6 and 4 now show three sizes; less empty space under the map.</dd>
+            <dt>Still to note</dt><dd>Several faculty links on the live page are old or dead.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="research/COE-research-groups/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://coe.kfupm.edu.sa/research/research-groups">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cmp__card">
+        <a class="cmp__shots" href="research/MATH-faculty-research-interests/test.html" aria-label="Open the MATH research interests test">
+          <img class="cmp__desktop" src="research/MATH-faculty-research-interests/previews/test-desktop.png" alt="" loading="lazy">
+          <img class="cmp__phone" src="research/MATH-faculty-research-interests/previews/test-phone.png" alt="" loading="lazy">
+        </a>
+        <div class="cmp__body">
+          <p class="cmp__num">Research map (light) · MATH Faculty Research Interests · hardest case</p>
+          <h2 class="cmp__title">Fits After Reorganising (Round 1: Did Not Fit)</h2>
+          <p class="cmp__desc">MATH's 20 research topics grouped under MATH's own 6 research areas, so the ring has 6 circles; each number is the topics in that area.</p>
+          <dl class="cmp__facts">
+            <dt>Rewritten</dt><dd>Every topic description shortened to 1 or 2 sentences; topics grouped by area. The page says the grouping is a proposal to confirm with MATH (5 topics were placed in the closest area).</dd>
+            <dt>Small fixes</dt><dd>The ring set for 6 circles; a page width and margins.</dd>
+            <dt>Still to note</dt><dd>The most work of all eight: the grouping must be agreed with MATH. One area has a single topic.</dd>
+          </dl>
+          <div class="cmp__links">
+            <a class="ccm-btn ccm-btn--primary ccm-btn--sm" href="research/MATH-faculty-research-interests/test.html">Open test</a>
+            <a class="ccm-btn ccm-btn--outline ccm-btn--sm" href="https://math.kfupm.edu.sa/research/faculty-research-interests">Live page</a>
+          </div>
+        </div>
+      </li>
+
+      </ul>
+
+      <section class="cmp__notes" aria-labelledby="learn-h">
+        <h2 id="learn-h">Small Fixes to Move into the Design System</h2>
+        <p>Each test fix is small. Once you agree, they move into the shared design so every site gets them:</p>
+        <ul>
+          <li><strong>Numbers fill their row</strong> for any count from 3 to 6.</li>
+          <li><strong>The research map takes any number of circles</strong> (3 for COE, 6 for MATH, 13 for CCM), with sizes that differ at small numbers.</li>
+          <li><strong>A short description line under a link</strong> (programs), and a small text-link line and source note (home).</li>
+          <li><strong>A row of 5 cards</strong> (facilities).</li>
+          <li><strong>A page width for pages without a side menu</strong> (MATH).</li>
+        </ul>
+      </section>
+
+      <section class="cmp__notes" aria-labelledby="know-h">
+        <h2 id="know-h">Things to Know</h2>
+        <ul>
+          <li><strong>Rewriting is the real work.</strong> The design carries over; the text often doesn't. Each department will need its long texts shortened, and MATH would need to agree on a new grouping of its research topics.</li>
+          <li><strong>Colours:</strong> the department sites keep their green header, menu and footer (as decided). Our turquoise sits next to that green on every department page: acceptable, but mixed, most of all under MATH's bright-green banner.</li>
+          <li><strong>MATH builds its pages by hand</strong> (its home, faculty and research pages are custom blocks, some without a side menu), which matches the note that MATH may keep its own design.</li>
+          <li><strong>Content found on the way:</strong> "19.678" citations on the ICS home; no news and only past events on the ICS home; an out-of-date seminar list on MATH; old and dead faculty links on COE Research Groups.</li>
+          <li><strong>This folder is temporary.</strong> Nothing here is uploaded; delete the whole <code>random-testing</code> folder when you are done.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

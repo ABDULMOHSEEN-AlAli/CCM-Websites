@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CCM Page Types</title>
-  <meta name="description" content="Every page of the CCM, ICS, COE, MATH and ISE websites, grouped into page types, with the order of work and how a design gets agreed.">
+  <meta name="description" content="Every page of the CCM, ICS, ISE, COE and MATH websites, grouped into page types, with the order of work and how a design gets agreed.">
   <link rel="stylesheet" href="ccm.css">
 
   <!-- Styles for this page only (prefix pt-). -->
@@ -91,6 +91,8 @@
     .pt-pages h4 { margin: 0 0 var(--ccm-space-1); font-size: var(--ccm-text-sm); color: var(--ccm-text); }
     .pt-pages ul { margin: 0; padding-left: 1.1em; font-size: var(--ccm-text-sm); }
     .pt-pages li + li { margin-top: 2px; }
+    .pt-pages--panel { padding: 0; }
+    .pt-table tfoot .pt-detail-row :is(td, th) { font-weight: 400; color: var(--ccm-text-muted); }
     @media (max-width: 639.98px) {
       .pt-type__head, .pt-type__body { padding-inline: var(--ccm-space-4); }
       .pt-type summary { padding-inline: var(--ccm-space-4); }
@@ -108,12 +110,13 @@
       <a class="pt-bar__brand" href="#top">CCM Page Types</a>
       <a href="index.html">Design guide</a>
       <a href="checklist.html">Page checklist</a>
+      <a href="#skip">Not designed</a>
     </div>
   </div>
 
   <header class="pt-head" id="top">
     <div class="pt-col">
-      <p class="ccm-eyebrow">Plan · v0.1 · 19 November 2026</p>
+      <p class="ccm-eyebrow">Plan · v0.2 · 23 November 2026</p>
       <h1>Page types</h1>
       <p class="pt-head__lead">Most pages on the five websites are one of a few kinds. We design each kind once, agree on it, and then use the same design on every page of that kind, on every site. That keeps the sites consistent and saves designing page by page.</p>
       <ul class="pt-stats" id="stats"></ul>
@@ -159,20 +162,26 @@
 
       <section class="pt-panel" id="order" aria-labelledby="order-h">
         <h2 id="order-h">All types, in the order we work on them</h2>
-        <p class="pt-sub">Page counts come from each site's menu (18 November 2026). Pages like "News article" stand for many pages built from one design. The types were chosen from page titles; a page can move to another type once we open it.</p>
+        <p class="pt-sub">Every page was opened and sorted by its content on 23 November 2026, following each site's header, footer and side menus two to three levels deep. <b>Detail pages</b>, such as one profile per person or one page per event, are counted one by one: they all come from one design, so they add pages but not design work. Hover a number to see the split. Addresses that only open another page, test pages and broken links aren't counted; they are listed under <a href="#skip">Pages we don't design</a>.</p>
         <div class="pt-scroll">
           <table class="pt-table" id="summary">
             <thead></thead><tbody></tbody><tfoot></tfoot>
           </table>
         </div>
         <div class="pt-note">
-          <p><b>Why this order.</b> People list is already under way. The text page comes next because it is the biggest group and it builds the parts every other type reuses: text, notice boxes, link cards, download lists and questions that open and close. Types that read from Sitefinity's own lists (profiles, news, events) and the home pages wait for template access, though we can design them earlier.</p>
+          <p><b>Why this order.</b> People list is already under way. The text page comes next because every site has many of them and it builds the parts every other type reuses: text, notice boxes, link cards, download lists and questions that open and close. Types that read from Sitefinity's own lists (profiles, news, events) and the home pages wait for template access, though we can design them earlier.</p>
           <p><b>Built with.</b> <span class="pt-chip pt-chip--block">Content block</span> We can build and upload these now, as HTML + CSS. <span class="pt-chip pt-chip--widget">Widget template</span> These show items from Sitefinity's own lists (People, News, Events), so they go live once we have template access. <span class="pt-chip pt-chip--template">Page template</span> Needs page-layout access.</p>
         </div>
       </section>
 
       <section id="types" aria-labelledby="types-h">
         <h2 id="types-h" class="ccm-sr-only">Each page type</h2>
+      </section>
+
+      <section class="pt-panel" id="skip" aria-labelledby="skip-h">
+        <h2 id="skip-h">Pages we don't design</h2>
+        <p class="pt-sub">Found on the sites but not counted above: addresses that only open another page or another website, test pages, older copies and broken links. Worth sending to each site's editor to tidy up. Most sites also have menu headings, such as /about or /people, that show the same content as their first page; those aren't listed.</p>
+        <div class="pt-pages pt-pages--panel" id="skipped"></div>
       </section>
 
       <section class="pt-panel" id="decisions" aria-labelledby="decisions-h">
@@ -182,6 +191,10 @@
           <table class="pt-table">
             <thead><tr><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Decided by</th></tr></thead>
             <tbody>
+              <tr><td>2026-11-23</td><td>Person profile, round 2: <b>option 1, the side card, is the first choice</b> (photo, department, name, position; email, phone, office; then the profile links). Links in this order: <b>Pure, ORCID, Scopus, Google Scholar</b>; no personal website. Courses are not part of a profile. The other options' tops were liked, but their wide one-column bodies felt unbalanced. The research numbers must be more eye-catching: three looks in round 3.</td><td>Project owner</td></tr>
+              <tr><td>2026-11-23</td><td><b>Roll out with template access, for maintainability.</b> Pages will still be visited one by one for their content, but the design itself goes in once: the CSS linked in the page template and the content area styled by default, so a design change is one edit and new pages are right automatically. No per-page CSS widgets for the rollout. Until access arrives, we keep designing.</td><td>Project owner</td></tr>
+              <tr><td>2026-11-23</td><td>Text page, round 1 choices: headings with the <b>accent bar</b>, <b>dots</b> for lists, steps as <b>circles and a line</b>, screenshots in a <b>card</b>, notes with a <b>side bar</b>, tables as a <b>card</b>, downloads as <b>rows</b>, questions with <b>lines</b>, and a <b>simple help line</b>. No WOW options chosen for text pages.</td><td>Project owner</td></tr>
+              <tr><td>2026-11-23</td><td><b>Design on one department, then apply to the others.</b> A test applied the CCM options to 8 ICS, COE and MATH pages (a random draw and the hardest cases): all 8 fit once long text was rewritten. Five small fixes it found are kept aside until the department work starts (see <code>docs/02-design-workflow.md</code>).</td><td>Project owner</td></tr>
               <tr><td>2026-11-23</td><td><b>English text on the websites uses Open Sans</b> (the KFUPM web team: IBM Plex is for documents, not websites). Headings and big numbers stay in <b>KFUPM Display</b>. IBM Plex Sans Arabic is kept only for Arabic text. Open Sans comes with each site's theme, so it isn't uploaded; KFUPM Display Regular and Black are uploaded alongside Bold.</td><td>KFUPM web team, via the project owner</td></tr>
               <tr><td>2026-11-22</td><td><b>MATH may keep its own design.</b> The department manages its website and may not adopt the shared design. MATH stays in the plan as "to be confirmed": no MATH page work until it is.</td><td>Project owner</td></tr>
               <tr><td>2026-11-22</td><td>Research Groups, round 5 review: the research map in its <b>light</b> look is good. <b>Don't highlight one item over the others</b> by size or colour when they are equals (all research centers): show the totals first, then equal tiles. Numbers must say exactly what they count ("affiliated CCM faculty", not "CCM faculty").</td><td>Project owner</td></tr>
@@ -222,9 +235,10 @@
 //   todo = Not started · options = Options ready · review = In review
 //   approved = Approved · live = In use
 // built: block = Content block · widget = Widget template · template = Page template
-// pages: [title, address]. An address with <name> stands for many pages.
+// pages: [title, address] for one page, or [title, address with <name>, how many, note]
+//   for detail pages: one design, one page per person, event or article.
 // ---------------------------------------------------------------------------
-const SITES = ['CCM', 'ICS', 'COE', 'MATH', 'ISE'];
+const SITES = ['CCM', 'ICS', 'ISE', 'COE', 'MATH']; // department order: ICS, ISE, COE, MATH (owner)
 const DOMAIN = { CCM: 'ccm.kfupm.edu.sa', ICS: 'ics.kfupm.edu.sa', COE: 'coe.kfupm.edu.sa', MATH: 'math.kfupm.edu.sa', ISE: 'ise.kfupm.edu.sa' };
 const LATER = new Set(['ISE']); // on hold
 const STATUS = { todo: 'Not started', options: 'Options ready', review: 'In review', approved: 'Approved', live: 'In use' };
@@ -240,26 +254,111 @@ const TYPES = [
     sample: ['CCM', 'Dean & Chairmen', '/peoples/dean-chairmen'],
     work: { label: 'Open the four options (round 3)', href: '../CCM/pages/dean-chairmen/index.html' },
     pages: {
-      CCM: [['Dean & Chairmen', '/peoples/dean-chairmen'], ['College Administration', '/peoples/college-administration']],
-      ICS: [['Faculty', '/people/faculty'], ['Staff', '/people/ICSStaff'], ['Adjunct Professors', '/people/adjunct-professors'], ['ICS Affiliates', '/people/ics-affiliates'], ['Previous Chairmen', '/people/previouschairmen'], ['Industrial Advisory Committee', '/research/industrial-advisory-committee']],
+      CCM: [
+        ['Dean & Chairmen', '/peoples/dean-chairmen'],
+        ['College Administration', '/peoples/college-administration'],
+        ['System Administrators', '/peoples/college-administration/system-administrators'],
+        ['Network Administrators', '/peoples/college-administration/network-administrators'],
+        ['College Administration Details', '/peoples/college-administration/college-administration-details'],
+      ],
+      ICS: [
+        ['Industrial Advisory Committee', '/research/industrial-advisory-committee'],
+        ['Faculty', '/people/faculty'],
+        ['Previous Chairmen', '/people/previouschairmen'],
+        ['Staff', '/people/ICSStaff'],
+        ['ICS Affiliates', '/people/ics-affiliates'],
+        ['Adjunct Professors', '/people/adjunct-professors'],
+      ],
+      ISE: [
+        ['Faculty', '/people/faculty'],
+        ['Staff', '/people/staff'],
+        ['Graduate Students', '/people/graduate-students'],
+        ['Industrial Advisory Committee', '/research/industrial-advisory-committee'],
+        ['Industry Liaison Committee', '/research/industry-liaison-committee'],
+      ],
       COE: [['Faculty', '/people/faculty'], ['Staff', '/people/staff']],
       MATH: [['Faculty', '/people/math-faculty-directory'], ['Staff', '/people/staff'], ['Committees & Coordinators', '/miscellaneous/committees-coordinators']],
-      ISE: [['Faculty', '/people/faculty'], ['Staff', '/people/staff'], ['Graduate Students', '/people/graduate-students'], ['Industrial Advisory Committee', '/research/industrial-advisory-committee'], ['Industry Liaison Committee', '/research/industry-liaison-committee']],
     },
   },
   {
-    id: 'text', name: 'Text page', status: 'todo', built: 'block',
+    id: 'text', name: 'Text page', status: 'review', built: 'block',
     what: 'Information written as headings, paragraphs and lists, sometimes with a table, a photo or links: IT services, accreditation, admission, awards, student clubs.',
-    have: ['Rich text (ccm-prose), section titles, buttons'],
-    need: ['Notice box (info, warning)', 'Questions that open and close (FAQ)', 'Table style', 'Image with text', 'Link cards', 'Download list', 'Space between blocks in a section'],
-    sample: ['CCM', 'Remote Login and VPN', '/it-services/remote-login-and-vpn'],
+    have: ['Rich text (ccm-prose), section titles, buttons', 'Round 1, 2026-11-23: a parts sheet instead of whole-page options (minimal, branding only): 9 parts (headings and text, lists, numbered steps, screenshot, note and warning, tables, downloads, questions that open, help line), 3 or 4 options each, 5 of them WOW options, each part showing how many content pages it affects', 'A sample page with every part together inside the live CCM page, following the choices made on the parts sheet'],
+    need: ['Approve the combined design (the sample page with your choices), then the chosen options become the standard', 'Link cards', 'Space between blocks in a section'],
+    sample: ['CCM', 'SSH', '/it-services/remote-login-and-vpn/ssh'],
+    work: { label: 'Open the parts sheet (round 1)', href: '../CCM/pages/text-page/index.html' },
     pages: {
-      CCM: [['Academic Initiative', '/it-services/academic-initiative'], ['CCM Network Accounts', '/it-services/ccm-network-accounts'], ['Email Aliases', '/it-services/email-aliases'], ['FAQs', '/it-services/faqs'], ['Home Directory Access', '/it-services/home-directory-access'], ['Personal Website', '/it-services/personal-website'], ['Printing', '/it-services/printing'], ['Remote Login and VPN', '/it-services/remote-login-and-vpn'], ['Security', '/it-services/security'], ['Software', '/it-services/software'], ['Student Project Support', '/it-services/student-project-support'], ['Featured this month', '/featured-detail/featured-this-month'], ['Prospective students', '/featured-detail/prospective-students'], ['Featured: Research', '/featured-detail/research']],
-      ICS: [['Careers', '/about/ICSemployment'], ['Accreditation', '/academics/accreditation']],
-      COE: [['Accreditation', '/academics/accreditation'], ['PASS Method to Extinguish Fire', '/lab-facilities/pass-method-to-put-fire']],
-      MATH: [['Certificate of Appreciation', '/about/certificate-of-appreciation'], ['Undergraduate Admission', '/undergraduateprogram/admission'], ['Graduate Admission', '/graduate-program/admission'], ['Accreditation', '/academics/Accreditation'], ['NCAAA Accreditation', '/academics/Accreditation/ncaaa-accreditation'], ['Calculus Awards', '/miscellaneous/calculus-awards'], ['Office Hours Posting', '/miscellaneous/office-hours-posting'], ['Math in 5 Minutes contests', '/miscellaneous/math-in-5-minutes-(m5m)---the-art-of-solving-differential-equations-contests'], ['Weekly Seminar Slot Booking', '/miscellaneous/weekly-seminar-slot-booking']],
-      ISE: [['Program Intro & History', '/academics/undergraduate-program/program-intro-history'], ['Concentration Mapping', '/academics/undergraduate-program/concentration-mapping-industrial-systems-engineering'], ['PhD Comprehensive Exam', '/academics/graduate-program/phd-comprehensive-exam'], ['About ABET Accreditation', '/academics/accreditation/about-abet'], ['ABET: ISE Program', '/academics/accreditation/ise-program'], ['ABET: ISE Degree Plan', '/academics/accreditation/abet-ise-degree-plan'], ['ISE Club', '/students/ise-club'], ['IEOM Student Chapter', '/students/ieom-kfupm-student-chapter']],
+      CCM: [
+        ['Dean\'s List', '/academics/dean\'s-list'],
+        ['Fall Semester 241 (2024-2025)', '/academics/dean\'s-list/fall-semester-241-(2024-2025)'],
+        ['Spring Semester 242 (2024-2025)', '/academics/dean\'s-list/spring-semester-242-(2024-2025)'],
+        ['Fall Semester 251 (2025-2026)', '/academics/dean\'s-list/fall-semester-251-(2025-2026)'],
+        ['Spring Semester 252 (2025-2026)', '/academics/dean\'s-list/spring-semester-252-(2025-2026)'],
+        ['Windows Account', '/it-services/ccm-network-accounts/windows-account'],
+        ['Unix Account', '/it-services/ccm-network-accounts/unix-account'],
+        ['Changing Password', '/it-services/ccm-network-accounts/changing-password'],
+        ['Faculty', '/it-services/printing/faculty'],
+        ['Student', '/it-services/printing/student'],
+        ['Windows Home Directory', '/it-services/home-directory-access/windows-home-directory'],
+        ['Unix Home Directory', '/it-services/home-directory-access/unix-home-directory'],
+        ['Unix Home Directory from Windows', '/it-services/home-directory-access/unix-home-directory-from-windows'],
+        ['Database Hosting', '/it-services/student-project-support/database-hosting'],
+        ['Web Application Hosting', '/it-services/student-project-support/web-application-hosting'],
+        ['SSH', '/it-services/remote-login-and-vpn/ssh'],
+        ['SFTP', '/it-services/remote-login-and-vpn/sftp'],
+        ['VNC', '/it-services/remote-login-and-vpn/vnc'],
+        ['VPN', '/it-services/remote-login-and-vpn/vpn'],
+        ['CCM Homepage Publishing', '/it-services/personal-website/ccm-homepage-publishing'],
+        ['Publishing PHP Pages', '/it-services/personal-website/publishing-php-pages'],
+        ['Publishing ASP Pages', '/it-services/personal-website/publishing-asp-pages'],
+        ['Email Aliases', '/it-services/email-aliases'],
+        ['MATLAB', '/it-services/software/matlab'],
+        ['Software Distribution', '/it-services/software/software-distribution'],
+        ['Wireless Adapter for Projector (LiteShow)', '/it-services/software/wireless-adapter-for-projector-(liteshow)'],
+        ['Cisco Academy Program', '/it-services/academic-initiative/cisco-academy-program'],
+        ['Antivirus and Antispyware', '/it-services/security/antivirus-and-antispyware'],
+        ['Windows Update', '/it-services/security/windows-update'],
+        ['FAQs', '/it-services/faqs'],
+        ['Prospective students', '/featured-detail/prospective-students'],
+        ['Featured: Research', '/featured-detail/research'],
+        ['Featured this month', '/featured-detail/featured-this-month'],
+      ],
+      ICS: [
+        ['Careers', '/about/ICSemployment'],
+        ['Students Achievements', '/academics/undergraduate-programs/students-achievements'],
+        ['Accreditation', '/academics/accreditation'],
+        ['ABET - Computer Science Program', '/academics/accreditation/abet-computer-science-program'],
+        ['ABET - Software Engineering Program', '/academics/accreditation/abet-software-engineering-program'],
+      ],
+      ISE: [
+        ['Program Intro & History', '/academics/undergraduate-program/program-intro-history'],
+        ['Concentration Mapping', '/academics/undergraduate-program/concentration-mapping-industrial-systems-engineering'],
+        ['Technical Electives Criteria for ISE Undergraduate Programs', '/academics/undergraduate-program/degree-plan-new/list-of-technical-electives-for-ise-undergraduate-program'],
+        ['PhD Comprehensive Exam', '/academics/graduate-program/phd-comprehensive-exam'],
+        ['About ABET Accreditation', '/academics/accreditation/about-abet'],
+        ['ABET: ISE Program', '/academics/accreditation/ise-program'],
+        ['ISE Club', '/students/ise-club'],
+        ['IEOM Student Chapter', '/students/ieom-kfupm-student-chapter'],
+      ],
+      COE: [
+        ['ABET Accreditation', '/academics/accreditation/abet-accreditation'],
+        ['PASS Method to Extinguish Fire', '/lab-facilities/pass-method-to-put-fire'],
+        ['Rules for Elective Courses for COE Programs', '/academics/undergraduate-programs/b.s.-in-computer-engineering/rules-for-elective-courses-for-coe-programs'],
+        ['Internship/Summer Training Requirements', '/academics/undergraduate-programs/b.s.-in-computer-engineering/internship-summer-training-requirements'],
+        ['COOP', '/academics/undergraduate-programs/b.s.-in-computer-engineering/coop'],
+        ['Topics for PhD Comprehensive Examination', '/academics/graduate-programs/phd-program-program-(new)/topics-for-phd-comprehensive-examination'],
+      ],
+      MATH: [
+        ['Certificate of Appreciation', '/about/certificate-of-appreciation'],
+        ['NCAAA Accreditation', '/academics/Accreditation/ncaaa-accreditation'],
+        ['Math in 5 Minutes contests', '/miscellaneous/math-in-5-minutes-(m5m)---the-art-of-solving-differential-equations-contests'],
+        ['Calculus Awards', '/miscellaneous/calculus-awards'],
+        ['Description and Eligibility of the Award', '/miscellaneous/calculus-awards/calculus-award'],
+        ['Calculus Award Gallery', '/miscellaneous/calculus-awards/calculus-award-gallery'],
+        ['Awarded Students(Term-Wise)', '/miscellaneous/calculus-awards/awarded-students(term-wise)'],
+      ],
     },
+    pagesNote: 'CCM\'s Dean\'s List has one page per semester with a table of student names.',
   },
   {
     id: 'about', name: 'About page', status: 'todo', built: 'block',
@@ -268,11 +367,11 @@ const TYPES = [
     need: ['Vision / mission / values blocks', 'Message with photo and signature', 'Timeline (history)'],
     sample: ['CCM', 'Vision & Mission', '/about-us/vision-mission-and-goals'],
     pages: {
-      CCM: [['Overview', '/about-us/overview'], ['Vision & Mission', '/about-us/vision-mission-and-goals']],
+      CCM: [['Overview', '/about-us/overview'], ['Vision & Mission', '/about-us/vision-mission-and-goals'], ['Dean\'s Message', '/about-us/dean\'s-message']],
       ICS: [['Vision and Mission', '/about/our-vision-and-mission']],
-      COE: [['Vision and Mission', '/about/our-vision-and-mission']],
-      MATH: [['Brief History', '/about/brief-history'], ['Vision and Mission', '/about/our-vision-and-mission'], ['Chairman\'s Message', '/chairmn\'s-message']],
       ISE: [['Chairman Message', '/about/chairman-message'], ['Vision & Mission', '/about/vision-mission']],
+      COE: [['Vision and Mission', '/about/our-vision-and-mission'], ['Chairman\'s Message', '/about/chairman\'s-message']],
+      MATH: [['Vision and Mission', '/about/our-vision-and-mission'], ['Brief History', '/about/brief-history'], ['Chairman\'s Message', '/chairmn\'s-message']],
     },
   },
   {
@@ -283,25 +382,162 @@ const TYPES = [
     sample: ['ICS', 'B.S. in Computer Science', '/academics/undergraduate-programs/b.s.-in-computer-science'],
     pages: {
       CCM: [],
-      ICS: [['B.S. in Computer Science', '/academics/undergraduate-programs/b.s.-in-computer-science'], ['B.S. in Software Engineering', '/academics/undergraduate-programs/b.s.-in-software-engineering'], ['B.S. in AI and Cybersecurity', '/academics/undergraduate-programs/b.s.-in-artificial-intelligence-and-cybersecurity'], ['CX in AI and Machine Learning', '/academics/undergraduate-programs/concentration-programs-(cx)/cx-in-artificial-intelligence-and-machine-learning'], ['CX in Cybersecurity and Blockchain', '/academics/undergraduate-programs/concentration-programs-(cx)/cx-in-cybersecurity-and-blockchain'], ['Ph.D. in Computer Science', '/academics/graduate-programs/ph.d.-in-computer-science'], ['Direct Ph.D. in Computer Science', '/academics/graduate-programs/direct-ph.d.-in-computer-science'], ['M.S. in Computer Science', '/academics/graduate-programs/thesis-based/m.s.-in-computer-science'], ['M.S. in Software Engineering', '/academics/graduate-programs/thesis-based/m.s.-in-software-engineering'], ['M.S. in Security & Info Assurance', '/academics/graduate-programs/thesis-based/m.s.-in-security-info-assurance'], ['M.S. in Artificial Intelligence', '/academics/graduate-programs/project-based/m.s.-in-artificial-intelligence'], ['M.S. in Cybersecurity', '/academics/graduate-programs/project-based/m.s.-in-cybersecurity'], ['M.S. in Visual and Spatial Computing', '/academics/graduate-programs/project-based/m.s.-in-visual-and-spatial-computing']],
-      COE: [['Undergraduate Programs', '/academics/undergraduate-programs'], ['Graduate Programs', '/academics/graduate-programs']],
-      MATH: [['BS in Mathematics', '/bsinmathematics'], ['BS in Applied Mathematics and AI', '/undergraduateprogram/bs-in-applied-mathematics-and-ai'], ['BS in Data Science and Engineering', '/undergraduateprogram/bs-in-data-science-and-engineering'], ['BS in Actuarial Science & Financial Mathematics', '/ProgramMissionandObjectives'], ['Minor in Mathematics', '/undergraduateprogram/minor-in-mathematics'], ['CX: Data Science & Analytics', '/math.kfupm.edu.sa/cx-programs-hosted-by-mathematics-department/data-science-analytics'], ['CX: Business Analytics (STAT 310)', '/cx-programs-hosted-by-other-dept.-(math-stat-courses)/cx-business-analytics-(stat-310-regression-analysis)'], ['CX: Decision Analytics (MATH 407)', '/decision-analytics-(math-407-applied-game-theory)'], ['M.S. in Mathematics', '/msinmathematics'], ['M.S. in Applied Statistics', '/ms-in-applied-statistics'], ['M.S. (Project-Based)', '/msprojectbased'], ['Ph.D. in Mathematics', '/phd-in-mathematics'], ['MSc Data Science & Analytics', '/academics/masterofscience-programs/msc-dsa'], ['Modeling and Simulation', '/academics/masterofscience--programs/modeling-and-simulation'], ['M.S. (Project-Based), other departments', '/graduate-program/master-of-science-(project-based)-hosted-by-other-dept.-(mathstat-courses)']],
-      ISE: [['BS in ISE', '/academics/undergraduate-program/bs-in-industrial-systems-engineering'], ['Degree Plan', '/academics/undergraduate-program/degree-plan-new'], ['CX: Decision Analytics', '/academics/undergraduate-program/concentration-cx-program-decision-analytics'], ['M.S. (Thesis-based) in ISE', '/academics/graduate-program/ms-program-in-ise'], ['M.S. in Maintenance and Reliability', '/academics/graduate-program/professional-master-mx-in-ise'], ['Ph.D. in ISE', '/academics/graduate-program/phd-program-in-ise']],
+      ICS: [
+        ['B.S. in Computer Science', '/academics/undergraduate-programs/b.s.-in-computer-science'],
+        ['B.S. in Software Engineering', '/academics/undergraduate-programs/b.s.-in-software-engineering'],
+        ['B.S. in AI and Cybersecurity', '/academics/undergraduate-programs/b.s.-in-artificial-intelligence-and-cybersecurity'],
+        ['CX in AI and Machine Learning', '/academics/undergraduate-programs/concentration-programs-(cx)/cx-in-artificial-intelligence-and-machine-learning'],
+        ['CX in Cybersecurity and Blockchain', '/academics/undergraduate-programs/concentration-programs-(cx)/cx-in-cybersecurity-and-blockchain'],
+        ['M.S. in Computer Science', '/academics/graduate-programs/thesis-based/m.s.-in-computer-science'],
+        ['M.S. in Software Engineering', '/academics/graduate-programs/thesis-based/m.s.-in-software-engineering'],
+        ['M.S. in Security & Info Assurance', '/academics/graduate-programs/thesis-based/m.s.-in-security-info-assurance'],
+        ['M.S. in Artificial Intelligence', '/academics/graduate-programs/project-based/m.s.-in-artificial-intelligence'],
+        ['M.S. in Cybersecurity', '/academics/graduate-programs/project-based/m.s.-in-cybersecurity'],
+        ['M.S. in Visual and Spatial Computing', '/academics/graduate-programs/project-based/m.s.-in-visual-and-spatial-computing'],
+        ['Ph.D. in Computer Science', '/academics/graduate-programs/ph.d.-in-computer-science'],
+        ['Direct Ph.D. in Computer Science', '/academics/graduate-programs/direct-ph.d.-in-computer-science'],
+      ],
+      ISE: [
+        ['BS in ISE', '/academics/undergraduate-program/bs-in-industrial-systems-engineering'],
+        ['CX: Decision Analytics', '/academics/undergraduate-program/concentration-cx-program-decision-analytics'],
+        ['ISE Program 128-CH Degree Plan with Internship', '/academics/undergraduate-program/degree-plan-new/ise-program-128-ch-degree-plan-with-internship'],
+        ['ISE Program 129-CH Degree Plan with Summer Training', '/academics/undergraduate-program/degree-plan-new/ise-program-128-ch-degree-plan-with-summer-training'],
+        ['Flow and Prerequisite Structure 128-CH with Internship', '/academics/undergraduate-program/degree-plan-new/flow-and-prerequisite-structure-ise-program-128-ch-with-intership'],
+        ['Flow and Prerequisite Structure 129-CH with Summer Training', '/academics/undergraduate-program/degree-plan-new/flow-and-prerequiste-structure-ise-program-128-ch-with-summer-training'],
+        ['M.S. (Thesis-based) in ISE', '/academics/graduate-program/ms-program-in-ise'],
+        ['M.S. in Maintenance and Reliability', '/academics/graduate-program/professional-master-mx-in-ise'],
+        ['Ph.D. in ISE', '/academics/graduate-program/phd-program-in-ise'],
+      ],
+      COE: [
+        ['B.S. in Computer Engineering (Admission and Graduation Requirements)', '/academics/undergraduate-programs/b.s.-in-computer-engineering'],
+        ['B.S. in Computer Engineering: Degree Information', '/academics/undergraduate-programs/b.s.-in-computer-engineering/degree-information-new'],
+        ['B.S. in Computer Engineering: Degree Information (new senior design project courses)', '/academics/undergraduate-programs/b.s.-in-computer-engineering/degree-information-with-new-senior-design-project-courses'],
+        ['B.S. in Computer Engineering: Program Plan', '/academics/undergraduate-programs/b.s.-in-computer-engineering/program-plan-(new)'],
+        ['B.S. in Semiconductor Design and Engineering (Admission and Graduation Requirements)', '/academics/undergraduate-programs/bs-in-semiconductor-design-and-engineering'],
+        ['B.S. in Semiconductor Design and Engineering: Program Plan (Semiconductor)', '/academics/undergraduate-programs/bs-in-semiconductor-design-and-engineering/program-plan'],
+        ['CX in Computer Networks', '/academics/undergraduate-programs/cx-programs/cx-in-computer-networks'],
+        ['CX in Cloud Computing', '/academics/undergraduate-programs/cx-programs/cx-in-cloud-computing'],
+        ['CX in Internet of Things', '/academics/undergraduate-programs/cx-programs/cx-in-internet-of-things'],
+        ['Concentration Programs Available to COE Students', '/academics/undergraduate-programs/cx-programs/concentration-programs-available-to-coe-students'],
+        ['M.S. in Computer Engineering (thesis-based)', '/academics/graduate-programs/thesis-based/ms-in-computer-engineering-(new)'],
+        ['Project-based MS in Computer Networks', '/academics/graduate-programs/mx-programs/mx-in-computer-networks'],
+        ['Project-based MS in Internet of Things & Embedded Systems', '/academics/graduate-programs/mx-programs/mx-in-internet-of-things-embedded-systems'],
+        ['Project-based MS in High Performance and Cloud Computing', '/academics/graduate-programs/mx-programs/mx-in-high-performance-and-cloud-computing'],
+        ['Project-based MS in Quantum Computing', '/academics/graduate-programs/mx-programs/mx-in-quantum-computing'],
+        ['PhD Admission and Program Requirements (new)', '/academics/graduate-programs/phd-program-program-(new)/admission-and-program-requirements'],
+        ['Degree Plan PhD Program (New)', '/academics/graduate-programs/phd-program-program-(new)/degree-plan-phd-program-(new)'],
+        ['Area Wise Distribution of Courses', '/academics/graduate-programs/phd-program-program-(new)/area-wise-distribution-of-courses'],
+      ],
+      MATH: [
+        ['BS in Mathematics', '/bsinmathematics'],
+        ['BS in Actuarial Science & Financial Mathematics', '/ProgramMissionandObjectives'],
+        ['BS in Applied Mathematics and AI (bs in applied mathematics and ai)', '/undergraduateprogram/bs-in-applied-mathematics-and-ai'],
+        ['BS in Data Science and Engineering (bs in data science and engineering)', '/undergraduateprogram/bs-in-data-science-and-engineering'],
+        ['Minor in Mathematics', '/undergraduateprogram/minor-in-mathematics'],
+        ['CX: Data Science & Analytics', '/math.kfupm.edu.sa/cx-programs-hosted-by-mathematics-department/data-science-analytics'],
+        ['CX: Business Analytics (STAT 310)', '/cx-programs-hosted-by-other-dept.-(math-stat-courses)/cx-business-analytics-(stat-310-regression-analysis)'],
+        ['CX: Decision Analytics (MATH 407)', '/decision-analytics-(math-407-applied-game-theory)'],
+        ['M.S. in Mathematics', '/msinmathematics'],
+        ['M.S. in Applied Statistics', '/ms-in-applied-statistics'],
+        ['Ph.D. in Mathematics', '/phd-in-mathematics'],
+        ['M.S. (Project-Based)', '/msprojectbased'],
+        ['MSc Data Science & Analytics', '/academics/masterofscience-programs/msc-dsa'],
+        ['Modeling and Simulation', '/academics/masterofscience--programs/modeling-and-simulation'],
+        ['M.S. (Project-Based), other departments', '/graduate-program/master-of-science-(project-based)-hosted-by-other-dept.-(mathstat-courses)'],
+        ['Ph.D. in Mathematics: Admission Requirements', '/phd-in-mathematics/admission-requirements'],
+        ['M.S. in Mathematics: Admission Requirements', '/msinmathematics/admission-requirements'],
+        ['M.S. in Applied Statistics: Admission Requirements', '/ms-in-applied-statistics/admission-requirements'],
+        ['Ph.D. in Mathematics: Degree Requirements', '/phd-in-mathematics/degree-requirements'],
+        ['Ph.D. in Mathematics: Degree Plan', '/phd-in-mathematics/degree-plan'],
+        ['Ph.D. in Mathematics: Ph.D. Comprehensive Exam', '/phd-in-mathematics/ph.d.-comprehensive-examination--general-information-and-policy'],
+        ['Ph.D. in Mathematics: M.Sc. Degree as an Exit', '/phd-in-mathematics/m.sc.-degree-as-an-exit'],
+        ['M.S. in Mathematics: Degree Requirements', '/msinmathematics/degree-requirements'],
+        ['M.S. in Mathematics: Degree Plan', '/msinmathematics/degree-plan'],
+        ['MS in Mathematics Roadmap', '/msinmathematics/ms-in-mathematics-roadmap'],
+        ['M.S. in Applied Statistics: Degree Requirements', '/ms-in-applied-statistics/requirements'],
+        ['M.S. in Applied Statistics: Degree Plan', '/ms-in-applied-statistics/degree-plan'],
+        ['BS in Mathematics: Mission, Goals & Objectives', '/bsinmathematics/bs-in-mathematics'],
+        ['BS in Mathematics: Student Outcomes', '/bsinmathematics/student-outcomes'],
+        ['BS in Mathematics: Degree Plan', '/bsinmathematics/degree-plan'],
+        ['BS in Mathematics: Requirements', '/bsinmathematics/requirements'],
+        ['BS in Mathematics: Flow chart', '/bsinmathematics/curriculum-flowchart'],
+        ['BS in Mathematics: Graduate Attributes', '/bsinmathematics/graduate-attributes'],
+        ['BS in Mathematics: Four-Year Undergraduate Courses Offering Plan', '/bsinmathematics/four-year-academic-plan'],
+        ['BS in Mathematics: Mathematics', '/bsinmathematics/latest-student-enrollment'],
+        ['BS in Actuarial Science & Financial Mathematics: Actuarial Science and Financial Mathematics', '/ProgramMissionandObjectives/program-mission-and-objectives'],
+        ['BS in Actuarial Science & Financial Mathematics: Program Mission, Objectives and Student Outcomes', '/ProgramMissionandObjectives/asfm-program-mission-and-objectives'],
+        ['BS in Actuarial Science & Financial Mathematics: Mapping of SOA Professional Exams to ASFM Courses', '/ProgramMissionandObjectives/soa-exams'],
+        ['BS in Actuarial Science and Financial Mathematics', '/ProgramMissionandObjectives/degree-plan'],
+        ['B.S. in Actuarial Science Curriculum', '/ProgramMissionandObjectives/requirements'],
+        ['BS in Actuarial Science & Financial Mathematics: Flow chart', '/ProgramMissionandObjectives/flow-chart'],
+        ['BS in Actuarial Science & Financial Mathematics: Annual Student Enrollment', '/ProgramMissionandObjectives/latest-student-enrollment'],
+        ['BS in Applied Mathematics and AI: Program General Information', '/undergraduateprogram/bs-in-applied-mathematics-and-ai/program-general-information'],
+        ['BS in Applied Mathematics and AI (mission goals and learning outcomes)', '/undergraduateprogram/bs-in-applied-mathematics-and-ai/mission--goals-and-learning-outcomes'],
+        ['BS in Data Science and Engineering Program', '/undergraduateprogram/bs-in-data-science-and-engineering/mission--goals--and-objectives'],
+        ['BS in Data Science and Engineering: Program Learning Outcomes', '/undergraduateprogram/bs-in-data-science-and-engineering/program-learning-outcomes'],
+        ['BS in Data Science and Engineering (degree plan)', '/undergraduateprogram/bs-in-data-science-and-engineering/degree-plan'],
+        ['BS in Data Science and Engineering Curriculum', '/undergraduateprogram/bs-in-data-science-and-engineering/degree-requirements-for-the-b.s.-degree-in-data-science-and-engineering-(data)'],
+        ['BS in Data Science and Engineering: Flowchart', '/undergraduateprogram/bs-in-data-science-and-engineering/flowchart'],
+        ['BS in Data Science and Engineering: Mapping Program Learning Outcomes to University Graduate Attributes', '/undergraduateprogram/bs-in-data-science-and-engineering/graduate-attributes'],
+        ['BS in Data Science and Engineering: Data Science and Engineering Course Paths', '/undergraduateprogram/bs-in-data-science-and-engineering/cx-programs-available-to-dse-students'],
+        ['Ph.D. in Mathematics: Mission, Objectives & Learning Outcomes', '/phd-in-mathematics/mission-objectives-learning-outcomes'],
+        ['Ph.D. in Mathematics: Flow Chart', '/phd-in-mathematics/flow-chart'],
+        ['M.S. in Mathematics: Mission, Objectives & Learning Outcomes', '/msinmathematics/mission-objectives-learning-outcomes'],
+        ['M.S. in Mathematics: Flow Chart', '/msinmathematics/curriculum-flow-chart'],
+        ['M.S. in Applied Statistics: Mission, Objective & Learning Outcomes', '/ms-in-applied-statistics/mission--objective---learning-outcomes'],
+        ['M.S. in Applied Statistics: Flow Chart', '/ms-in-applied-statistics/flow-chart'],
+        ['BS in Applied Mathematics and AI: PLOs Mapping Matrix', '/undergraduateprogram/bs-in-applied-mathematics-and-ai/plos-mapping-matrix'],
+        ['BS in Applied Mathematics and AI: Bachelor of Science in Applied Mathematics and AI', '/undergraduateprogram/bs-in-applied-mathematics-and-ai/study-plan'],
+        ['BS in Applied Mathematics and AI: Flowchart', '/undergraduateprogram/bs-in-applied-mathematics-and-ai/flowchart'],
+      ],
     },
+    pagesNote: 'COE, ISE and MATH split some programs into several pages (degree plan, outcomes, flow chart, admission); these are listed as "Program: part". They use the same program design, inside the program\'s side menu.',
   },
   {
     id: 'landing', name: 'Section page', status: 'options', built: 'block',
     what: 'The first page of a menu section: a short introduction and links to the pages under it, such as "Undergraduate Programs" or "Departments".',
-    have: ['Department cards (from Dean & Chairmen option 4)', 'CCM Programs, round 1: five options (two columns, department cards, program tiles, by level, expandable)', 'CCM Programs, round 2: option 1 (first choice), 1B (clearer headings), 2 and 3; order ICS, ISE, COE, MATH'],
+    have: ['Department cards (from Dean & Chairmen option 4)', 'CCM Programs, round 1: five options (two columns, department cards, program tiles, by level, expandable)', 'CCM Programs, round 2: option 1 (first choice), 1B (clearer headings), 2 and 3; order ICS, ISE, COE, MATH', 'CCM Programs, 2026-11-23: option 1 removed; three options: 1B (two columns with clear headings), 2 (department cards) and 3 (program tiles)'],
     need: ['A choice for the Programs page', 'Link cards: title, one line and a link (Departments page)'],
     sample: ['CCM', 'Programs', '/academics/programs'],
     work: { label: 'Open the Programs options (round 2)', href: '../CCM/pages/programs/index.html' },
     pages: {
-      CCM: [['Departments', '/academics/departments'], ['Programs', '/academics/programs'], ['Undergraduate Programs', '/academics/programs/undergraduate-programs'], ['Graduate Programs', '/academics/programs/graduate-programs']],
-      ICS: [['Undergraduate Programs', '/academics/undergraduate-programs'], ['Graduate Programs', '/academics/graduate-programs']],
-      COE: [],
-      MATH: [['Undergraduate Program', '/undergraduateprogram'], ['Graduate Program', '/graduate-program']],
-      ISE: [['About', '/about'], ['Academics', '/academics'], ['ISE Graduate Programs', '/academics/graduate-program/ise-graduate-programs'], ['People', '/people'], ['Research', '/research'], ['News & Events', '/news-and-events'], ['Students', '/students']],
+      CCM: [
+        ['Departments', '/academics/departments'],
+        ['Programs', '/academics/programs'],
+        ['Undergraduate Programs', '/academics/programs/undergraduate-programs'],
+        ['Graduate Programs', '/academics/programs/graduate-programs'],
+        ['Computer Engineering Department', '/academics/departments/department-detail/computer-engineering-department'],
+        ['Information and Computer Science Department', '/academics/departments/department-detail/information-and-computer-science-department'],
+        ['Industrial and Systems Engineering Department', '/academics/departments/department-detail/industrial-and-systems-engineering-department'],
+        ['Mathematics Department', '/academics/departments/department-detail/mathematics-department'],
+        ['Research', '/research'],
+        ['IT Services Details', '/it-services/it-services-details'],
+        ['CCM Network Accounts', '/it-services/ccm-network-accounts'],
+        ['Printing', '/it-services/printing'],
+        ['Home Directory Access', '/it-services/home-directory-access'],
+        ['Student Project Support', '/it-services/student-project-support'],
+        ['Remote Login and VPN', '/it-services/remote-login-and-vpn'],
+        ['Personal Website', '/it-services/personal-website'],
+        ['Software', '/it-services/software'],
+        ['Academic Initiative', '/it-services/academic-initiative'],
+        ['Security', '/it-services/security'],
+      ],
+      ICS: [
+        ['Academics', '/academics'],
+        ['Undergraduate Programs', '/academics/undergraduate-programs'],
+        ['Graduate Programs', '/academics/graduate-programs'],
+        ['Graduate Courses', '/academics/graduate-programs/graduate-courses'],
+        ['Research', '/research'],
+      ],
+      ISE: [['ISE Graduate Programs', '/academics/graduate-program/ise-graduate-programs'], ['ABET: ISE Degree Plan', '/academics/accreditation/abet-ise-degree-plan']],
+      COE: [['Undergraduate Programs', '/academics/undergraduate-programs'], ['Graduate Programs', '/academics/graduate-programs'], ['Accreditation', '/academics/accreditation']],
+      MATH: [
+        ['Academic Programs', '/academics/academic-programs'],
+        ['Graduate Program', '/graduate-program'],
+        ['Undergraduate Program', '/undergraduateprogram'],
+        ['Miscellaneous', '/miscellaneous'],
+        ['CX-Decision Analytics & CX-Business Analytics', '/cx-programs-hosted-by-other-dept.-(math-stat-courses)'],
+      ],
     },
   },
   {
@@ -313,9 +549,9 @@ const TYPES = [
     pages: {
       CCM: [['Contact Us', '/about-us/contact-us'], ['Contacts for Services', '/it-services/contacts-for-services']],
       ICS: [['Contact Us', '/about/contact-us']],
+      ISE: [['Contact Us', '/contact-us']],
       COE: [['Contact Us', '/about/contact-us']],
       MATH: [['Contact Us', '/aboutus']],
-      ISE: [['Contact Us', '/contact-us']],
     },
   },
   {
@@ -327,10 +563,22 @@ const TYPES = [
     sample: ['CCM', 'PC Labs in CCM', '/it-services/pc-labs-in-ccm'],
     pages: {
       CCM: [['PC Labs in CCM', '/it-services/pc-labs-in-ccm']],
-      ICS: [['All facilities', '/facilities'], ['Facility (one per lab)', '/facilities/facilities-detail/<name>'], ['Labs and Facilities', '/facilities/labs-and-facilities'], ['Teaching and Research Labs', '/facilities/teaching-and-research-labs']],
-      COE: [['Teaching Labs', '/academics/teaching-labs'], ['Computer Network Lab', '/lab-facilities/computer-network-lab'], ['Computer Organization and Assembly Language Lab', '/lab-facilities/computer-organization-and-assembly-language-lab'], ['Digital Logic Design Lab', '/lab-facilities/digital-logic-design-lab'], ['Embedded Systems Lab', '/lab-facilities/embedded-systems-lab'], ['Research Facilities', '/research/research-facilities']],
-      MATH: [],
+      ICS: [
+        ['All facilities', '/facilities'],
+        ['Labs and Facilities', '/facilities/labs-and-facilities'],
+        ['Teaching and Research Labs', '/facilities/teaching-and-research-labs'],
+        ['Facility (one per lab)', '/facilities/facilities-detail/<name>', 5],
+      ],
       ISE: [],
+      COE: [
+        ['Teaching Labs', '/academics/teaching-labs'],
+        ['Research Facilities', '/research/research-facilities'],
+        ['Computer Network Lab', '/lab-facilities/computer-network-lab'],
+        ['Digital Logic Design Lab', '/lab-facilities/digital-logic-design-lab'],
+        ['Embedded Systems Lab', '/lab-facilities/embedded-systems-lab'],
+        ['Computer Organization and Assembly Language Lab', '/lab-facilities/computer-organization-and-assembly-language-lab'],
+      ],
+      MATH: [],
     },
   },
   {
@@ -343,9 +591,9 @@ const TYPES = [
     pages: {
       CCM: [['Research Groups', '/research/research-groups']],
       ICS: [['Research Areas', '/research/research-areas']],
-      COE: [['Research Groups', '/research/research-groups']],
-      MATH: [['Faculty Research Interests', '/research/faculty-research-interests'], ['Mathematics Research Groups', '/research/mathematics-research-groups'], ['Publications', '/research/publications']],
       ISE: [['Research Areas', '/research/research-areas'], ['Research Statistics', '/research/research-statistics']],
+      COE: [['Research Groups', '/research/research-groups']],
+      MATH: [['Faculty Research Interests', '/research/faculty-research-interests'], ['Mathematics Research Groups', '/research/mathematics-research-groups']],
     },
   },
   {
@@ -353,11 +601,19 @@ const TYPES = [
     what: 'A list of files to download: forms, old exams, schedules. The files are uploaded to the site\'s Documents library.',
     have: [],
     need: ['Download list (name, file type, size, date)', 'Groups with headings'],
-    sample: ['MATH', 'Department Forms', '/miscellaneous/forms'],
+    sample: ['MATH', 'Department Forms', '/miscellaneous/forms/department-forms'],
     pages: {
-      CCM: [], ICS: [], COE: [],
-      MATH: [['Department Forms', '/miscellaneous/forms'], ['Exams', '/miscellaneous/exam'], ['Sample of Mid-Term Exams', '/miscellaneous/sample-of-mid-term-exams']],
+      CCM: [['Smart-Screen Software and Manual', '/it-services/software/smart-screen-software-and-manual']],
+      ICS: [['Graduate Guidelines and Forms', '/academics/graduate-programs/graduate-guidelines-and-forms'], ['Student Guides', '/academics/graduate-programs/student-guides']],
       ISE: [],
+      COE: [['ABET Activity Reports', '/academics/accreditation/abet-activity-reports'], ['Bulletins & Forms', '/academics/undergraduate-programs/bulletins-forms'], ['PhD Comprehensive Exam Sample', '/academics/graduate-programs/phd-program-program-(new)/sample-phd-comprehensive-exam']],
+      MATH: [
+        ['Syllabus', '/miscellaneous/syllabus'],
+        ['Exams', '/miscellaneous/exam'],
+        ['Sample of Mid-Term Exams', '/miscellaneous/sample-of-mid-term-exams'],
+        ['Department Forms', '/miscellaneous/forms/department-forms'],
+        ['Office Hours', '/miscellaneous/forms/office-hours'],
+      ],
     },
   },
   {
@@ -367,9 +623,28 @@ const TYPES = [
     need: ['Course rows that open (code, title, credits, description)', 'Jump links by level or subject'],
     sample: ['MATH', 'MATH graduate courses', '/graduate-program/ms-ph.d-in-mathematics-(all-courses-descriptions)'],
     pages: {
-      CCM: [], ICS: [], COE: [],
-      MATH: [['MATH graduate courses', '/graduate-program/ms-ph.d-in-mathematics-(all-courses-descriptions)'], ['ASTA graduate courses', '/asta-graduate-courses-description'], ['Syllabus', '/miscellaneous/syllabus']],
-      ISE: [['ISE Graduate Courses', '/academics/graduate-program/ise-graduate-courses-description']],
+      CCM: [],
+      ICS: [
+        ['Concentration Mapping Computer Science', '/academics/undergraduate-programs/concentration-programs-(cx)/concentration-mapping-computer-science'],
+        ['Concentration Mapping Software Engineering', '/academics/undergraduate-programs/concentration-programs-(cx)/concentration-mapping-software-engineering'],
+        ['ICS Graduate Courses', '/academics/graduate-programs/graduate-courses/ics-graduate-courses'],
+        ['SWE Graduate Courses', '/academics/graduate-programs/graduate-courses/swe-graduate-courses'],
+        ['SEC Graduate Courses', '/academics/graduate-programs/graduate-courses/sec-graduate-courses'],
+        ['MX Graduate Courses', '/academics/graduate-programs/graduate-courses/mx-graduate-courses'],
+      ],
+      ISE: [['ISE Course Description', '/academics/undergraduate-program/degree-plan-new/ise-course-description'], ['ISE Graduate Courses', '/academics/graduate-program/ise-graduate-courses-description']],
+      COE: [['Undergraduate Courses', '/academics/undergraduate-programs/b.s.-in-computer-engineering/undergraduate-courses-(new)'], ['List of Electives', '/academics/undergraduate-programs/b.s.-in-computer-engineering/list-of-electives-(new)'], ['List of COE Graduate Courses', '/academics/graduate-programs/list-of-coe-graduate-courses']],
+      MATH: [
+        ['MATH graduate courses', '/graduate-program/ms-ph.d-in-mathematics-(all-courses-descriptions)'],
+        ['ASTA graduate courses', '/asta-graduate-courses-description'],
+        ['Course Description (course description)', '/phd-in-mathematics/course-description'],
+        ['Course Description (course description)', '/msinmathematics/course-description'],
+        ['Course Description (course description)', '/ms-in-applied-statistics/course-description'],
+        ['Mathematics Courses', '/bsinmathematics/course-description'],
+        ['Program Course Catalogue', '/ProgramMissionandObjectives/course-description'],
+        ['BS in Data Science and Engineering Course Descriptions', '/undergraduateprogram/bs-in-data-science-and-engineering/course-description'],
+        ['Course Description (course description)', '/undergraduateprogram/bs-in-applied-mathematics-and-ai/course-description'],
+      ],
     },
   },
   {
@@ -379,24 +654,63 @@ const TYPES = [
     need: ['News cards', 'Event cards with a date badge', 'Article layout', 'Seminar list'],
     sample: ['CCM', 'News', '/news'],
     pages: {
-      CCM: [['News', '/news'], ['News article', '/news/news-detail/<name>'], ['Events', '/events'], ['Event', '/events/events-details/<name>']],
-      ICS: [['Events', '/events']],
-      COE: [['Event', '/events/<name>']],
-      MATH: [['News', '/news'], ['News article', '/news/<name>'], ['Seminars', '/miscellaneous/seminars'], ['Gallery', '/gallery/<name>']],
-      ISE: [['Faculty Seminar Series', '/news-and-events/faculty-seminar-series'], ['Graduate Seminar Series', '/news-and-events/graduate-seminar-series'], ['Guest Seminar Series', '/news-and-events/guest-seminar-series'], ['ISE Industry Talks', '/news-and-events/ise-industry-talks']],
+      CCM: [
+        ['News', '/news'],
+        ['Events', '/events'],
+        ['News article', '/news/news-detail/<name>', 19],
+        ['Event', '/events/events-details/<name>', 168],
+      ],
+      ICS: [
+        ['Events', '/events'],
+        ['News', '/news'],
+        ['Event', '/events/<name>', 15, '3 test events not counted'],
+        ['News article', '/news/news-details/<name>', 5, 'Not in the menu; the newest is from 2021'],
+      ],
+      ISE: [
+        ['News & Events', '/news-and-events'],
+        ['Faculty Seminar Series', '/news-and-events/faculty-seminar-series'],
+        ['Graduate Seminar Series', '/news-and-events/graduate-seminar-series'],
+        ['Guest Seminar Series', '/news-and-events/guest-seminar-series'],
+        ['ISE Industry Talks', '/news-and-events/ise-industry-talks'],
+        ['News article', '/news-and-events/<name>', 15, 'All 15 links show "page not found" today'],
+        ['Seminar or talk', '/news-and-events/<series>/<name>', 3, 'One of the 3 links shows "page not found" today'],
+      ],
+      COE: [['News', '/news'], ['Events', '/events'], ['Event', '/events/<name>', 16]],
+      MATH: [
+        ['Seminars', '/miscellaneous/seminars'],
+        ['Weekly Seminars (seminar schedule)', '/miscellaneous/seminars/seminar-schedule'],
+        ['Weekly Seminars (monday seminars)', '/miscellaneous/seminars/monday-seminars'],
+        ['Weekly Seminars (monday seminars at 1 00 pm)', '/miscellaneous/seminars/monday-seminars-at-1-00-pm'],
+        ['Weekly Seminars (wednesday seminars)', '/miscellaneous/seminars/wednesday-seminars'],
+        ['Guest Seminars', '/miscellaneous/seminars/guest-seminar'],
+        ['News', '/news'],
+        ['Gallery', '/gallery'],
+        ['News article', '/news/<name>', 4],
+        ['Photo album', '/gallery/<name>', 7],
+      ],
     },
+    pagesNote: 'ISE: the news article links on News & Events show "page not found" today. ICS: /news is not in the menu and its newest article is from 2021.',
   },
   {
-    id: 'profile', name: 'Person profile', status: 'todo', built: 'widget',
+    id: 'profile', name: 'Person profile', status: 'options', built: 'widget',
     what: 'One person\'s page: photo, title, contact details, biography, research and publications. Read from Content → People.',
-    have: ['Profile pop-up (a short version)'],
-    need: ['Profile header', 'Sections: biography, research, teaching, publications'],
+    have: ['Profile pop-up (a short version)', 'Round 1, 2026-11-23: four options (side card, header band, at a glance, portrait stage as the WOW option), each with a full profile (the MATH chairman) and a short one (the CCM Dean); the sections use the text page choices', 'Round 2, 2026-11-23: the Dean\'s profile as it should be (invented data in red), research numbers in every option, ORCID / Pure / Scopus links, courses removed, one column; option 2 with the white FAST Matrix; option 4 reworked as Spotlight; what top universities show, with About, Awards and a "Profile updated" line added as suggestions'],
+    need: ['Round 5, 2026-11-23: option 1 (side card) is the first choice, with three looks for the research numbers (icons, tiles, card); options 2–4 use side headings as the base and the centred column as the second choice; option 2 with or without the section strip. For the manager to choose.', 'Later: the widget template over Content → People (each part shows only when the person has it)'],
     sample: ['CCM', 'The Dean\'s profile', '/peoples/dean-chairmen/people-detail/dr.-abdullah-sultan'],
+    work: { label: 'Open the four options (round 1)', href: '../CCM/pages/person-profile/index.html' },
     pages: {
-      CCM: [['Person profile', '/peoples/dean-chairmen/people-detail/<name>']],
-      ICS: [], COE: [], MATH: [], ISE: [],
+      CCM: [['Person profile', '/peoples/dean-chairmen/people-detail/<name>', 19, 'Dean, chairmen and college staff']],
+      ICS: [
+        ['Faculty profile', '/people/faculty/faculty-details/<name>', 51],
+        ['Staff profile', '/people/ICSStaff/staff-details/<name>', 4],
+        ['Affiliate profile', '/people/ics-affiliates/<name>', 6],
+        ['Previous chairman profile', '/people/previouschairmen/<name>', 3],
+      ],
+      ISE: [['Faculty profile', '/people/faculty/<name>', 36]],
+      COE: [['Faculty profile', '/people/faculty/faculty-details/<name>', 35], ['Staff profile', '/people/staff/<name>', 3]],
+      MATH: [['Faculty profile', '/people/math-faculty-directory/<name>', 58], ['Staff profile', '/people/staff/!staff/<name>', 5]],
     },
-    pagesNote: 'The department sites may have profile pages too. We check when we start each one.',
+    pagesNote: 'Every site has profiles: one page per person, all built from one design.',
   },
   {
     id: 'home', name: 'Home page', status: 'options', built: 'template',
@@ -409,10 +723,64 @@ const TYPES = [
   },
 ];
 
+// Found on the sites but not designed: [title, address, why]
+const SKIPPED = {
+  CCM: [
+    ['Home', '/home', 'Another address for a page already listed'],
+    ['Overview', '/about-us', 'Another address for a page already listed'],
+    ['Departments', '/academics', 'Another address for a page already listed'],
+    ['Departments (4 alias URLs)', '/academics/departments/<dept-slug>', 'Another address for a page already listed'],
+    ['Dean & Chairmen', '/peoples', 'Another address for a page already listed'],
+  ],
+  ICS: [
+    ['Faculty - New', '/people/faculty---new', 'Draft of a new faculty layout, still in the menu'],
+    ['Faculty Studio Connection Test', '/facilities/faculty-studio-connection-test', 'Test page ("Add page title here"), still in the menu'],
+    ['Research Newsletter', '/research/research-newsletter', 'Broken link (404) on the site'],
+    ['(broken link)', '/about/chairman&', 'Broken link (400) on the site'],
+  ],
+  ISE: [
+    ['About', '/about', 'Only redirects to Chairman Message'],
+    ['Academics', '/academics', 'Server error today; menu heading only'],
+    ['Degree Plan', '/academics/undergraduate-program/degree-plan-new', 'Only redirects to ABET - ISE Degree Plan'],
+    ['People', '/people', 'Only redirects to Faculty'],
+    ['Research', '/research', 'Server error today; menu heading only'],
+    ['Students', '/students', 'Only redirects to ISE Club'],
+    ['Testing', '/testing', 'Test page'],
+    ['Standard Page - 1', '/testing/standard-page-1', 'Test page'],
+    ['Standard Page - 2', '/testing/standard-page-2', 'Test page'],
+    ['Program-1', '/academics/program-1', 'Test page'],
+    ['Program-2', '/academics/program-2', 'Test page'],
+    ['Sub-Prog-1', '/academics/program-1/sub-prog-1', 'Test page'],
+    ['Sub-Prog-2', '/academics/program-1/sub-prog-2', 'Test page'],
+    ['Sub-Prog-3', '/academics/program-2/sub-prog-3', 'Test page'],
+  ],
+  COE: [
+    ['PhD Admission and Program Requirements', '/academics/graduate-programs/phd-program/admission-and-program-requirements', 'Older copy of a newer page, not in the menu'],
+    ['Topics for PhD Comprehensive Examination', '/academics/graduate-programs/phd-program/topics-for-phd-comprehensive-examination', 'Older copy of a newer page, not in the menu'],
+    ['Degree Plan (PhD Program)', '/academics/graduate-programs/phd-program/degree-plan-(phd-program)', 'Older copy of a newer page, not in the menu'],
+  ],
+  MATH: [
+    ['Master of Science (Project-Based) Hosted by Mathematics Dept.', '/academics/masterofscience--programs', 'Almost empty menu heading'],
+    ['Master of Science (Project-Based) Hosted by Mathematics Dept.', '/academics', 'Almost empty menu heading'],
+    ['Publications', '/research/publications', 'Only opens another website'],
+    ['Weekly Seminar Slot Booking', '/miscellaneous/weekly-seminar-slot-booking', 'Only opens another website'],
+    ['Room Reservation', '/miscellaneous/forms/room-reservation', 'Only opens another website'],
+    ['Weekly Seminar Slot Reservation', '/miscellaneous/forms/weekly-seminar-slot-reservation', 'Only opens another website'],
+    ['Undergraduate Admission', '/undergraduateprogram/admission', 'Only opens another website'],
+    ['Graduate Admission', '/graduate-program/admission', 'Only opens another website'],
+    ['Accreditation', '/academics/Accreditation', 'Only opens NCAAA Accreditation'],
+    ['Department Forms', '/miscellaneous/forms', 'Only opens Department Forms (/miscellaneous/forms/department-forms)'],
+    ['Office Hours Posting', '/miscellaneous/office-hours-posting', 'Only opens Office Hours (/miscellaneous/forms/office-hours)'],
+  ],
+};
+
 // ---------------------------------------------------------------------------
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const count = (t, s) => (t.pages[s] ?? []).length;
+const size = (e) => e[2] ?? 1;
+const count = (t, s) => (t.pages[s] ?? []).reduce((n, e) => n + size(e), 0);
+const detail = (t, s) => (t.pages[s] ?? []).reduce((n, e) => n + (e[2] ?? 0), 0);
 const total = (t, sites = SITES) => sites.reduce((n, s) => n + count(t, s), 0);
+const totalDetail = (sites = SITES) => TYPES.reduce((n, t) => n + sites.reduce((m, s) => m + detail(t, s), 0), 0);
 const active = SITES.filter((s) => !LATER.has(s));
 const chip = (kind, label) => `<span class="pt-chip pt-chip--${kind}">${esc(label)}</span>`;
 const link = (site, title, addr) => addr.includes('<')
@@ -424,6 +792,7 @@ const allPages = TYPES.reduce((n, t) => n + total(t), 0);
 document.getElementById('stats').innerHTML = [
   [TYPES.length, 'page types'],
   [TYPES.reduce((n, t) => n + total(t, active), 0), 'pages on CCM, ICS, COE and MATH'],
+  [totalDetail(active), 'of them detail pages (profiles, news, events)'],
   [allPages, 'pages with ISE (on hold)'],
   [TYPES.filter((t) => t.built === 'block').length, 'types we can build now'],
 ].map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('');
@@ -435,12 +804,14 @@ tbl.tHead.innerHTML = `<tr><th scope="col">#</th><th scope="col">Page type</th>$
 tbl.tBodies[0].innerHTML = TYPES.map((t, i) => `<tr>
   <td class="pt-num">${i + 1}</td>
   <th scope="row"><a href="#type-${t.id}">${esc(t.name)}</a></th>
-  ${SITES.map((s) => `<td class="pt-num${count(t, s) ? '' : ' pt-zero'}">${count(t, s) || '–'}</td>`).join('')}
+  ${SITES.map((s) => `<td class="pt-num${count(t, s) ? '' : ' pt-zero'}"${detail(t, s) ? ` title="${count(t, s) - detail(t, s)} single pages + ${detail(t, s)} detail pages"` : ''}>${count(t, s) || '–'}</td>`).join('')}
   <td class="pt-num"><b>${total(t)}</b></td>
   <td>${chip(t.built, BUILT[t.built])}</td>
   <td>${chip(t.status, STATUS[t.status])}</td></tr>`).join('');
 tbl.tFoot.innerHTML = `<tr><td></td><th scope="row">All pages</th>${SITES.map((s) =>
-  `<td class="pt-num">${TYPES.reduce((n, t) => n + count(t, s), 0)}</td>`).join('')}<td class="pt-num">${allPages}</td><td></td><td></td></tr>`;
+  `<td class="pt-num">${TYPES.reduce((n, t) => n + count(t, s), 0)}</td>`).join('')}<td class="pt-num">${allPages}</td><td></td><td></td></tr>
+<tr class="pt-detail-row"><td></td><th scope="row">Of them, detail pages</th>${SITES.map((s) =>
+  `<td class="pt-num">${totalDetail([s])}</td>`).join('')}<td class="pt-num">${totalDetail()}</td><td></td><td></td></tr>`;
 
 // One card per type
 const list = (items) => items.length ? `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : 'Nothing yet';
@@ -458,7 +829,7 @@ document.getElementById('types').insertAdjacentHTML('beforeend', TYPES.map((t, i
         <dd>${t.sample[0]}: ${link(t.sample[0], t.sample[1], t.sample[2])}</dd>
         ${t.work ? `<dt>Work so far</dt><dd><a href="${t.work.href}">${esc(t.work.label)}</a></dd>` : ''}
         <dt>Pages</dt>
-        <dd>${SITES.filter((s) => count(t, s)).map((s) => `${s} ${count(t, s)}`).join(' · ') || 'None found yet'}</dd>
+        <dd>${SITES.filter((s) => count(t, s)).map((s) => `${s} ${count(t, s)}${detail(t, s) ? ` <span class="pt-muted">(${detail(t, s) === count(t, s) ? 'all' : detail(t, s)} detail)</span>` : ''}`).join(' · ') || 'None found yet'}</dd>
       </dl>
       <dl>
         <dt>Parts we already have</dt><dd>${list(t.have)}</dd>
@@ -466,14 +837,18 @@ document.getElementById('types').insertAdjacentHTML('beforeend', TYPES.map((t, i
       </dl>
     </div>
     <details>
-      <summary>See all ${total(t)} page${total(t) === 1 ? '' : 's'}</summary>
+      <summary>See all ${total(t)} page${total(t) === 1 ? '' : 's'}${SITES.some((s) => detail(t, s)) ? ' (detail pages as one line each)' : ''}</summary>
       <div class="pt-pages">
         ${SITES.filter((s) => count(t, s)).map((s) => `<div><h4>${s}${LATER.has(s) ? ' <span class="pt-later">(later)</span>' : ''}</h4><ul>${
-          t.pages[s].map(([title, addr]) => `<li>${link(s, title, addr)}</li>`).join('')}</ul></div>`).join('')}
+          t.pages[s].map(([title, addr, n, note]) => `<li>${link(s, title, addr)}${n ? ` <span class="pt-muted">· ${n} page${n === 1 ? '' : 's'}</span>` : ''}${note ? ` <span class="pt-muted">(${esc(note)})</span>` : ''}</li>`).join('')}</ul></div>`).join('')}
         ${t.pagesNote ? `<p class="pt-pages__note">${esc(t.pagesNote)}</p>` : ''}
       </div>
     </details>
   </article>`).join(''));
+
+// Pages we don't design
+document.getElementById('skipped').innerHTML = SITES.filter((s) => SKIPPED[s].length).map((s) => `<div><h4>${s}${LATER.has(s) ? ' <span class="pt-later">(later)</span>' : ''}</h4><ul>${
+  SKIPPED[s].map(([title, addr, why]) => `<li>${link(s, title, addr)}<span class="pt-muted">: ${esc(why)}</span></li>`).join('')}</ul></div>`).join('');
 </script>
 </body>
 </html>

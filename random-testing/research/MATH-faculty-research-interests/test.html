@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ccm-live-url" content="https://math.kfupm.edu.sa/research/faculty-research-interests">
+  <meta name="ccm-live-section" content="Add Content Here">
+  <title>Test: Research map on MATH Faculty Research Interests</title>
+
+  <!-- The live MATH site's theme (its header and footer use it). -->
+  <link href="https://math.kfupm.edu.sa/ResourcePackages/MATH/assets/dist/css/main.min.css?package=MATH" rel="stylesheet" type="text/css">
+  <link href="https://math.kfupm.edu.sa/ResourcePackages/MATH/assets/dist/css/all-style.min.css?package=MATH" rel="stylesheet" type="text/css">
+  <link href="https://math.kfupm.edu.sa/ResourcePackages/MATH/assets/dist/css/custom-math.css?package=MATH" rel="stylesheet" type="text/css">
+
+  <link rel="stylesheet" href="../../../design-system/ccm.css">
+  <link rel="stylesheet" href="../../../design-system/preview.css">
+  <script src="live-frame.js" defer></script>
+  <script src="../../../design-system/preview.js" defer></script>
+</head>
+<body>
+  <nav class="preview-bar" aria-label="Test pages">
+    <a href="../../index.html">&larr; All tests</a>
+    <span>TEST v2 (content reorganised, small fixes): Research map (option 5, light) applied to MATH Faculty Research Interests. Picked as the hardest case.</span>
+  </nav>
+
+  <div class="ccm-scope">
+    <!-- SITEFINITY:START -->
+    <!-- rt- additions (gaps): ring set for 13 circles (this page has 6); a page width and margins for a one-column page; a divider between topics. -->
+    <style>
+      .rt-page { max-width: var(--ccm-container-max); margin-inline: auto; padding-inline: var(--ccm-page-margin); }
+      .rt-topic { display: grid; gap: var(--ccm-space-2); padding-top: var(--ccm-space-4); border-top: var(--ccm-border-hairline) solid var(--ccm-line); }
+      .rt-topic .ccm-affil__names { margin: 0; }
+      @supports (top: calc(1px * sin(1deg))) and (width: hypot(1px, 1px)) {
+        @container (min-width: 720px) {
+          .rt-ring6 .ccm-rmap__node { --a: calc(var(--i) * 360deg / 6); }
+          .rt-ring6 .ccm-rmap__node:nth-child(n+5) > a {
+            flex-direction: row-reverse;
+            text-align: right;
+            translate: calc(var(--d) / 2 - 100%) -50%;
+          }
+        }
+      }
+    </style>
+    <div class="rt-page">
+    <section class="ccm-section ccm-rmap ccm-look-light rt-ring6" aria-labelledby="rmap-h">
+      <div class="ccm-rmap__intro">
+        <p class="ccm-rmap__eyebrow">Mathematics Department</p>
+        <h2 class="ccm-rmap__title" id="rmap-h">Research Areas &amp; Faculty Collaboration</h2>
+        <p class="ccm-rmap__text">The Mathematics Department actively collaborates with researchers across disciplines through diverse research areas spanning mathematics, statistics, computational science, optimization, numerical analysis, and applied sciences. The number in a circle is how many of the 20 research topics sit in that area. Placing the topics under the department’s six research areas is a proposal, to be confirmed with the department. Choose an area to read its topics.</p>
+      </div>
+      <div class="ccm-rmap__map">
+        <p class="ccm-rmap__hub"><span class="ccm-rmap__hub-num">20</span> <span class="ccm-rmap__hub-label">Research Topics</span></p>
+        <ol class="ccm-rmap__nodes">
+          <li class="ccm-rmap__node ccm-rmap__node--m"><a href="#area-alg" aria-label="Algebra, Geometry and Topology: 6 topics"><span class="ccm-rmap__num">6</span> <span class="ccm-rmap__name">Algebra, Geometry and Topology</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--xs"><a href="#area-comp" aria-label="Computational and Data-Driven Mathematics: 3 topics"><span class="ccm-rmap__num">3</span> <span class="ccm-rmap__name">Computational and Data-Driven Mathematics</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--xs"><a href="#area-graph" aria-label="Graph Theory, Combinatorics and Machine Learning: 1 topic"><span class="ccm-rmap__num">1</span> <span class="ccm-rmap__name">Graph Theory, Combinatorics and Machine Learning</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--xs"><a href="#area-phys" aria-label="Mathematical Physics and Analysis: 3 topics"><span class="ccm-rmap__num">3</span> <span class="ccm-rmap__name">Mathematical Physics and Analysis</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--s"><a href="#area-opt" aria-label="Optimization, Dynamics, Control and Applied Mathematics: 4 topics"><span class="ccm-rmap__num">4</span> <span class="ccm-rmap__name">Optimization, Dynamics, Control and Applied Mathematics</span></a></li>
+          <li class="ccm-rmap__node ccm-rmap__node--xs"><a href="#area-prob" aria-label="Probability, Statistics and Stochastic Modeling: 3 topics"><span class="ccm-rmap__num">3</span> <span class="ccm-rmap__name">Probability, Statistics and Stochastic Modeling</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ccm-section" aria-labelledby="topics-h">
+      <h2 class="ccm-section__title" id="topics-h">Topics by Research Area</h2>
+      <ol class="ccm-center-list">
+        <li class="ccm-center-row" id="area-alg">
+          <p class="ccm-center-row__num">6 <span class="ccm-sr-only">topics</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Algebra, Geometry and Topology</h3>
+            <p class="ccm-center-row__desc">Foundational work in algebra, geometry, topology, analysis, and mathematical physics advances the theoretical framework of modern mathematics.</p>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Theory of Categories, Combinatorics on Words, General Topology and its Applications</strong></h4>
+              <p class="ccm-center-row__desc">Combinatorics on words and category theory may interest computer scientists; digital topology, a part of general topology, can be applied to digital image processing.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Jawad Abuhlail, Dr. Adel Khalfallah, Dr. Dhaker Kroumi, Prof. Monther Alfuraidan</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Commutative Algebra</strong></h4>
+              <p class="ccm-center-row__desc">Multiplicative ideal theory, ring theory and module theory. As pure mathematics, its applications are still far from understood.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Prof. Salah Kabbaj</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Commutative Algebra and its Homological and Geometric Aspects</strong></h4>
+              <p class="ccm-center-row__desc">The study of commutative rings, which grew out of algebraic geometry and algebraic number theory and now provides the local tools for modern algebraic geometry.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Prof. Jawad Abuihlail, Prof. Othman Echi, Prof. Abdelslam Mimouni</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Hyperbolic Complex Spaces and Nonstandard Analysis</strong></h4>
+              <p class="ccm-center-row__desc">Hyperbolic geometry, a non-Euclidean geometry, and nonstandard analysis, which uses hyperreal numbers to allow genuine infinitesimals.</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Semigroup Theory</strong></h4>
+              <p class="ccm-center-row__desc">Combinatorial properties of transformation semigroups.</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Differential Geometry and Complex Analysis</strong></h4>
+              <p class="ccm-center-row__desc">Spaces of complex structures and analytic functions on them, a main subject of mathematics that also relates to modern physical models.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Adel Khalfallah</p>
+            </div>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="area-comp">
+          <p class="ccm-center-row__num">3 <span class="ccm-sr-only">topics</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Computational and Data-Driven Mathematics</h3>
+            <p class="ccm-center-row__desc">Computational and data-driven mathematics addresses large-scale computation, uncertainty, and inference.</p>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Computational Fluid Dynamics, Two-Phase Flows and Numerical Linear Algebra</strong></h4>
+              <p class="ccm-center-row__desc">Numerical solution of PDE models, including the Navier-Stokes equations for incompressible viscous fluids and moving-boundary and two-phase flows (droplet impact, jet breakup, tumor growth), and the fast linear and nonlinear solvers, such as conjugate gradient methods, that they need.</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Multiscale Simulation in Porous Media</strong></h4>
+              <p class="ccm-center-row__desc">Efficient multiscale methods for simulating systems in heterogeneous porous media, as in petroleum engineering and geosciences, where traditional high-resolution methods are expensive.</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Image Analysis, Numerical Methods for Differential Equations and Machine Learning for PDE</strong></h4>
+              <p class="ccm-center-row__desc">Structure-preserving numerical methods for partial differential equations, compared with solutions from physics-informed neural networks.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Prof. Khaled Furati, Dr. Ibrahim Sarumi</p>
+            </div>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="area-graph">
+          <p class="ccm-center-row__num">1 <span class="ccm-sr-only">topic</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Graph Theory, Combinatorics and Machine Learning</h3>
+            <p class="ccm-center-row__desc">Research in graph theory, combinatorics, and machine learning explores discrete structures and algorithms relevant to data, networks, and intelligent systems.</p>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Graph Theory</strong></h4>
+              <p class="ccm-center-row__desc">Problems with a natural network structure, such as road networks, telephone and communication networks, and computer systems.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Prof. Monther Alfuraidan, Dr. Ibrahim Sarumi</p>
+            </div>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="area-phys">
+          <p class="ccm-center-row__num">3 <span class="ccm-sr-only">topics</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Mathematical Physics and Analysis</h3>
+            <p class="ccm-center-row__desc">Foundational work in algebra, geometry, topology, analysis, and mathematical physics advances the theoretical framework of modern mathematics.</p>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Differential Equations (Ordinary, Partial, Integro- and Fractional), Inequalities and Neural Network Theory</strong></h4>
+              <p class="ccm-center-row__desc">Local and global existence, boundedness, regularity and asymptotic behavior (stability, decay rates, blow-up) of solutions to these equations and systems, which arise in viscoelastic, thermoelastic, Timoshenko, laminated-structure and population-dynamics models.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Prof. Khaled Furati, Dr. Mohammed Kafini, Dr. Shahzad Sarwar, Dr. Ahmed Bonfoh, Dr. M. Yousuf, Dr. Waled Al-Khulaifi, Dr. Ibrahim Sarumi</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Categorical Quantum Mechanics</strong></h4>
+              <p class="ccm-center-row__desc">Quantum mechanical phenomena explored with category theory, with applications to natural language processing from a foundational perspective.</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>General Relativity, Differential Geometry and Lie Symmetry Methods</strong></h4>
+              <p class="ccm-center-row__desc">Spacetime symmetries, Lie symmetries of the Ricci and Riemann tensors, Lie point symmetries for analytic solutions of nonlinear PDEs, and particle dynamics near massive objects in non-standard Einstein theories.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Muhammad Yousuf</p>
+            </div>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="area-opt">
+          <p class="ccm-center-row__num">4 <span class="ccm-sr-only">topics</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Optimization, Dynamics, Control and Applied Mathematics</h3>
+            <p class="ccm-center-row__desc">Research in optimization, dynamics, control, and applied mathematics focuses on modeling, analysis, and decision-making in complex systems.</p>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Solid-Fluid Interaction, Heat Transfer</strong></h4>
+              <p class="ccm-center-row__desc">Flow through channels of different cross-sections, capillary rise and steady streaming, extended to heat transfer by conduction and convection, including heat from particles of different shapes in a flowing fluid.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Faisal Fairag</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Shape Optimization</strong></h4>
+              <p class="ccm-center-row__desc">Sharp spectral inequalities, for example inequalities relating the eigenvalues of the Laplacian on a measurable set to geometric functionals.</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Game Theory and Heuristic Optimization</strong></h4>
+              <p class="ccm-center-row__desc">Algorithm design for theory and applications: vehicle routing and smart grids (forecasting, solution design, exact and heuristic optimization), equilibrium enumeration and refinement in game theory, and management and operations problems.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Mohamed Al-Shahrani, Prof. Izhar Ahmad, Prof. Suleman Al-Homidan</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Convex Analysis and Vector Optimization</strong></h4>
+              <p class="ccm-center-row__desc">Optimality conditions and duality for vector optimization under convexity and generalized convexity, and the relation between vector variational inequalities and vector optimization on Riemannian manifolds.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Prof. Suleman Al-Homidan, Dr. Mohammed Alshahrani</p>
+            </div>
+          </div>
+        </li>
+        <li class="ccm-center-row" id="area-prob">
+          <p class="ccm-center-row__num">3 <span class="ccm-sr-only">topics</span></p>
+          <div class="ccm-center-row__body">
+            <h3 class="ccm-center-row__name">Probability, Statistics and Stochastic Modeling</h3>
+            <p class="ccm-center-row__desc">Probability, statistics, and stochastic modeling address the large-scale computation, uncertainty, and inference.</p>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Statistical Process Control</strong></h4>
+              <p class="ccm-center-row__desc">Monitoring tools that flag special causes in manufacturing and service processes and improve process quality, with applications in health, business and engineering.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Nasir Abbas</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Stochastic PDEs, Stochastic Processes, and Asymptotic and Perturbation Theory</strong></h4>
+              <p class="ccm-center-row__desc">Applications reach beyond mathematics, for example finance, physics and engineering.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Dhaker Kroumi</p>
+            </div>
+            <div class="rt-topic">
+              <h4 class="ccm-affil__dept"><strong>Distribution Theory</strong></h4>
+              <p class="ccm-center-row__desc">Extreme value theory and general statistical modeling: new distribution-based models for real-life problems, especially in finance.</p>
+              <p class="ccm-affil__names"><strong>Math Dept Faculty Collaboration:</strong> Dr. Mohammed Omar</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+    </div>
+    <!-- SITEFINITY:END -->
+  </div>
+</body>
+</html>

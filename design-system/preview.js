@@ -83,6 +83,8 @@
 // Colour looks (preview only): <div class="preview-looks" data-for=".ccm-mosaic-wrap">
 // with <button value="green">. A click puts ccm-look-green on the design (in place of
 // its other ccm-look-* class); #look=green in the address picks one on load.
+// With two pickers on a page, #look=headings,nav-none sets each picker to the value
+// it has a button for.
 (function () {
   var pickers = document.querySelectorAll('.preview-looks');
   Array.prototype.forEach.call(pickers, function (p) {
@@ -94,11 +96,25 @@
         b.setAttribute('aria-pressed', String(b.value === name));
       });
     };
+    // Make the picker hard to miss: a "3 versions on this page" badge that
+    // pulses until the reader tries a version (it's easy to skip with Next).
+    var count = p.querySelectorAll('button').length;
+    var badge = document.createElement('span');
+    badge.className = 'preview-looks__count';
+    badge.textContent = count + ' versions on this page';
+    p.insertBefore(badge, p.firstChild);
+    p.classList.add('preview-looks--hint');
     p.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (b) set(b.value);
+      if (!b) return;
+      set(b.value);
+      p.classList.remove('preview-looks--hint');
     });
-    var m = location.hash.match(/^#look=([\w-]+)$/);
-    if (m) set(m[1]);
+    var m = location.hash.match(/^#look=([\w,-]+)$/);
+    if (m) {
+      m[1].split(',').forEach(function (name) {
+        if (p.querySelector('button[value="' + name + '"]')) set(name);
+      });
+    }
   });
 })();

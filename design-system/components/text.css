@@ -1,0 +1,1280 @@
+/* ==========================================================================
+   Text page parts: OPTIONS, round 1 (CCM/pages/text-page)
+   --------------------------------------------------------------------------
+   Text pages stay simple: the editor writes in a Content block inside
+   <div class="ccm-prose">, and plain headings, lists and tables are styled
+   automatically. A few parts need one class: steps, screenshot, note,
+   downloads, questions and the help line.
+
+   While the owner chooses, each option is a class on the .ccm-prose wrapper:
+     ccm-tx-<part>-<n>   part: head list steps shot note table files faq help
+   e.g. <div class="ccm-prose ccm-tx-head-2 ccm-tx-steps-4 …">.
+   When the owner chooses, the chosen option becomes the plain default
+   (no class) and the other options are deleted.
+   ========================================================================== */
+
+/* Option 1 of headings, lists and tables is the plain .ccm-prose look
+   (base.css); these classes only mark that choice. */
+.ccm-tx-head-1,
+.ccm-tx-list-1,
+.ccm-tx-table-1 {
+  --ccm-tx-plain: 1;
+}
+
+/* ---- Fixed for every option: machine names and commands ---------------- */
+.ccm-prose code,
+.ccm-prose kbd {
+  padding: .1em .4em;
+  border-radius: var(--ccm-radius-sm);
+  background: var(--ccm-beige-l2);
+  color: var(--ccm-turquoise-d2);
+  font-family: var(--ccm-font-mono);
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   1. Headings and text
+   ========================================================================== */
+/* Option 1, Classic: the .ccm-prose headings as they are (base.css). */
+
+/* Option 2, Accent bar: a short college-colour bar under each section heading */
+.ccm-tx-head-2 h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: var(--ccm-border-bar);
+  margin-top: var(--ccm-space-3);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-accent);
+}
+.ccm-tx-head-2 h3 {
+  color: var(--ccm-turquoise-d1);
+}
+
+/* Option 3, Lined: a thin line above each section heading */
+.ccm-tx-head-3 h2 {
+  padding-top: var(--ccm-space-6);
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+}
+.ccm-tx-head-3 > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ccm-tx-head-3 h3 {
+  font-family: var(--ccm-font-body);
+  font-size: var(--ccm-text-h5);
+  font-weight: var(--ccm-weight-bold);
+  color: var(--ccm-turquoise-d1);
+}
+
+/* Option 4 (WOW), Chapter numbers: a large outlined number before each
+   section heading and a line that fades out; the line draws itself as the
+   heading scrolls into view (where the browser supports it). */
+.ccm-tx-head-4 {
+  counter-reset: ccm-tx-chapter;
+}
+.ccm-tx-head-4 h2 {
+  counter-increment: ccm-tx-chapter;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: var(--ccm-space-4);
+  max-width: none;
+}
+.ccm-tx-head-4 h2::before {
+  content: counter(ccm-tx-chapter, decimal-leading-zero);
+  font-family: var(--ccm-font-display);
+  font-weight: var(--ccm-weight-black);
+  font-size: 1.9em;
+  line-height: .8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ccm-turquoise);
+}
+.ccm-tx-head-4 h2::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 2px;
+  margin-top: var(--ccm-space-4);
+  border-radius: var(--ccm-radius-pill);
+  background: linear-gradient(90deg, var(--ccm-turquoise), var(--ccm-accent) 40%, transparent);
+  transform-origin: left;
+}
+.ccm-tx-head-4 h3 {
+  color: var(--ccm-turquoise-d1);
+}
+@supports (animation-timeline: view()) {
+  .ccm-tx-head-4 h2 {
+    view-timeline: --ccm-tx-chapter block;
+  }
+  .ccm-tx-head-4 h2::after {
+    animation: ccm-tx-draw linear both;
+    animation-timeline: --ccm-tx-chapter;
+    animation-range: entry 20% cover 45%;
+  }
+}
+@keyframes ccm-tx-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ==========================================================================
+   2. Bullet lists (plain <ul> written by the editor; lists with a class,
+      such as downloads, are not touched)
+   ========================================================================== */
+/* Option 1, Dots: the .ccm-prose turquoise dots (base.css). */
+
+/* Option 2, Check marks */
+.ccm-tx-list-2 ul:not([class]) {
+  padding-left: 0;
+  list-style: none;
+}
+.ccm-tx-list-2 ul:not([class]) > li {
+  position: relative;
+  padding-left: var(--ccm-space-7);
+}
+.ccm-tx-list-2 ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .2em;
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-turquoise-l3);
+}
+.ccm-tx-list-2 ul:not([class]) > li::after {
+  content: "";
+  position: absolute;
+  left: .45em;
+  top: .42em;
+  width: .35em;
+  height: .62em;
+  border: solid var(--ccm-turquoise-d1);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Option 3, Short lines, more air between items */
+.ccm-tx-list-3 ul:not([class]) {
+  padding-left: 0;
+  list-style: none;
+}
+.ccm-tx-list-3 ul:not([class]) > li {
+  position: relative;
+  padding-left: var(--ccm-space-6);
+}
+.ccm-tx-list-3 ul:not([class]) > li + li {
+  margin-top: var(--ccm-space-3);
+}
+.ccm-tx-list-3 ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .78em;
+  width: var(--ccm-space-3);
+  height: 2px;
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-accent);
+}
+
+/* ==========================================================================
+   3. Numbered steps: <ol class="ccm-steps"><li><strong>Title</strong><p>…</p></li>
+   ========================================================================== */
+.ccm-prose .ccm-steps {
+  position: relative;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: ccm-tx-step;
+}
+.ccm-steps > li {
+  position: relative;
+  counter-increment: ccm-tx-step;
+}
+.ccm-prose .ccm-steps > li + li {
+  margin-top: 0;
+}
+.ccm-steps > li > strong:first-child {
+  display: block;
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-h5);
+  font-weight: var(--ccm-weight-bold);
+  line-height: var(--ccm-leading-snug);
+  color: var(--ccm-text);
+}
+.ccm-steps > li > * {
+  margin: 0;
+}
+.ccm-steps > li > * + * {
+  margin-top: var(--ccm-space-2);
+}
+.ccm-steps > li > .ccm-shot {
+  margin-top: var(--ccm-space-4);
+}
+
+/* Option 1, Numbers: a turquoise number beside each step */
+.ccm-tx-steps-1 .ccm-steps > li {
+  padding-left: var(--ccm-space-8);
+}
+.ccm-tx-steps-1 .ccm-steps > li + li {
+  margin-top: var(--ccm-space-6);
+}
+.ccm-tx-steps-1 .ccm-steps > li::before {
+  content: counter(ccm-tx-step) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-h5);
+  font-weight: var(--ccm-weight-bold);
+  line-height: var(--ccm-leading-snug);
+  color: var(--ccm-turquoise);
+}
+
+/* Option 2, Circles and a line: numbered circles joined by a line */
+.ccm-tx-steps-2 .ccm-steps > li {
+  padding: 0 0 var(--ccm-space-7) var(--ccm-space-10);
+}
+.ccm-tx-steps-2 .ccm-steps > li:last-child {
+  padding-bottom: 0;
+}
+.ccm-tx-steps-2 .ccm-steps > li::before {
+  content: counter(ccm-tx-step);
+  position: absolute;
+  left: 0;
+  top: -.15em;
+  display: grid;
+  place-items: center;
+  width: var(--ccm-space-8);
+  height: var(--ccm-space-8);
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse);
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-body);
+  font-weight: var(--ccm-weight-bold);
+}
+.ccm-tx-steps-2 .ccm-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--ccm-space-8) / 2 - 1px);
+  top: calc(var(--ccm-space-8) + var(--ccm-space-1));
+  bottom: var(--ccm-space-1);
+  width: 2px;
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-turquoise-l2);
+}
+
+/* Option 3, Step cards: each step in its own light card */
+.ccm-tx-steps-3 .ccm-steps {
+  display: grid;
+  gap: var(--ccm-space-3);
+}
+.ccm-tx-steps-3 .ccm-steps > li {
+  padding: var(--ccm-space-5) var(--ccm-space-6);
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+}
+.ccm-tx-steps-3 .ccm-steps > li::before {
+  content: "Step " counter(ccm-tx-step);
+  display: block;
+  margin-bottom: var(--ccm-space-2);
+  font-size: var(--ccm-text-xs);
+  font-weight: var(--ccm-weight-semibold);
+  letter-spacing: var(--ccm-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ccm-link);
+}
+
+/* Option 4 (WOW), Progress path: large outlined numbers on a path that fills
+   with colour as the reader scrolls; each number fills in when its step
+   reaches the middle of the screen, and the step slides in. Without
+   scroll-driven animation support it shows the finished path. */
+.ccm-tx-steps-4 .ccm-steps {
+  --ccm-tx-col: var(--ccm-space-12);
+}
+.ccm-tx-steps-4 .ccm-steps::before,
+.ccm-tx-steps-4 .ccm-steps::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--ccm-tx-col) / 2 - 2px);
+  top: var(--ccm-space-11);
+  bottom: var(--ccm-space-8);
+  width: var(--ccm-border-bar);
+  border-radius: var(--ccm-radius-pill);
+}
+.ccm-tx-steps-4 .ccm-steps::before {
+  background: var(--ccm-line);
+}
+.ccm-tx-steps-4 .ccm-steps::after {
+  background: linear-gradient(var(--ccm-turquoise), var(--ccm-accent));
+  transform-origin: top;
+}
+.ccm-tx-steps-4 .ccm-steps > li {
+  min-height: var(--ccm-space-12);
+  padding: var(--ccm-space-3) 0 var(--ccm-space-9) calc(var(--ccm-tx-col) + var(--ccm-space-6));
+}
+.ccm-tx-steps-4 .ccm-steps > li:last-child {
+  padding-bottom: 0;
+}
+.ccm-tx-steps-4 .ccm-steps > li::before {
+  content: counter(ccm-tx-step, decimal-leading-zero);
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: var(--ccm-tx-col);
+  padding-block: var(--ccm-space-2);
+  background: var(--ccm-surface);
+  text-align: center;
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-display);
+  font-weight: var(--ccm-weight-black);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--ccm-turquoise);
+  -webkit-text-stroke: 2px var(--ccm-turquoise);
+}
+.ccm-tx-steps-4 .ccm-steps > li > strong:first-child {
+  font-size: var(--ccm-text-h3);
+}
+@container (max-width: 539.98px) {
+  .ccm-tx-steps-4 .ccm-steps {
+    --ccm-tx-col: var(--ccm-space-9);
+  }
+  .ccm-tx-steps-4 .ccm-steps > li::before {
+    font-size: var(--ccm-text-h3);
+  }
+  .ccm-tx-steps-4 .ccm-steps > li {
+    padding-left: calc(var(--ccm-tx-col) + var(--ccm-space-3));
+  }
+}
+@supports (animation-timeline: view()) {
+  .ccm-tx-steps-4 .ccm-steps {
+    view-timeline: --ccm-tx-path block;
+  }
+  .ccm-tx-steps-4 .ccm-steps::after {
+    animation: ccm-tx-fill-path linear both;
+    animation-timeline: --ccm-tx-path;
+    animation-range: entry 40% exit 10%;
+  }
+  .ccm-tx-steps-4 .ccm-steps > li {
+    view-timeline: --ccm-tx-step block;
+  }
+  .ccm-tx-steps-4 .ccm-steps > li::before {
+    animation: ccm-tx-fill-number linear both;
+    animation-timeline: --ccm-tx-step;
+    animation-range: cover 25% cover 40%;
+  }
+  .ccm-tx-steps-4 .ccm-steps > li > * {
+    animation: ccm-tx-rise linear both;
+    animation-timeline: --ccm-tx-step;
+    animation-range: entry 0% entry 70%;
+  }
+}
+@keyframes ccm-tx-fill-path {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes ccm-tx-fill-number {
+  from { color: transparent; }
+  to   { color: var(--ccm-turquoise); }
+}
+@keyframes ccm-tx-rise {
+  from { opacity: 0; transform: translateY(var(--ccm-space-4)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   4. Screenshot with caption: <figure class="ccm-shot"><img alt="…">
+      <figcaption>…</figcaption></figure>
+   ========================================================================== */
+.ccm-prose .ccm-shot {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: 0;
+}
+.ccm-shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.ccm-shot figcaption {
+  contain: inline-size; /* a long caption wraps to the image's width instead of widening the frame */
+  font-size: var(--ccm-text-sm);
+  line-height: 1.5;
+  color: var(--ccm-text-muted);
+}
+
+/* Option 1, Simple: rounded image, caption below */
+.ccm-tx-shot-1 .ccm-shot img {
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-md);
+}
+.ccm-tx-shot-1 .ccm-shot figcaption {
+  margin-top: var(--ccm-space-2);
+}
+
+/* Option 2, Card: image and caption together in a soft card */
+.ccm-tx-shot-2 .ccm-shot {
+  padding: var(--ccm-space-3);
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface-soft);
+}
+.ccm-tx-shot-2 .ccm-shot img {
+  border-radius: var(--ccm-radius-sm);
+}
+.ccm-tx-shot-2 .ccm-shot figcaption {
+  margin-top: var(--ccm-space-3);
+  padding-inline: var(--ccm-space-1);
+}
+
+/* Option 3, Window: the screenshot inside a simple app window */
+.ccm-tx-shot-3 .ccm-shot {
+  overflow: hidden;
+  border: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+  border-radius: var(--ccm-radius-md);
+  background: var(--ccm-surface);
+  box-shadow: var(--ccm-shadow-sm);
+}
+.ccm-tx-shot-3 .ccm-shot::before {
+  content: "";
+  display: block;
+  height: var(--ccm-space-7);
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line);
+  background:
+    radial-gradient(circle at 16px 50%, var(--ccm-turquoise-l1) 5px, transparent 6px),
+    radial-gradient(circle at 34px 50%, var(--ccm-beige-d1) 5px, transparent 6px),
+    radial-gradient(circle at 52px 50%, var(--ccm-gray-l2) 5px, transparent 6px),
+    var(--ccm-gray-l3);
+}
+.ccm-tx-shot-3 .ccm-shot figcaption {
+  padding: var(--ccm-space-2) var(--ccm-space-4);
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+
+/* Option 4 (WOW), Showcase: the window floats on a soft colour stage with a
+   deep shadow, the caption sits on the stage as a label, and the window
+   rises into place as it scrolls into view. */
+.ccm-tx-shot-4 .ccm-shot {
+  display: grid;
+  grid-template-columns: auto; /* one column as wide as the screenshot, centred on the stage */
+  justify-content: center;
+  width: auto;
+  padding: var(--ccm-space-8) var(--ccm-space-6) var(--ccm-space-6);
+  border-radius: var(--ccm-radius-xl);
+  background:
+    radial-gradient(120% 80% at 0% 0%, var(--ccm-beige-l1), transparent 60%),
+    linear-gradient(135deg, var(--ccm-beige-l3), var(--ccm-turquoise-l3));
+}
+.ccm-tx-shot-4 .ccm-shot::before {
+  content: "";
+  display: block;
+  height: var(--ccm-space-6);
+  border-radius: var(--ccm-radius-md) var(--ccm-radius-md) 0 0;
+  background:
+    radial-gradient(circle at 16px 50%, var(--ccm-turquoise) 4px, transparent 5px),
+    radial-gradient(circle at 32px 50%, var(--ccm-accent) 4px, transparent 5px),
+    radial-gradient(circle at 48px 50%, var(--ccm-beige-d1) 4px, transparent 5px),
+    var(--ccm-surface);
+}
+.ccm-tx-shot-4 .ccm-shot img {
+  border-radius: 0 0 var(--ccm-radius-md) var(--ccm-radius-md);
+  box-shadow: var(--ccm-shadow-lg);
+}
+.ccm-tx-shot-4 .ccm-shot figcaption {
+  margin-top: var(--ccm-space-5);
+  padding: var(--ccm-space-2) var(--ccm-space-4);
+  border-radius: var(--ccm-radius-md);
+  background: var(--ccm-surface);
+  color: var(--ccm-turquoise-d2);
+  font-weight: var(--ccm-weight-semibold);
+  text-align: center;
+}
+@supports (animation-timeline: view()) {
+  .ccm-tx-shot-4 .ccm-shot {
+    view-timeline: --ccm-tx-shot block;
+  }
+  .ccm-tx-shot-4 .ccm-shot > img,
+  .ccm-tx-shot-4 .ccm-shot::before {
+    animation: ccm-tx-float linear both;
+    animation-timeline: --ccm-tx-shot;
+    animation-range: entry 10% cover 40%;
+  }
+}
+@keyframes ccm-tx-float {
+  from { transform: perspective(1200px) translateY(var(--ccm-space-7)) rotateX(10deg) scale(.96); }
+  to   { transform: none; }
+}
+
+/* ==========================================================================
+   5. Note and warning: <div class="ccm-note"><p><strong>Note:</strong> …</p></div>
+      Warning: <div class="ccm-note ccm-note--warn">
+   ========================================================================== */
+.ccm-prose .ccm-note {
+  position: relative;
+  max-width: var(--ccm-measure);
+  color: var(--ccm-text);
+}
+.ccm-note > * {
+  margin: 0;
+}
+.ccm-note > * + * {
+  margin-top: var(--ccm-space-2);
+}
+.ccm-note strong:first-child {
+  color: var(--ccm-turquoise-d2);
+}
+.ccm-note--warn strong:first-child {
+  color: var(--ccm-yellow-d3);
+}
+
+/* Option 1, Side bar: a coloured bar on the left of a light panel */
+.ccm-tx-note-1 .ccm-note {
+  padding: var(--ccm-space-4) var(--ccm-space-5);
+  border-left: var(--ccm-border-bar) solid var(--ccm-turquoise);
+  border-radius: 0 var(--ccm-radius-sm) var(--ccm-radius-sm) 0;
+  background: color-mix(in srgb, var(--ccm-turquoise-l3) 40%, var(--ccm-white));
+}
+.ccm-tx-note-1 .ccm-note--warn {
+  border-left-color: var(--ccm-yellow);
+  background: var(--ccm-yellow-l3);
+}
+
+/* Option 2, Icon box: a round "i" or "!" beside the text */
+.ccm-tx-note-2 .ccm-note {
+  padding: var(--ccm-space-4) var(--ccm-space-5) var(--ccm-space-4) var(--ccm-space-11);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface-soft);
+}
+.ccm-tx-note-2 .ccm-note::before {
+  content: "i";
+  position: absolute;
+  left: var(--ccm-space-5);
+  top: var(--ccm-space-4);
+  display: grid;
+  place-items: center;
+  width: var(--ccm-space-7);
+  height: var(--ccm-space-7);
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse);
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-body);
+  font-weight: var(--ccm-weight-black);
+}
+.ccm-tx-note-2 .ccm-note--warn {
+  background: var(--ccm-yellow-l3);
+}
+.ccm-tx-note-2 .ccm-note--warn::before {
+  content: "!";
+  background: var(--ccm-yellow);
+  color: var(--ccm-text);
+}
+
+/* Option 3, Outline: a white box with a thin coloured border and the icon
+   sitting on its top edge */
+.ccm-tx-note-3 .ccm-note {
+  margin-top: var(--ccm-space-6);
+  padding: var(--ccm-space-6) var(--ccm-space-5) var(--ccm-space-4);
+  border: var(--ccm-border-control) solid var(--ccm-turquoise-l2);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+}
+.ccm-tx-note-3 .ccm-note::before {
+  content: "i";
+  position: absolute;
+  left: var(--ccm-space-5);
+  top: calc(var(--ccm-space-4) * -1);
+  display: grid;
+  place-items: center;
+  width: var(--ccm-space-7);
+  height: var(--ccm-space-7);
+  border: var(--ccm-border-ring) solid var(--ccm-surface);
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse);
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-sm);
+  font-weight: var(--ccm-weight-black);
+}
+.ccm-tx-note-3 .ccm-note--warn {
+  border-color: var(--ccm-yellow);
+}
+.ccm-tx-note-3 .ccm-note--warn::before {
+  content: "!";
+  background: var(--ccm-yellow);
+  color: var(--ccm-text);
+}
+
+/* ==========================================================================
+   6. Tables: a plain <table>, ideally inside <div class="ccm-table">, which
+      lets a wide table scroll sideways on phones
+   ========================================================================== */
+.ccm-table {
+  overflow-x: auto;
+}
+.ccm-prose .ccm-table table {
+  min-width: 480px;
+}
+/* Option 1, Lines: the .ccm-prose table (base.css): soft header, thin lines. */
+
+/* Option 2, Turquoise header and stripes */
+.ccm-tx-table-2 table th {
+  border-bottom: 0;
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse);
+}
+.ccm-tx-table-2 table td {
+  border-bottom: 0;
+}
+.ccm-tx-table-2 table tbody tr:nth-child(even) td {
+  background: var(--ccm-beige-l3);
+}
+.ccm-tx-table-2 .ccm-table {
+  border-radius: var(--ccm-radius-md);
+}
+
+/* Option 3, Card: a rounded frame, small uppercase headings, the first
+   column in bold and a row highlight on hover */
+.ccm-tx-table-3 .ccm-table {
+  border: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+  border-radius: var(--ccm-radius-lg);
+}
+.ccm-tx-table-3 table th {
+  background: var(--ccm-beige-l2);
+  font-size: var(--ccm-text-xs);
+  font-weight: var(--ccm-weight-bold);
+  letter-spacing: var(--ccm-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ccm-turquoise-d2);
+}
+.ccm-tx-table-3 table td:first-child {
+  font-weight: var(--ccm-weight-semibold);
+  color: var(--ccm-text);
+}
+.ccm-tx-table-3 table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ccm-tx-table-3 table tbody tr {
+  transition: background-color var(--ccm-duration-fast) var(--ccm-ease);
+}
+.ccm-tx-table-3 table tbody tr:hover {
+  background: var(--ccm-turquoise-l3);
+}
+
+/* ==========================================================================
+   7. Downloads: <ul class="ccm-files"><li><a href="….pdf">
+      <span class="ccm-files__name">Manual</span>
+      <span class="ccm-files__type">PDF</span></a></li></ul>
+   ========================================================================== */
+.ccm-prose .ccm-files {
+  padding: 0;
+  list-style: none;
+}
+.ccm-prose .ccm-files > li + li {
+  margin-top: 0;
+}
+.ccm-prose .ccm-files a,
+.ccm-prose .ccm-files a:visited {
+  text-decoration: none;
+}
+.ccm-files__type {
+  font-size: var(--ccm-text-xs);
+  font-weight: var(--ccm-weight-bold);
+  letter-spacing: var(--ccm-tracking-caps);
+  text-transform: uppercase;
+}
+
+/* Option 1, Simple list: a small document icon, the name as a link, the type after it */
+.ccm-tx-files-1 .ccm-files {
+  display: grid;
+  gap: var(--ccm-space-2);
+}
+.ccm-tx-files-1 .ccm-files a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ccm-space-2);
+}
+.ccm-tx-files-1 .ccm-files a::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 16px;
+  height: 16px;
+  background-color: var(--ccm-turquoise);
+  -webkit-mask: var(--ccm-i-document) center / contain no-repeat;
+          mask: var(--ccm-i-document) center / contain no-repeat;
+}
+.ccm-tx-files-1 .ccm-files__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ccm-tx-files-1 .ccm-files__type {
+  color: var(--ccm-text-muted);
+}
+
+/* Option 2, Rows: an icon tile, the name, a type label and a download arrow */
+.ccm-tx-files-2 .ccm-files {
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+.ccm-tx-files-2 .ccm-files a {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: var(--ccm-space-4);
+  padding: var(--ccm-space-3) var(--ccm-space-2);
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line);
+  color: var(--ccm-text);
+  transition: background-color var(--ccm-duration-fast) var(--ccm-ease);
+}
+/* the icon tile (a::before) with the document icon on top of it (li::before) */
+.ccm-tx-files-2 .ccm-files a::before {
+  content: "";
+  width: var(--ccm-space-9);
+  height: var(--ccm-space-9);
+  border-radius: var(--ccm-radius-md);
+  background: var(--ccm-beige-l2);
+}
+.ccm-tx-files-2 .ccm-files li {
+  position: relative;
+}
+.ccm-tx-files-2 .ccm-files li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--ccm-space-2) + (var(--ccm-space-9) - 20px) / 2);
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  background-color: var(--ccm-turquoise);
+  -webkit-mask: var(--ccm-i-document) center / contain no-repeat;
+          mask: var(--ccm-i-document) center / contain no-repeat;
+  pointer-events: none;
+}
+.ccm-tx-files-2 .ccm-files a::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background-color: var(--ccm-link);
+  -webkit-mask: var(--ccm-i-arrow) center / contain no-repeat;
+          mask: var(--ccm-i-arrow) center / contain no-repeat;
+  transform: rotate(90deg);
+  transition: transform var(--ccm-duration) var(--ccm-ease);
+}
+.ccm-tx-files-2 .ccm-files__name {
+  font-weight: var(--ccm-weight-semibold);
+}
+.ccm-tx-files-2 .ccm-files__type {
+  padding: 2px var(--ccm-space-2);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-beige-l2);
+  color: var(--ccm-turquoise-d2);
+}
+.ccm-tx-files-2 .ccm-files a:hover,
+.ccm-tx-files-2 .ccm-files a:focus-visible {
+  background: var(--ccm-surface-soft);
+  color: var(--ccm-link-hover);
+}
+.ccm-tx-files-2 .ccm-files a:hover::after {
+  transform: rotate(90deg) translateX(3px);
+}
+
+/* Tiles and paper use the full column, not the paragraph line length */
+.ccm-prose:is(.ccm-tx-files-3, .ccm-tx-files-4) > .ccm-files {
+  max-width: none;
+}
+
+/* Option 3, Tiles: one card per file, the type large at the top */
+.ccm-tx-files-3 .ccm-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--ccm-space-4);
+}
+.ccm-tx-files-3 .ccm-files a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccm-space-2);
+  height: 100%;
+  padding: var(--ccm-space-5);
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+  color: var(--ccm-text);
+  transition: border-color var(--ccm-duration-fast) var(--ccm-ease);
+}
+.ccm-tx-files-3 .ccm-files__type {
+  order: -1;
+  align-self: flex-start;
+  padding: var(--ccm-space-1) var(--ccm-space-3);
+  border-radius: var(--ccm-radius-sm);
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse);
+}
+.ccm-tx-files-3 .ccm-files__name {
+  font-weight: var(--ccm-weight-semibold);
+}
+.ccm-tx-files-3 .ccm-files a::after {
+  content: "Download";
+  margin-top: auto;
+  font-size: var(--ccm-text-sm);
+  font-weight: var(--ccm-weight-semibold);
+  color: var(--ccm-link);
+}
+.ccm-tx-files-3 .ccm-files a:hover,
+.ccm-tx-files-3 .ccm-files a:focus-visible {
+  border-color: var(--ccm-turquoise);
+}
+
+/* Option 4 (WOW), Paper: each file is a sheet of paper with a folded corner
+   and its type in large letters; it lifts when pointed at */
+.ccm-tx-files-4 .ccm-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
+  gap: var(--ccm-space-4);
+}
+.ccm-tx-files-4 .ccm-files a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccm-space-2);
+  height: 100%;
+  min-height: 180px;
+  padding: var(--ccm-space-6) var(--ccm-space-5) var(--ccm-space-5);
+  border-radius: var(--ccm-radius-md);
+  /* the sheet: white with its top-right corner cut off; the outline and the
+     shadow follow that shape (drop-shadow), so the cut shows */
+  background:
+    linear-gradient(225deg, transparent 28px, var(--ccm-surface) 28px) top right / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 1px var(--ccm-gray-l1)) drop-shadow(0 4px 6px var(--ccm-line));
+  color: var(--ccm-text);
+  transition: transform var(--ccm-duration) var(--ccm-ease-out),
+              filter var(--ccm-duration) var(--ccm-ease-out);
+}
+.ccm-tx-files-4 .ccm-files a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 0 0 0 var(--ccm-radius-sm);
+  background: linear-gradient(225deg, transparent 50%, var(--ccm-turquoise-l2) 50%);
+}
+.ccm-tx-files-4 .ccm-files__type {
+  order: -1;
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-h2);
+  font-weight: var(--ccm-weight-black);
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--ccm-turquoise);
+}
+.ccm-tx-files-4 .ccm-files__name {
+  font-weight: var(--ccm-weight-semibold);
+  line-height: 1.4;
+}
+.ccm-tx-files-4 .ccm-files a::after {
+  content: "";
+  align-self: flex-end;
+  margin-top: auto;
+  width: var(--ccm-space-8);
+  height: var(--ccm-space-8);
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-turquoise-l3);
+  box-shadow: inset 0 0 0 var(--ccm-border-control) var(--ccm-turquoise-l2);
+}
+.ccm-tx-files-4 .ccm-files li {
+  position: relative;
+}
+.ccm-tx-files-4 .ccm-files li::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--ccm-space-5) + (var(--ccm-space-8) - 18px) / 2);
+  bottom: calc(var(--ccm-space-5) + (var(--ccm-space-8) - 18px) / 2);
+  width: 18px;
+  height: 18px;
+  background-color: var(--ccm-turquoise-d1);
+  -webkit-mask: var(--ccm-i-arrow) center / contain no-repeat;
+          mask: var(--ccm-i-arrow) center / contain no-repeat;
+  transform: rotate(90deg);
+  pointer-events: none;
+  transition: transform var(--ccm-duration) var(--ccm-ease-out);
+}
+.ccm-tx-files-4 .ccm-files a:hover,
+.ccm-tx-files-4 .ccm-files a:focus-visible {
+  transform: translateY(-6px) rotate(-1deg);
+  filter: drop-shadow(0 0 1px var(--ccm-turquoise-l1)) drop-shadow(0 14px 14px var(--ccm-line-strong));
+}
+.ccm-tx-files-4 .ccm-files li:hover::after {
+  transform: translateY(-3px) rotate(90deg);
+}
+
+/* ==========================================================================
+   8. Questions that open: <div class="ccm-faq"><details><summary>Question
+      </summary><div><p>Answer</p></div></details>…</div>
+      (<details> works in a Sitefinity Content block.)
+   ========================================================================== */
+.ccm-prose .ccm-faq {
+  max-width: var(--ccm-measure);
+  counter-reset: ccm-tx-q;
+}
+.ccm-faq details {
+  counter-increment: ccm-tx-q;
+}
+.ccm-faq summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  font-weight: var(--ccm-weight-semibold);
+  line-height: 1.45;
+  color: var(--ccm-text);
+}
+.ccm-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ccm-faq summary:focus-visible {
+  outline: var(--ccm-focus-width) solid var(--ccm-focus);
+  outline-offset: var(--ccm-focus-offset);
+}
+.ccm-faq details > div > * {
+  margin: 0;
+}
+.ccm-faq details > div > * + * {
+  margin-top: var(--ccm-space-2);
+}
+/* the open/close sign, used by options 1, 2 and 4 */
+.ccm-faq summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  background-color: var(--ccm-turquoise);
+  -webkit-mask: var(--ccm-i-plus) center / contain no-repeat;
+          mask: var(--ccm-i-plus) center / contain no-repeat;
+  transition: transform var(--ccm-duration) var(--ccm-ease);
+}
+.ccm-faq details[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+/* Option 1, Lines: thin lines between the questions, a + that turns into × */
+.ccm-tx-faq-1 .ccm-faq {
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+}
+.ccm-tx-faq-1 .ccm-faq details {
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+}
+.ccm-tx-faq-1 .ccm-faq summary {
+  padding: var(--ccm-space-4) var(--ccm-space-8) var(--ccm-space-4) 0;
+}
+.ccm-tx-faq-1 .ccm-faq details > div {
+  padding: 0 var(--ccm-space-8) var(--ccm-space-5) 0;
+  color: var(--ccm-text-muted);
+}
+
+/* Option 2, Boxes: each question in its own box; the open one turns beige */
+.ccm-tx-faq-2 .ccm-faq {
+  display: grid;
+  gap: var(--ccm-space-3);
+}
+.ccm-tx-faq-2 .ccm-faq details {
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+  transition: background-color var(--ccm-duration) var(--ccm-ease);
+}
+.ccm-tx-faq-2 .ccm-faq details[open] {
+  border-color: var(--ccm-beige-d1);
+  background: var(--ccm-surface-soft);
+}
+.ccm-tx-faq-2 .ccm-faq summary {
+  padding: var(--ccm-space-4) var(--ccm-space-10) var(--ccm-space-4) var(--ccm-space-5);
+}
+.ccm-tx-faq-2 .ccm-faq summary::after {
+  right: var(--ccm-space-5);
+  -webkit-mask-image: var(--ccm-i-chevron);
+          mask-image: var(--ccm-i-chevron);
+}
+.ccm-tx-faq-2 .ccm-faq details[open] > summary::after {
+  transform: rotate(180deg);
+}
+.ccm-tx-faq-2 .ccm-faq details > div {
+  padding: 0 var(--ccm-space-5) var(--ccm-space-5);
+}
+
+/* Option 3, Q and A: a round "Q" before each question and an "A" before the answer */
+.ccm-tx-faq-3 .ccm-faq details + details {
+  margin-top: var(--ccm-space-4);
+}
+.ccm-tx-faq-3 .ccm-faq summary {
+  padding: var(--ccm-space-1) 0 var(--ccm-space-1) var(--ccm-space-10);
+}
+.ccm-tx-faq-3 .ccm-faq summary::after {
+  content: none;
+}
+.ccm-tx-faq-3 .ccm-faq summary::before,
+.ccm-tx-faq-3 .ccm-faq details > div::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--ccm-space-7);
+  height: var(--ccm-space-7);
+  border-radius: var(--ccm-radius-round);
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-sm);
+  font-weight: var(--ccm-weight-black);
+}
+.ccm-tx-faq-3 .ccm-faq summary::before {
+  content: "Q";
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse);
+}
+/* link colour says "click to open"; the open question turns dark */
+.ccm-tx-faq-3 .ccm-faq summary {
+  color: var(--ccm-link);
+}
+.ccm-tx-faq-3 .ccm-faq summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ccm-tx-faq-3 .ccm-faq details[open] > summary {
+  color: var(--ccm-text);
+}
+.ccm-tx-faq-3 .ccm-faq details > div {
+  position: relative;
+  margin-top: var(--ccm-space-3);
+  padding-left: var(--ccm-space-10);
+  color: var(--ccm-text-muted);
+}
+.ccm-tx-faq-3 .ccm-faq details > div::before {
+  content: "A";
+  background: var(--ccm-beige);
+  color: var(--ccm-turquoise-d2);
+}
+
+/* Option 4 (WOW), Numbered: large numbers, the open question gets a beige
+   panel with a turquoise edge, and the answer slides open smoothly (in
+   browsers that support it; the others open it at once) */
+.ccm-tx-faq-4 .ccm-faq details {
+  position: relative;
+  border-radius: var(--ccm-radius-lg);
+  transition: background-color var(--ccm-duration-slow) var(--ccm-ease);
+}
+.ccm-tx-faq-4 .ccm-faq details + details {
+  margin-top: var(--ccm-space-2);
+}
+.ccm-tx-faq-4 .ccm-faq details::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--ccm-space-4);
+  bottom: var(--ccm-space-4);
+  width: var(--ccm-border-bar);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-turquoise);
+  transform: scaleY(0);
+  transition: transform var(--ccm-duration-slow) var(--ccm-ease-out);
+}
+.ccm-tx-faq-4 .ccm-faq details[open] {
+  background: var(--ccm-beige-l3);
+}
+.ccm-tx-faq-4 .ccm-faq details[open]::before {
+  transform: scaleY(1);
+}
+.ccm-tx-faq-4 .ccm-faq summary {
+  display: grid;
+  grid-template-columns: var(--ccm-space-10) 1fr;
+  align-items: center;
+  min-height: var(--ccm-space-11);
+  padding: var(--ccm-space-3) var(--ccm-space-11) var(--ccm-space-3) var(--ccm-space-4);
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-h5);
+  font-weight: var(--ccm-weight-bold);
+}
+.ccm-tx-faq-4 .ccm-faq summary::before {
+  content: counter(ccm-tx-q, decimal-leading-zero);
+  font-size: var(--ccm-text-h3);
+  font-weight: var(--ccm-weight-black);
+  line-height: 1;
+  color: var(--ccm-turquoise-l1);
+  transition: color var(--ccm-duration-slow) var(--ccm-ease);
+}
+.ccm-tx-faq-4 .ccm-faq details[open] > summary::before {
+  color: var(--ccm-turquoise);
+}
+/* the sign: a + drawn inside a light circle; open, the circle turns
+   turquoise and the + turns into a white × */
+.ccm-tx-faq-4 .ccm-faq summary::after {
+  --ccm-tx-plus: var(--ccm-turquoise-d1);
+  right: var(--ccm-space-4);
+  top: calc(50% - var(--ccm-space-8) / 2);
+  width: var(--ccm-space-8);
+  height: var(--ccm-space-8);
+  border-radius: var(--ccm-radius-round);
+  background:
+    linear-gradient(var(--ccm-tx-plus), var(--ccm-tx-plus)) center / 14px 2px no-repeat,
+    linear-gradient(var(--ccm-tx-plus), var(--ccm-tx-plus)) center / 2px 14px no-repeat,
+    var(--ccm-turquoise-l3);
+  -webkit-mask: none;
+          mask: none;
+  transition: transform var(--ccm-duration-slow) var(--ccm-ease-out),
+              background-color var(--ccm-duration-slow) var(--ccm-ease);
+}
+.ccm-tx-faq-4 .ccm-faq details[open] > summary::after {
+  --ccm-tx-plus: var(--ccm-white);
+  transform: rotate(135deg);
+  background:
+    linear-gradient(var(--ccm-tx-plus), var(--ccm-tx-plus)) center / 14px 2px no-repeat,
+    linear-gradient(var(--ccm-tx-plus), var(--ccm-tx-plus)) center / 2px 14px no-repeat,
+    var(--ccm-turquoise);
+}
+.ccm-tx-faq-4 .ccm-faq details > div {
+  padding: 0 var(--ccm-space-11) var(--ccm-space-5) calc(var(--ccm-space-10) + var(--ccm-space-4));
+  color: var(--ccm-text-muted);
+}
+@supports selector(::details-content) {
+  .ccm-tx-faq-4 .ccm-faq {
+    interpolate-size: allow-keywords;
+  }
+  .ccm-tx-faq-4 .ccm-faq details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height var(--ccm-duration-enter) var(--ccm-ease-out),
+                content-visibility var(--ccm-duration-enter) allow-discrete;
+  }
+  .ccm-tx-faq-4 .ccm-faq details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* ==========================================================================
+   9. Help line: <aside class="ccm-help"><p><strong>Need help?</strong> …</p>
+      <a class="ccm-help__link" href="…">…</a></aside>
+   ========================================================================== */
+.ccm-prose .ccm-help {
+  position: relative;
+  max-width: var(--ccm-measure);
+}
+.ccm-help > p {
+  margin: 0;
+}
+.ccm-prose .ccm-help__link,
+.ccm-prose .ccm-help__link:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ccm-space-2);
+  font-weight: var(--ccm-weight-semibold);
+  text-decoration: none;
+}
+.ccm-help__link::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--ccm-i-arrow) center / contain no-repeat;
+          mask: var(--ccm-i-arrow) center / contain no-repeat;
+  transition: transform var(--ccm-duration) var(--ccm-ease);
+}
+.ccm-help__link:hover::after {
+  transform: translateX(3px);
+}
+
+/* Option 1, Simple line: a thin line above, the text and the link */
+.ccm-tx-help-1 .ccm-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ccm-space-2) var(--ccm-space-4);
+  padding-top: var(--ccm-space-5);
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+  color: var(--ccm-text-muted);
+}
+
+/* Option 2, Beige box with an icon and a button */
+.ccm-tx-help-2 .ccm-help {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ccm-space-3) var(--ccm-space-5);
+  align-items: center;
+  padding: var(--ccm-space-5) var(--ccm-space-6);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface-soft);
+}
+.ccm-tx-help-2 .ccm-help::before {
+  content: "";
+  grid-row: span 2;
+  width: var(--ccm-space-10);
+  height: var(--ccm-space-10);
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-surface);
+  box-shadow: inset 0 0 0 var(--ccm-border-control) var(--ccm-beige-d1);
+}
+.ccm-tx-help-2 .ccm-help::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--ccm-space-6) + (var(--ccm-space-10) - 24px) / 2);
+  top: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  background-color: var(--ccm-turquoise);
+  -webkit-mask: var(--ccm-i-user) center / contain no-repeat;
+          mask: var(--ccm-i-user) center / contain no-repeat;
+}
+.ccm-prose .ccm-tx-help-2 .ccm-help__link,
+.ccm-tx-help-2 .ccm-help__link {
+  justify-self: start;
+  min-height: 36px;
+  padding: var(--ccm-space-1) var(--ccm-space-4);
+  border: var(--ccm-border-control) solid var(--ccm-turquoise);
+  border-radius: var(--ccm-radius-pill);
+  font-size: var(--ccm-text-sm);
+  color: var(--ccm-link);
+}
+.ccm-tx-help-2 .ccm-help__link:hover {
+  background: var(--ccm-surface-strong);
+  color: var(--ccm-text-inverse);
+}
+@container (max-width: 539.98px) {
+  .ccm-tx-help-2 .ccm-help {
+    grid-template-columns: 1fr;
+  }
+  .ccm-tx-help-2 .ccm-help::before,
+  .ccm-tx-help-2 .ccm-help::after {
+    display: none;
+  }
+}
+
+/* Option 3, Turquoise card: a small turquoise card with a light button */
+.ccm-tx-help-3 .ccm-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ccm-space-3) var(--ccm-space-6);
+  padding: var(--ccm-space-5) var(--ccm-space-6);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-turquoise);
+  color: var(--ccm-text-inverse-muted);
+}
+.ccm-tx-help-3 .ccm-help strong {
+  color: var(--ccm-text-inverse);
+}
+.ccm-prose .ccm-tx-help-3 .ccm-help__link,
+.ccm-tx-help-3 .ccm-help__link {
+  min-height: 36px;
+  padding: var(--ccm-space-1) var(--ccm-space-4);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-beige);
+  font-size: var(--ccm-text-sm);
+  color: var(--ccm-turquoise);
+}
+.ccm-tx-help-3 .ccm-help__link:hover {
+  background: var(--ccm-white);
+}

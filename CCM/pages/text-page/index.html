@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Page Parts: Round 1 (CCM)</title>
+  <link rel="stylesheet" href="../../../design-system/ccm.css">
+  <link rel="stylesheet" href="../../../design-system/preview.css">
+  <!-- PREVIEW ONLY: coverage numbers (generated) and the parts, options and choices. -->
+  <script src="coverage.js"></script>
+  <script src="choices.js"></script>
+  <style>
+    /* This sheet only (prefix ts-). */
+    body { margin: 0; background: var(--ccm-surface-soft); }
+    .ts { max-width: 1280px; margin-inline: auto; padding: var(--ccm-space-8) var(--ccm-page-margin) var(--ccm-space-12); }
+    .ts-lead { max-width: 78ch; margin: 0 0 var(--ccm-space-6); font-size: var(--ccm-text-lead); line-height: var(--ccm-leading-body); color: var(--ccm-text-muted); }
+    .ts-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--ccm-space-4); margin: 0 0 var(--ccm-space-6); padding: 0; list-style: none; counter-reset: ts; }
+    .ts-how li { counter-increment: ts; position: relative; padding: var(--ccm-space-4) var(--ccm-space-5) var(--ccm-space-4) var(--ccm-space-11); border-radius: var(--ccm-radius-lg); background: var(--ccm-surface); font-size: var(--ccm-text-sm); line-height: 1.55; }
+    .ts-how li::before { content: counter(ts); position: absolute; left: var(--ccm-space-5); top: var(--ccm-space-4); display: grid; place-items: center; width: var(--ccm-space-8); height: var(--ccm-space-8); border-radius: 50%; background: var(--ccm-turquoise); color: var(--ccm-white); font: 700 var(--ccm-text-body)/1 var(--ccm-font-display); }
+    .ts-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ccm-space-2) var(--ccm-space-3); margin: 0 0 var(--ccm-space-8); font-size: var(--ccm-text-sm); color: var(--ccm-text-muted); }
+
+    /* Sticky bar with the choices */
+    .ts-bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ccm-space-2) var(--ccm-space-3); margin: 0 calc(var(--ccm-page-margin) * -1) var(--ccm-space-6); padding: var(--ccm-space-3) var(--ccm-page-margin); background: var(--ccm-surface); border-bottom: 1px solid var(--ccm-line); box-shadow: var(--ccm-shadow-sm); }
+    .ts-bar__label { font-weight: 700; font-size: var(--ccm-text-sm); }
+    .ts-chips { display: flex; flex-wrap: wrap; gap: var(--ccm-space-2); margin: 0 auto 0 0; padding: 0; list-style: none; }
+    .ts-chip { display: inline-flex; gap: var(--ccm-space-1); padding: 2px var(--ccm-space-3); border: 1px dashed var(--ccm-line-strong); border-radius: var(--ccm-radius-pill); font-size: var(--ccm-text-xs); color: var(--ccm-text-muted); text-decoration: none; }
+    .ts-chip.is-set { border: 1px solid var(--ccm-turquoise); background: var(--ccm-turquoise-l3); color: var(--ccm-turquoise-d2); }
+    .ts-chip b { font-weight: 700; }
+
+    /* One part */
+    .ts-part { margin-top: var(--ccm-space-11); scroll-margin-top: 96px; }
+    .ts-part__num { margin: 0 0 var(--ccm-space-1); font-size: var(--ccm-text-xs); font-weight: 600; letter-spacing: var(--ccm-tracking-caps); text-transform: uppercase; color: var(--ccm-link); }
+    .ts-part__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ccm-space-2) var(--ccm-space-4); }
+    .ts-part__title { margin: 0; font: 700 var(--ccm-text-h2)/var(--ccm-leading-snug) var(--ccm-font-display); color: var(--ccm-text); }
+    .ts-part__what { max-width: 75ch; margin: var(--ccm-space-2) 0 var(--ccm-space-5); color: var(--ccm-text-muted); }
+
+    /* Coverage badge: how many content pages use this part */
+    .ts-cover { display: inline-flex; align-items: baseline; gap: var(--ccm-space-2); padding: var(--ccm-space-1) var(--ccm-space-3); border-radius: var(--ccm-radius-pill); font-size: var(--ccm-text-sm); font-weight: 700; }
+    .ts-cover small { font-size: var(--ccm-text-xs); font-weight: 400; }
+    .ts-cover--xh { background: var(--ccm-turquoise); color: var(--ccm-white); }
+    .ts-cover--h  { background: var(--ccm-turquoise-l2); color: var(--ccm-turquoise-d3); }
+    .ts-cover--m  { background: var(--ccm-beige); color: var(--ccm-turquoise-d3); }
+    .ts-cover--l  { background: var(--ccm-gray-l3); color: var(--ccm-gray-d3); }
+    .ts-cover--xl { background: var(--ccm-white); color: var(--ccm-gray-d2); box-shadow: inset 0 0 0 1px var(--ccm-line-strong); }
+
+    /* Option cards */
+    /* One option per row: what it is and the button on the left, the example on the
+       right at the real width of the CCM content column (up to 820px). */
+    .ts-opts { display: grid; gap: var(--ccm-space-5); }
+    .ts-opt { display: grid; grid-template-columns: 1fr; border: 2px solid transparent; border-radius: var(--ccm-radius-lg); background: var(--ccm-surface); box-shadow: 0 0 0 1px var(--ccm-line); transition: border-color var(--ccm-duration-fast) var(--ccm-ease), box-shadow var(--ccm-duration-fast) var(--ccm-ease); }
+    .ts-opt.is-chosen { border-color: var(--ccm-turquoise); box-shadow: var(--ccm-shadow-md); }
+    .ts-opt__head { padding: var(--ccm-space-5) var(--ccm-space-6) var(--ccm-space-4); border-bottom: 1px solid var(--ccm-line); }
+    .ts-opt__n { display: flex; align-items: center; gap: var(--ccm-space-2); margin: 0; font-size: var(--ccm-text-xs); font-weight: 600; letter-spacing: var(--ccm-tracking-caps); text-transform: uppercase; color: var(--ccm-text-muted); }
+    .ts-wow { padding: 1px var(--ccm-space-2); border-radius: var(--ccm-radius-pill); background: linear-gradient(90deg, var(--ccm-accent), var(--ccm-turquoise)); color: var(--ccm-white); letter-spacing: .08em; }
+    .ts-opt__title { margin: var(--ccm-space-1) 0 0; font: 700 var(--ccm-text-h4)/var(--ccm-leading-snug) var(--ccm-font-display); color: var(--ccm-text); }
+    .ts-opt__desc { margin: var(--ccm-space-1) 0 0; font-size: var(--ccm-text-sm); color: var(--ccm-text-muted); }
+    .ts-opt__demo { padding: var(--ccm-space-6); }
+    .ts-opt__demo .ccm-section { max-width: 820px; margin: 0; }
+    .ts-opt__foot { padding: 0 var(--ccm-space-6) var(--ccm-space-5); }
+    @media (min-width: 1100px) {
+      .ts-opt { grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      .ts-opt__head { grid-column: 1; grid-row: 1; border-bottom: 0; }
+      .ts-opt__foot { grid-column: 1; grid-row: 2; align-self: end; }
+      .ts-opt__demo { grid-column: 2; grid-row: 1 / span 2; border-left: 1px solid var(--ccm-line); }
+    }
+    .ts-pick[aria-pressed="true"] { background: var(--ccm-surface-strong); color: var(--ccm-white); }
+    .ts-pick[aria-pressed="true"]::before { content: "✓"; }
+
+    .ts-note { display: grid; gap: var(--ccm-space-1); max-width: 760px; margin-top: var(--ccm-space-4); font-size: var(--ccm-text-sm); color: var(--ccm-text-muted); }
+    .ts-note textarea, .ts-end input, .ts-end textarea { width: 100%; box-sizing: border-box; padding: var(--ccm-space-2) var(--ccm-space-3); border: 1px solid var(--ccm-line-strong); border-radius: var(--ccm-radius-sm); font: inherit; color: var(--ccm-text); background: var(--ccm-white); }
+    .ts-end { display: grid; gap: var(--ccm-space-3); max-width: 760px; margin-top: var(--ccm-space-11); padding: var(--ccm-space-6); border-radius: var(--ccm-radius-lg); background: var(--ccm-surface); }
+    .ts-end h2 { margin: 0; font: 700 var(--ccm-text-h3)/1.25 var(--ccm-font-display); }
+    .ts-end p { margin: 0; color: var(--ccm-text-muted); font-size: var(--ccm-text-sm); }
+    .ts-end label { display: grid; gap: var(--ccm-space-1); font-size: var(--ccm-text-sm); font-weight: 600; }
+    .ts-status { font-size: var(--ccm-text-sm); color: var(--ccm-success); }
+  </style>
+</head>
+<body>
+  <div class="ccm-scope">
+    <header class="ccm-page-head">
+      <div class="ccm-container">
+        <nav aria-label="Breadcrumb">
+          <ol class="ccm-page-head__crumbs">
+            <li>CCM website</li>
+            <li>33 text pages (IT services, featured pages, Dean's List)</li>
+            <li aria-current="page">Parts, round 1</li>
+          </ol>
+        </nav>
+        <h1 class="ccm-page-head__title">Text Page: Choose the Parts</h1>
+      </div>
+    </header>
+
+    <main class="ts">
+      <p class="ts-lead">Text pages stay minimal and follow the branding. Instead of designing whole pages, each <strong>part</strong> a text page is made of gets 3 or 4 options, all showing the same real CCM text. One option per part may be a <strong>WOW</strong> option. Choose one option per part; the <a href="sample.html">sample page</a> then shows all your choices together, inside the real CCM page.</p>
+
+      <ol class="ts-how">
+        <li><strong>Choose</strong> one option in each part below. Your choices stay saved in this browser.</li>
+        <li><strong>Open the sample page</strong> (button in the bar) to see all your choices together on one real-looking page. You can switch options there too.</li>
+        <li><strong>Copy my choices</strong> at the bottom (or in the bar) and send them to Claude, with comments if you like.</li>
+      </ol>
+
+      <p class="ts-legend" id="legend"></p>
+
+      <nav class="ts-bar" aria-label="Your choices">
+        <span class="ts-bar__label">Your choices:</span>
+        <ul class="ts-chips" id="chips"></ul>
+        <a class="ccm-btn ccm-btn--primary ccm-btn--sm" id="to-sample" href="sample.html">Open the sample page</a>
+        <button type="button" class="ccm-btn ccm-btn--outline ccm-btn--sm" data-copy>Copy my choices</button>
+      </nav>
+
+      <!-- Each part: its real CCM text, written once. The script makes one card
+           per option, with the same text and the option's class. -->
+      <section class="ts-part" data-part="head">
+        <template>
+          <h2>Connect from Inside KFUPM</h2>
+          <p>You can run command-line sessions on the CCM Unix machines from your PC with SSH. You get the same home directory and programs on every machine. <a href="https://ccm.kfupm.edu.sa/it-services/remote-login-and-vpn">More about remote login</a>.</p>
+          <h3>What You Need</h3>
+          <p>An SSH client such as PuTTY, your CCM Unix account, and the machine's name, for example <code>remote1.ccse.kfupm.edu.sa</code>.</p>
+          <h2>Connect from Outside KFUPM</h2>
+          <p>Connect through the KFUPM VPN first, then follow the same steps.</p>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="list">
+        <template>
+          <p>The LiteShow 3 adapter lets you present on any projector or screen without cables:</p>
+          <ul>
+            <li>No cables, so presentations start sooner</li>
+            <li>Smooth video playback</li>
+            <li>Guests connect with the LiteShow USB drive</li>
+            <li>Works with Windows, Mac, iOS and Android</li>
+          </ul>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="steps">
+        <template>
+          <ol class="ccm-steps">
+            <li><strong>Download PuTTY</strong><p>PuTTY is the most popular SSH client. <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">Download PuTTY</a> and open it.</p></li>
+            <li><strong>Enter the Machine Name</strong><p>In Host Name, type the machine's name, for example <code>remote1.ccse.kfupm.edu.sa</code>. Choose SSH and click Open.</p></li>
+            <li><strong>Log In</strong><p>Enter your CCM Unix username and password. You then see the command prompt.</p></li>
+          </ol>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="shot">
+        <template>
+          <figure class="ccm-shot">
+            <img src="https://ccm.kfupm.edu.sa/images/default-source/ccm---it-services/remote_login_-_vpn_ssh_1.png?sfvrsn=325039c2_1" width="454" height="438" alt="The PuTTY window, with the Host Name field and the SSH option">
+            <figcaption>PuTTY: type the machine's name in Host Name, choose SSH, then click Open.</figcaption>
+          </figure>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="note">
+        <template>
+          <div class="ccm-note"><p><strong>Note:</strong> From outside KFUPM, connect through the KFUPM VPN first, then use SSH as usual.</p></div>
+          <div class="ccm-note ccm-note--warn"><p><strong>Important:</strong> After you send a print job, sign in at the printer to release it.</p></div>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="table">
+        <template>
+          <div class="ccm-table">
+            <table>
+              <thead><tr><th scope="col">Lab</th><th scope="col">Location</th><th scope="col">Purpose</th><th scope="col">Seats</th></tr></thead>
+              <tbody>
+                <tr><td>Database and Data Warehousing Lab</td><td>22-334</td><td>Teaching and general purpose</td><td>28</td></tr>
+                <tr><td>Senior Projects Lab</td><td>22-343</td><td>General purpose and research</td><td>18</td></tr>
+                <tr><td>General Purpose PC Lab</td><td>23-070</td><td>Teaching and general purpose</td><td>31</td></tr>
+                <tr><td>Software Engineering Graduate Lab</td><td>22-228</td><td>Software engineering</td><td>10</td></tr>
+                <tr><td>Competition Lab</td><td>22-222</td><td>Competitions</td><td>7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="files">
+        <template>
+          <ul class="ccm-files">
+            <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/liteshow3-manual.pdf?sfvrsn=8a9c040e_1"><span class="ccm-files__name">LiteShow 3 Manual</span> <span class="ccm-files__type">PDF</span></a></li>
+            <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/liteshow3-software-guides.rar?sfvrsn=2e075489_1&amp;download=true"><span class="ccm-files__name">LiteShow 3 Software and Guides</span> <span class="ccm-files__type">RAR</span></a></li>
+            <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/smartscreen---userinstructions-a4-portrait-1c-v3.pdf?sfvrsn=2275527c_1"><span class="ccm-files__name">Smart Screen User Manual</span> <span class="ccm-files__type">PDF</span></a></li>
+            <li><a href="https://ccm.kfupm.edu.sa/docs/default-source/default-document-library/interact_for_windows_v7-5-611dc44b2e0-9646-4923-a42c-416e56a524bd.rar?sfvrsn=8a2cd410_1&amp;download=true"><span class="ccm-files__name">Interact for Windows 7.5</span> <span class="ccm-files__type">RAR</span></a></li>
+          </ul>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="faq">
+        <template>
+          <div class="ccm-faq">
+            <details open><summary>Where can I get basic and academic software?</summary><div><p>From the CCM software repository. <a href="https://ccm.kfupm.edu.sa/it-services/software">See Software</a>.</p></div></details>
+            <details><summary>Can graduate students get a virtual machine for research?</summary><div><p>Yes. Email CCM IT with your details, purpose and requirements. If the resources allow, you get a virtual machine.</p></div></details>
+            <details><summary>Is there printing for students and faculty in CCM?</summary><div><p>Yes, for both faculty and students of CCM. <a href="https://ccm.kfupm.edu.sa/it-services/printing">See Printing</a>.</p></div></details>
+            <details><summary>What is the monthly print quota?</summary><div><p>Undergraduate students: 50 pages a month. Graduate students: 100 pages a month.</p></div></details>
+          </div>
+        </template>
+      </section>
+
+      <section class="ts-part" data-part="help">
+        <template>
+          <aside class="ccm-help" aria-label="Help"><p><strong>Need help?</strong> CCM IT can help with accounts, printing, software and remote access.</p><a class="ccm-help__link" href="https://ccm.kfupm.edu.sa/it-services/contacts-for-services">Contacts for services</a></aside>
+        </template>
+      </section>
+
+      <section class="ts-end" aria-labelledby="end-h">
+        <h2 id="end-h">Send Your Choices</h2>
+        <p>Your choices and comments stay in this browser until you clear them. Copy them and paste them in your message to Claude.</p>
+        <label>Your name (optional)<input type="text" id="who" autocomplete="name"></label>
+        <label>Overall comment (optional)<textarea id="general" rows="3"></textarea></label>
+        <div class="ccm-actions">
+          <button type="button" class="ccm-btn ccm-btn--primary ccm-btn--sm" data-copy>Copy my choices</button>
+          <a class="ccm-btn ccm-btn--outline ccm-btn--sm" id="to-sample-2" href="sample.html">Open the sample page</a>
+          <button type="button" class="ccm-btn ccm-btn--outline ccm-btn--sm" id="clear">Clear my choices</button>
+          <span class="ts-status" id="status" role="status"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+(() => {
+  const { PARTS, load, save, fromHash, pick, hash, summary } = window.CCM_TX;
+  const COV = window.CCM_COVERAGE;
+  const LEVEL = { 'Extra high': 'xh', 'High': 'h', 'Mid': 'm', 'Low': 'l', 'Extra low': 'xl' };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let s = load();
+  const linked = fromHash();
+  if (Object.keys(linked).length) { s.picks = { ...s.picks, ...linked }; save(s); }
+
+  // Legend: what the coverage levels mean
+  if (COV) {
+    document.getElementById('legend').innerHTML = `<strong>How much each part matters:</strong> ${Object.keys(LEVEL).map((l) => `<span class="ts-cover ts-cover--${LEVEL[l]}">${l}</span>`).join(' ')}
+      <span>A rough count of the ${COV.pages} content pages on CCM, ICS, COE and MATH that use the part today (${COV.date}). Higher = the choice changes more pages.</span>`;
+  }
+
+  // Build each part: header, one card per option, comment box
+  PARTS.forEach((p, i) => {
+    const sec = document.querySelector(`.ts-part[data-part="${p.id}"]`);
+    const tpl = sec.querySelector('template');
+    const c = COV && COV.parts[p.cover];
+    sec.id = `part-${p.id}`;
+    sec.setAttribute('aria-labelledby', `part-${p.id}-h`);
+    sec.insertAdjacentHTML('beforeend', `
+      <header>
+        <p class="ts-part__num">Part ${i + 1} of ${PARTS.length}</p>
+        <div class="ts-part__row">
+          <h2 class="ts-part__title" id="part-${p.id}-h">${esc(p.name)}</h2>
+          ${c ? `<span class="ts-cover ts-cover--${LEVEL[c.level]}" title="Used on about ${c.pages} of ${COV.pages} content pages; on ${c.textPages} of ${COV.textPages} text pages">${c.level}<small>about ${c.share}% of content pages</small></span>` : ''}
+        </div>
+        <p class="ts-part__what">${esc(p.what)}</p>
+      </header>
+      <div class="ts-opts"></div>
+      <label class="ts-note"><span>Your comment on ${esc(p.name)} (optional)</span><textarea rows="2" data-note="${p.id}"></textarea></label>`);
+    const grid = sec.querySelector('.ts-opts');
+    p.options.forEach((o, k) => {
+      const n = k + 1;
+      const card = document.createElement('article');
+      card.className = 'ts-opt';
+      card.dataset.opt = n;
+      card.setAttribute('aria-label', `${p.name}, option ${n}: ${o.name}`);
+      card.innerHTML = `
+        <div class="ts-opt__head">
+          <p class="ts-opt__n">Option ${n}${o.wow ? ' <span class="ts-wow">WOW</span>' : ''}</p>
+          <h3 class="ts-opt__title">${esc(o.name)}</h3>
+          <p class="ts-opt__desc">${esc(o.desc)}</p>
+        </div>
+        <div class="ts-opt__demo"><div class="ccm-section"><div class="ccm-prose ccm-tx-${p.id}-${n}"></div></div></div>
+        <div class="ts-opt__foot"><button type="button" class="ccm-btn ccm-btn--outline ccm-btn--sm ts-pick" aria-pressed="false">Choose option ${n}</button></div>`;
+      card.querySelector('.ccm-prose').append(tpl.content.cloneNode(true));
+      grid.append(card);
+    });
+    grid.addEventListener('click', (e) => {
+      const b = e.target.closest('.ts-pick');
+      if (!b) return;
+      s.picks[p.id] = Number(b.closest('.ts-opt').dataset.opt);
+      save(s);
+      render();
+    });
+    const note = sec.querySelector('[data-note]');
+    note.value = s.notes[p.id] || '';
+    note.addEventListener('input', () => { s.notes[p.id] = note.value.trim(); save(s); });
+  });
+
+  // The bar, the cards' chosen state and the sample links
+  function render() {
+    document.getElementById('chips').innerHTML = PARTS.map((p) => `<li><a class="ts-chip${s.picks[p.id] ? ' is-set' : ''}" href="#part-${p.id}">${esc(p.name)} <b>${s.picks[p.id] || '–'}</b></a></li>`).join('');
+    for (const p of PARTS) {
+      document.querySelectorAll(`#part-${p.id} .ts-opt`).forEach((card) => {
+        const on = s.picks[p.id] === Number(card.dataset.opt);
+        card.classList.toggle('is-chosen', on);
+        const b = card.querySelector('.ts-pick');
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? ' Chosen' : `Choose option ${card.dataset.opt}`;
+      });
+    }
+    const href = `sample.html${hash(s)}`;
+    document.getElementById('to-sample').href = href;
+    document.getElementById('to-sample-2').href = href;
+  }
+  render();
+
+  // Name, overall comment, copy, clear
+  const who = document.getElementById('who');
+  const general = document.getElementById('general');
+  who.value = s.name || '';
+  general.value = s.general || '';
+  who.addEventListener('input', () => { s.name = who.value.trim(); save(s); });
+  general.addEventListener('input', () => { s.general = general.value.trim(); save(s); });
+  const status = document.getElementById('status');
+  async function copy() {
+    const text = summary(s);
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    status.textContent = 'Copied. Paste it in your message to Claude.';
+  }
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
+  document.getElementById('clear').addEventListener('click', () => {
+    s = { picks: {}, notes: {}, general: '', name: '' };
+    save(s);
+    document.querySelectorAll('[data-note]').forEach((t) => { t.value = ''; });
+    who.value = ''; general.value = '';
+    status.textContent = 'Cleared.';
+    render();
+  });
+})();
+</script>
+</body>
+</html>

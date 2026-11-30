@@ -1,0 +1,860 @@
+/* ==========================================================================
+   Person profile page: OPTIONS, round 2 (CCM/pages/person-profile)
+   --------------------------------------------------------------------------
+   One person's page, later a widget template over Content → People. It shows
+   what a profile SHOULD hold (owner, round 1): identity, contact, profile
+   links, research numbers, then one column of sections. Every part is a CMS
+   field and is left out when empty.
+   The markup is the same for every option; the option is one class on the
+   article:  ccm-person--side | --band | --brief | --stage (WOW).
+
+   <div class="ccm-section">
+     <article class="ccm-person ccm-person--side" aria-labelledby="…">
+       <header class="ccm-person__head">
+         <img class="ccm-person__photo" …>
+         <div class="ccm-person__id">
+           <p class="ccm-person__unit">Department of …</p>
+           <h2 class="ccm-person__name">…</h2>
+           <p class="ccm-person__role"><span>Dean, …</span><span>Associate Professor</span></p>
+         </div>
+         <ul class="ccm-contact ccm-person__contact">…email, phone, office</ul>
+         <ul class="ccm-person__links">…ORCID, Pure, Scopus, Google Scholar, website</ul>
+       </header>
+       <div class="ccm-person__stats">                    (research numbers)
+         <ul class="ccm-person__metrics"><li><b>240</b><span>Publications</span></li>…</ul>
+         <p class="ccm-person__source">Source: …, date</p>
+       </div>
+       <div class="ccm-person__body ccm-prose ccm-tx-…">  (the text page parts)
+         <nav class="ccm-jump ccm-person__nav">…</nav>    (option --band only)
+         <section class="ccm-person__sec" id="…"><h3>…</h3>…</section>
+         <p class="ccm-person__updated">Profile updated …</p>
+       </div>
+     </article>
+   </div>
+   When the owner chooses, keep that option's rules and the shared ones, and
+   delete the others.
+   ========================================================================== */
+
+/* PREVIEW MARKER: invented sample data, shown in red so nobody mistakes it
+   for real (owner's request). Never used on a live page. */
+.ccm-scope .ccm-fake {
+  color: var(--ccm-error-strong);
+}
+
+/* ---- Shared: identity, contact and links -------------------------------- */
+.ccm-person {
+  color: var(--ccm-text);
+}
+.ccm-person__head > *,
+.ccm-person__id > * {
+  margin: 0;
+}
+.ccm-person__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: var(--ccm-beige-l2);
+}
+.ccm-person__unit {
+  font-size: var(--ccm-text-xs);
+  font-weight: var(--ccm-weight-semibold);
+  letter-spacing: var(--ccm-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ccm-link);
+}
+.ccm-person__name {
+  margin: var(--ccm-space-1) 0 0;
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-h2);
+  font-weight: var(--ccm-weight-bold);
+  line-height: var(--ccm-leading-tight);
+  color: var(--ccm-text);
+}
+.ccm-person__role {
+  margin-top: var(--ccm-space-2);
+  font-size: var(--ccm-text-body);
+  line-height: 1.5;
+  color: var(--ccm-text-muted);
+}
+.ccm-person__role > span {
+  display: block;
+}
+.ccm-person__role > span:first-child {
+  font-weight: var(--ccm-weight-semibold);
+  color: var(--ccm-text);
+}
+.ccm-person__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccm-space-2);
+  padding: 0;
+  list-style: none;
+}
+.ccm-person__links a,
+.ccm-person__links a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ccm-space-2);
+  min-height: 36px;
+  padding: var(--ccm-space-1) var(--ccm-space-4);
+  border: var(--ccm-border-control) solid var(--ccm-turquoise-l2);
+  border-radius: var(--ccm-radius-pill);
+  font-size: var(--ccm-text-sm);
+  font-weight: var(--ccm-weight-semibold);
+  color: var(--ccm-link);
+  text-decoration: none;
+  transition: border-color var(--ccm-duration-fast) var(--ccm-ease),
+              background-color var(--ccm-duration-fast) var(--ccm-ease);
+}
+.ccm-person__links a::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--ccm-i-external) center / contain no-repeat;
+          mask: var(--ccm-i-external) center / contain no-repeat;
+}
+.ccm-person__links a:hover,
+.ccm-person__links a:focus-visible {
+  border-color: var(--ccm-turquoise);
+  background: var(--ccm-turquoise-l3);
+}
+
+/* ---- Shared: research numbers, light and equal ----------------------------
+   Equal columns, each number centred in its own column, so the row is
+   balanced whatever the numbers are (round 3: "nice but not balanced").
+   Phones: two by two. Wider: one row, thin lines between the columns. */
+.ccm-person__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ccm-space-5) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ccm-person__metrics > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  padding-inline: var(--ccm-space-3);
+  text-align: center;
+}
+@container (min-width: 540px) {
+  .ccm-person__metrics {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .ccm-person__metrics > li + li {
+    border-left: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+  }
+}
+.ccm-person__metrics b {
+  font-family: var(--ccm-font-display);
+  font-size: var(--ccm-text-h2);
+  font-weight: var(--ccm-weight-bold);
+  line-height: 1.1;
+  color: var(--ccm-turquoise);
+}
+.ccm-person__metrics span {
+  font-size: var(--ccm-text-sm);
+  color: var(--ccm-text-muted);
+}
+.ccm-person__source {
+  margin: var(--ccm-space-4) 0 0;
+  font-size: var(--ccm-text-xs);
+  text-align: center;
+  color: var(--ccm-text-muted);
+}
+
+/* Parts only some options use */
+.ccm-person__nav {
+  display: none;
+}
+
+/* ---- Shared: the sections (the text page look, applied to a profile) --- */
+.ccm-person__body > .ccm-person__sec + .ccm-person__sec {
+  margin-top: var(--ccm-space-9);
+}
+.ccm-person__sec > * {
+  margin-block: 0;
+}
+.ccm-person__sec > * + * {
+  margin-top: var(--ccm-space-4);
+}
+.ccm-person__sec > :is(p, ul, ol) {
+  max-width: var(--ccm-measure);
+}
+/* section headings: the chosen text page heading (KFUPM Display + accent bar) */
+.ccm-prose .ccm-person__sec > h3 {
+  margin-top: 0;
+  font-size: var(--ccm-text-h3);
+}
+.ccm-person__sec > h3::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: var(--ccm-border-bar);
+  margin-top: var(--ccm-space-3);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-accent);
+}
+.ccm-prose .ccm-person__sec > h3 + * {
+  margin-top: var(--ccm-space-5);
+}
+
+/* Research interests: short labels */
+.ccm-prose .ccm-person__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccm-space-2);
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+.ccm-prose .ccm-person__tags > li {
+  margin: 0;
+  padding: var(--ccm-space-1) var(--ccm-space-3);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-beige-l2);
+  font-size: var(--ccm-text-sm);
+  line-height: 1.5;
+  color: var(--ccm-turquoise-d2);
+}
+
+/* Education: the chosen "circles and a line" steps, with the year in place
+   of the number */
+.ccm-person__edu.ccm-steps > li::before {
+  content: attr(value);
+}
+.ccm-tx-steps-2 .ccm-person__edu.ccm-steps > li {
+  padding-left: calc(var(--ccm-space-12) + var(--ccm-space-2));
+}
+.ccm-tx-steps-2 .ccm-person__edu.ccm-steps > li::before {
+  width: var(--ccm-space-12);
+  height: var(--ccm-space-8);
+  border-radius: var(--ccm-radius-pill);
+  font-size: var(--ccm-text-sm);
+}
+.ccm-tx-steps-2 .ccm-person__edu.ccm-steps > li:not(:last-child)::after {
+  left: calc(var(--ccm-space-12) / 2 - 1px);
+}
+.ccm-person__edu.ccm-steps > li > p {
+  color: var(--ccm-text-muted);
+}
+
+/* Publications: year, title (link) and where it appeared */
+.ccm-prose .ccm-pubs {
+  max-width: none;
+  padding: 0;
+  list-style: none;
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+.ccm-prose .ccm-pubs > li {
+  display: grid;
+  grid-template-columns: var(--ccm-space-10) minmax(0, 1fr);
+  gap: 2px var(--ccm-space-4);
+  margin: 0;
+  padding: var(--ccm-space-3) 0;
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+.ccm-pubs__year {
+  grid-row: span 2;
+  font-family: var(--ccm-font-display);
+  font-weight: var(--ccm-weight-bold);
+  line-height: 1.5;
+  color: var(--ccm-turquoise);
+}
+.ccm-prose .ccm-pubs a,
+.ccm-prose .ccm-pubs a:visited {
+  font-weight: var(--ccm-weight-semibold);
+  line-height: 1.45;
+  color: var(--ccm-text);
+  text-decoration: none;
+}
+.ccm-prose .ccm-pubs a:hover,
+.ccm-prose .ccm-pubs a:focus-visible {
+  color: var(--ccm-link);
+  text-decoration: underline;
+}
+.ccm-pubs__where {
+  font-size: var(--ccm-text-sm);
+  color: var(--ccm-text-muted);
+}
+
+/* "Profile updated …": shows readers (and editors) how fresh it is */
+.ccm-prose .ccm-person__updated {
+  margin-top: var(--ccm-space-9);
+  padding-top: var(--ccm-space-4);
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line);
+  font-size: var(--ccm-text-sm);
+  color: var(--ccm-text-muted);
+}
+
+/* the jump buttons are buttons, not text links */
+.ccm-prose .ccm-person__nav a,
+.ccm-prose .ccm-person__nav a:visited {
+  text-decoration: none;
+}
+.ccm-prose .ccm-person__nav ul {
+  padding-left: 0; /* text lists are indented; the button row starts on the column edge */
+}
+.ccm-prose .ccm-person__nav li + li {
+  margin-top: 0; /* text lists space their items; buttons in a row must not */
+}
+
+/* ==========================================================================
+   Option 1, Side card: the person in a card on the left that stays in view
+   (photo, department, name, position; then email, phone, office; then the
+   profile links). The numbers and the sections on the right.
+   ========================================================================== */
+.ccm-person--side .ccm-person__head {
+  display: grid;
+  gap: var(--ccm-space-4);
+  padding: var(--ccm-space-5);
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+}
+.ccm-person--side .ccm-person__photo {
+  border-radius: var(--ccm-radius-md);
+}
+.ccm-person--side .ccm-person__name {
+  font-size: var(--ccm-text-h3);
+}
+.ccm-person--side .ccm-person__contact,
+.ccm-person--side .ccm-person__links {
+  padding-top: var(--ccm-space-4);
+  border-top: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+.ccm-person--side .ccm-person__stats {
+  margin-top: var(--ccm-space-7);
+  padding-bottom: var(--ccm-space-6);
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+.ccm-person--side .ccm-person__body {
+  margin-top: var(--ccm-space-8);
+}
+@container (min-width: 720px) {
+  .ccm-person--side {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    grid-template-areas: "head stats" "head body";
+    grid-template-rows: auto 1fr;
+    gap: 0 var(--ccm-space-9);
+    align-items: start;
+  }
+  .ccm-person--side .ccm-person__head {
+    grid-area: head;
+    position: sticky;
+    top: var(--ccm-space-6);
+  }
+  .ccm-person--side .ccm-person__stats {
+    grid-area: stats;
+    margin-top: 0;
+  }
+  .ccm-person--side .ccm-person__body {
+    grid-area: body;
+  }
+}
+
+/* ---- Option 1, round 3: three looks for the research numbers (owner: "good
+   but not catchy"). One class on .ccm-person__stats; the preview picker
+   switches them. All three keep the equal, centred columns. When one is
+   chosen, keep it and delete the other two. ---- */
+
+/* Look 1, Icons: an official KFUPM icon in a soft circle above each number
+   (the li's ccm-c-* class picks it), still light, no boxes */
+.ccm-look-icons .ccm-person__metrics > li {
+  position: relative;
+  padding-top: calc(var(--ccm-space-10) + var(--ccm-space-3));
+}
+.ccm-look-icons .ccm-person__metrics > li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--ccm-space-10) / 2);
+  width: var(--ccm-space-10);
+  height: var(--ccm-space-10);
+  border-radius: var(--ccm-radius-round);
+  background: var(--ccm-beige-l2);
+}
+.ccm-look-icons .ccm-person__metrics > li::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--ccm-space-10) / 2 - 14px);
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 28px;
+  background-color: var(--ccm-turquoise);
+  -webkit-mask: var(--ccm-icon) center / contain no-repeat;
+          mask: var(--ccm-icon) center / contain no-repeat;
+}
+.ccm-look-icons .ccm-person__metrics b {
+  font-size: var(--ccm-text-h1);
+}
+
+/* Look 2, Tiles: equal soft tiles with a college-colour line on top, like the
+   research mosaic */
+.ccm-look-tiles .ccm-person__metrics {
+  column-gap: var(--ccm-space-3);
+}
+.ccm-look-tiles .ccm-person__metrics > li,
+.ccm-look-tiles .ccm-person__metrics > li + li {
+  gap: var(--ccm-space-1);
+  padding: var(--ccm-space-5) var(--ccm-space-3) var(--ccm-space-4);
+  border-left: 0;
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface-soft);
+  box-shadow: inset 0 var(--ccm-border-bar) 0 var(--ccm-accent);
+}
+.ccm-look-tiles .ccm-person__metrics b {
+  font-size: var(--ccm-text-h1);
+  font-weight: var(--ccm-weight-black);
+}
+.ccm-person--side .ccm-look-tiles {
+  border-bottom: 0;
+}
+
+/* Look 3, Card: the Spotlight numbers (round 2's "great" top): large, on a
+   white card with a soft shadow, rising in one after the other */
+.ccm-person--side .ccm-look-card {
+  padding: var(--ccm-space-6) var(--ccm-space-5);
+  border: var(--ccm-border-hairline) solid var(--ccm-line);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+  box-shadow: var(--ccm-shadow-md);
+}
+.ccm-look-card .ccm-person__metrics > li {
+  animation: ccm-person-rise var(--ccm-duration-enter) var(--ccm-ease-out) both;
+}
+.ccm-look-card .ccm-person__metrics > li:nth-child(2) { animation-delay: calc(var(--ccm-stagger) * 2); }
+.ccm-look-card .ccm-person__metrics > li:nth-child(3) { animation-delay: calc(var(--ccm-stagger) * 4); }
+.ccm-look-card .ccm-person__metrics > li:nth-child(4) { animation-delay: calc(var(--ccm-stagger) * 6); }
+.ccm-look-card .ccm-person__metrics b {
+  font-size: var(--ccm-text-display);
+  font-weight: var(--ccm-weight-black);
+}
+
+/* ---- Options 2, 3 and 4, round 3: balance (owner: things "start at the far
+   left and end at the far right", so the page felt unbalanced). The sections
+   now sit in one centred column, and every part in it is the same width, so
+   the page has the same margin on both sides. ---- */
+.ccm-person:is(.ccm-person--band, .ccm-person--stage) .ccm-person__body,
+.ccm-person--band .ccm-person__stats,
+.ccm-person--brief {
+  max-width: 840px;
+  margin-inline: auto;
+}
+.ccm-person:is(.ccm-person--band, .ccm-person--brief, .ccm-person--stage) .ccm-person__sec > :is(p, ul, ol) {
+  max-width: none;
+}
+.ccm-prose .ccm-person__updated {
+  max-width: none;
+}
+/* the band and the stage stay full width, but their content starts on the
+   same left edge as the column below */
+@container (min-width: 900px) {
+  .ccm-person.ccm-person--band .ccm-person__head {
+    padding-left: calc((100% - 840px) / 2);
+  }
+  .ccm-person.ccm-person--stage .ccm-person__head {
+    padding-left: calc((100% - 840px) / 2);
+  }
+}
+
+/* ==========================================================================
+   Option 2, Header band: a short beige band with a round photo, the name,
+   position, contact and links; the white FAST Matrix (pattern "Four", an
+   allowed colour on Beige) fills the band's right side. Then the numbers,
+   buttons that jump to each section, and the sections.
+   ========================================================================== */
+.ccm-person--band .ccm-person__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--ccm-space-3) var(--ccm-space-6);
+  align-items: center;
+  padding: var(--ccm-space-6) var(--ccm-space-7);
+  border-radius: var(--ccm-radius-xl);
+  background:
+    url("../graphics/fast-matrix-four-white.svg") right -24px center / auto 160% no-repeat,
+    var(--ccm-surface-soft);
+}
+.ccm-person--band .ccm-person__photo {
+  grid-row: span 3;
+  width: 136px;
+  border: var(--ccm-border-band) solid var(--ccm-surface);
+  border-radius: var(--ccm-radius-round);
+  box-shadow: var(--ccm-shadow-sm);
+}
+.ccm-person--band .ccm-person__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccm-space-2) var(--ccm-space-6);
+}
+.ccm-person--band .ccm-person__stats {
+  margin-top: var(--ccm-space-7);
+}
+.ccm-person--band .ccm-person__nav {
+  display: block;
+}
+.ccm-person--band .ccm-person__body {
+  margin-top: var(--ccm-space-6);
+}
+.ccm-person--band .ccm-person__nav + .ccm-person__sec {
+  margin-top: var(--ccm-space-8);
+}
+@container (min-width: 720px) {
+  /* keep the text clear of the pattern */
+  .ccm-person--band .ccm-person__head {
+    padding-right: calc(var(--ccm-space-12) * 2.5);
+  }
+}
+@container (max-width: 539.98px) {
+  .ccm-person--band .ccm-person__head {
+    grid-template-columns: 1fr;
+    padding: var(--ccm-space-5);
+    background: var(--ccm-surface-soft);
+  }
+  .ccm-person--band .ccm-person__photo {
+    grid-row: auto;
+    width: 112px;
+  }
+}
+
+/* ==========================================================================
+   Option 3, At a glance: a compact header, the numbers in a light row
+   right under it, then the sections in one column
+   ========================================================================== */
+.ccm-person--brief .ccm-person__head {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--ccm-space-3) var(--ccm-space-6);
+  align-items: center;
+  padding-bottom: var(--ccm-space-6);
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+}
+.ccm-person--brief .ccm-person__photo {
+  grid-row: span 3;
+  border-radius: var(--ccm-radius-lg);
+}
+.ccm-person--brief .ccm-person__name {
+  font-size: var(--ccm-text-h1);
+}
+.ccm-person--brief .ccm-person__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccm-space-1) var(--ccm-space-5);
+}
+.ccm-person--brief .ccm-person__stats {
+  margin-top: var(--ccm-space-6);
+  padding-bottom: var(--ccm-space-6);
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line);
+}
+.ccm-person--brief .ccm-person__body {
+  margin-top: var(--ccm-space-9);
+}
+@container (max-width: 539.98px) {
+  .ccm-person--brief .ccm-person__head {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .ccm-person--brief .ccm-person__photo {
+    grid-row: span 2;
+  }
+}
+
+/* ==========================================================================
+   Option 4 (WOW), Spotlight: the person on a soft colour stage, everything
+   aligned to one left edge; the portrait's turquoise-to-gold frame draws
+   itself when the page opens, and the research numbers sit large on a white
+   card that overlaps the stage and rises in one after the other. 
+   ========================================================================== */
+@property --ccm-person-ring {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+.ccm-person--stage .ccm-person__head {
+  display: grid;
+  gap: var(--ccm-space-3);
+  padding: var(--ccm-space-8) var(--ccm-space-7) calc(var(--ccm-space-12) + var(--ccm-space-6));
+  border-radius: var(--ccm-radius-xl);
+  background:
+    radial-gradient(70% 90% at 100% 0%, var(--ccm-surface), transparent 70%),
+    linear-gradient(135deg, var(--ccm-beige-l3), var(--ccm-turquoise-l3));
+}
+.ccm-person--stage .ccm-person__photo {
+  width: 208px;
+  padding: calc(var(--ccm-space-1) + 2px); /* the frame's thickness */
+  border-radius: var(--ccm-radius-xl);
+  background: conic-gradient(from 200deg, var(--ccm-turquoise), var(--ccm-accent) var(--ccm-person-ring), var(--ccm-beige-l1) 0);
+  box-shadow: var(--ccm-shadow-lg);
+  animation: ccm-person-ring calc(var(--ccm-duration-enter) * 3) var(--ccm-ease-out) both;
+}
+.ccm-person--stage .ccm-person__name {
+  font-size: var(--ccm-text-display);
+  font-weight: var(--ccm-weight-black);
+}
+.ccm-person--stage .ccm-person__role {
+  font-size: var(--ccm-text-lead);
+}
+.ccm-person--stage .ccm-person__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccm-space-2);
+  margin-top: var(--ccm-space-2);
+}
+.ccm-person--stage .ccm-person__contact > li {
+  align-items: center;
+  padding: var(--ccm-space-2) var(--ccm-space-4);
+  border-radius: var(--ccm-radius-pill);
+  background: var(--ccm-surface);
+  box-shadow: var(--ccm-shadow-sm);
+  color: var(--ccm-text);
+}
+.ccm-person--stage .ccm-person__contact li::before {
+  margin-top: 0;
+}
+.ccm-person--stage .ccm-person__links a {
+  background: var(--ccm-surface);
+}
+@container (min-width: 720px) {
+  .ccm-person--stage .ccm-person__head {
+    grid-template-columns: 208px minmax(0, 1fr);
+    column-gap: var(--ccm-space-8);
+    align-items: center;
+  }
+  .ccm-person--stage .ccm-person__photo {
+    grid-row: span 3;
+    align-self: start;
+  }
+}
+/* the numbers card, overlapping the stage, centred over the sections' column */
+.ccm-person--stage .ccm-person__stats {
+  position: relative;
+  z-index: 1;
+  max-width: 840px;
+  margin: calc(var(--ccm-space-12) * -1) auto 0;
+  padding: var(--ccm-space-6) var(--ccm-space-5);
+  border-radius: var(--ccm-radius-lg);
+  background: var(--ccm-surface);
+  box-shadow: var(--ccm-shadow-md);
+}
+.ccm-person--stage .ccm-person__metrics > li {
+  animation: ccm-person-rise var(--ccm-duration-enter) var(--ccm-ease-out) both;
+}
+.ccm-person--stage .ccm-person__metrics > li:nth-child(2) { animation-delay: calc(var(--ccm-stagger) * 2); }
+.ccm-person--stage .ccm-person__metrics > li:nth-child(3) { animation-delay: calc(var(--ccm-stagger) * 4); }
+.ccm-person--stage .ccm-person__metrics > li:nth-child(4) { animation-delay: calc(var(--ccm-stagger) * 6); }
+.ccm-person--stage .ccm-person__metrics b {
+  font-size: var(--ccm-text-display);
+  font-weight: var(--ccm-weight-black);
+}
+.ccm-person--stage .ccm-person__body {
+  margin-top: var(--ccm-space-9);
+}
+@keyframes ccm-person-ring {
+  from { --ccm-person-ring: 0deg; }
+}
+@keyframes ccm-person-rise {
+  from { opacity: 0; transform: translateY(var(--ccm-space-4)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Options 2, 3 and 4, round 4: three layouts for the body (owner: the
+   centred column leaves "lots of white space" at the sides). One class on
+   the article; the preview picker switches them. When one is chosen, keep
+   it and delete the other two.
+     ccm-look-column    A: the centred column of round 3 (the rules above)
+     ccm-look-headings  B: side headings: each section is a row, its heading
+                           in a narrow left column, its content beside it,
+                           so the page uses the full width
+     ccm-look-bands     C: soft bands: the content stays in the centred
+                           column, every other section gets a full-width
+                           light beige band, so the sides no longer read as
+                           empty
+   ========================================================================== */
+.ccm-person.ccm-look-column {
+  --ccm-person-layout: column; /* marks the choice; the rules are above */
+}
+
+/* ---- B, side headings ---------------------------------------------------- */
+.ccm-person.ccm-look-headings,
+.ccm-person.ccm-look-headings .ccm-person__body,
+.ccm-person.ccm-look-headings .ccm-person__stats {
+  max-width: none;
+}
+/* band and stage: the page content starts where the band's content starts */
+@container (min-width: 720px) {
+  .ccm-person.ccm-look-headings:is(.ccm-person--band, .ccm-person--stage) .ccm-person__body,
+  .ccm-person.ccm-look-headings.ccm-person--band .ccm-person__stats {
+    padding-inline: var(--ccm-space-7);
+  }
+  .ccm-person.ccm-look-headings.ccm-person--stage .ccm-person__stats {
+    margin-inline: var(--ccm-space-7);
+  }
+}
+@container (min-width: 900px) {
+  .ccm-person.ccm-look-headings.ccm-person--band .ccm-person__head,
+  .ccm-person.ccm-look-headings.ccm-person--stage .ccm-person__head {
+    padding-left: var(--ccm-space-7);
+  }
+}
+@container (min-width: 860px) {
+  .ccm-person.ccm-look-headings .ccm-person__sec {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    column-gap: var(--ccm-space-9);
+    align-items: start;
+  }
+  .ccm-person.ccm-look-headings .ccm-person__body > .ccm-person__sec + .ccm-person__sec {
+    margin-top: var(--ccm-space-8);
+    padding-top: var(--ccm-space-8);
+    border-top: var(--ccm-border-hairline) solid var(--ccm-line);
+  }
+  .ccm-prose .ccm-look-headings .ccm-person__sec > h3 {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    position: sticky;
+    top: var(--ccm-space-6);
+  }
+  .ccm-person.ccm-look-headings .ccm-person__sec > :not(h3) {
+    grid-column: 2;
+  }
+  .ccm-prose .ccm-look-headings .ccm-person__sec > h3 + * {
+    margin-top: 0;
+  }
+  .ccm-person.ccm-look-headings .ccm-person__nav {
+    margin-left: calc(232px + var(--ccm-space-9));
+  }
+}
+
+/* ---- C, soft bands -------------------------------------------------------- */
+.ccm-person.ccm-look-bands,
+.ccm-person.ccm-look-bands .ccm-person__body {
+  max-width: none;
+}
+/* option 3: the header and numbers stay in the centred column */
+.ccm-person--brief.ccm-look-bands > :not(.ccm-person__body),
+.ccm-person.ccm-look-bands .ccm-person__nav,
+.ccm-person.ccm-look-bands .ccm-person__updated {
+  max-width: 840px;
+  margin-inline: auto;
+}
+.ccm-person.ccm-look-bands .ccm-person__body > .ccm-person__sec,
+.ccm-person.ccm-look-bands .ccm-person__body > .ccm-person__sec + .ccm-person__sec {
+  margin-top: 0;
+  padding: var(--ccm-space-8) var(--ccm-space-5);
+  border-radius: var(--ccm-radius-lg);
+}
+.ccm-person.ccm-look-bands .ccm-person__body > .ccm-person__sec:nth-of-type(even) {
+  background: var(--ccm-beige-l3);
+}
+.ccm-person.ccm-look-bands .ccm-person__nav + .ccm-person__sec {
+  margin-top: var(--ccm-space-4);
+}
+@container (min-width: 900px) {
+  .ccm-person.ccm-look-bands .ccm-person__body > .ccm-person__sec,
+  .ccm-person.ccm-look-bands .ccm-person__body > .ccm-person__sec + .ccm-person__sec {
+    padding-inline: calc((100% - 840px) / 2);
+  }
+}
+/* on a beige band, the beige labels turn white so they stay visible */
+.ccm-look-bands .ccm-prose .ccm-person__sec:nth-of-type(even) .ccm-person__tags > li {
+  background: var(--ccm-surface);
+}
+/* option 3, side headings: the header uses the same two columns as the
+   sections, so the name lines up with the section content */
+@container (min-width: 860px) {
+  .ccm-person.ccm-look-headings.ccm-person--brief .ccm-person__head {
+    grid-template-columns: 232px minmax(0, 1fr);
+    column-gap: var(--ccm-space-9);
+  }
+  .ccm-person.ccm-look-headings.ccm-person--brief .ccm-person__photo {
+    width: 128px;
+  }
+}
+
+/* ==========================================================================
+   Round 5
+   ========================================================================== */
+/* Option 3: the standard people photo of the design system (as in the people
+   cards, the leader banner and the profile pop-up): round, with a thin
+   college-colour ring */
+.ccm-person.ccm-person--brief .ccm-person__photo {
+  width: 120px;
+  border: var(--ccm-border-ring) solid var(--ccm-accent);
+  border-radius: var(--ccm-radius-round);
+}
+@container (max-width: 539.98px) {
+  .ccm-person.ccm-person--brief .ccm-person__photo {
+    width: 88px;
+  }
+}
+
+/* Option 2: the section buttons in two versions (owner: the pill bar
+   "looks off"). One class on the nav; the preview picker switches them. */
+/* Without: no section buttons; the side headings guide the reader */
+.ccm-person .ccm-person__nav.ccm-look-nav-none {
+  display: none;
+}
+/* Enhanced: a quiet tab strip across the full width, labelled "On this
+   page", that stays at the top while the reader scrolls; the section under
+   the pointer is underlined in the college colour */
+.ccm-person--band .ccm-person__nav.ccm-look-nav-tabs {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  margin: 0;
+  border-bottom: var(--ccm-border-hairline) solid var(--ccm-line-strong);
+  background: var(--ccm-surface);
+}
+.ccm-person .ccm-look-nav-tabs .ccm-jump__list {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+}
+.ccm-person .ccm-look-nav-tabs .ccm-jump__list::before {
+  content: "On this page";
+  flex: none;
+  padding-right: var(--ccm-space-5);
+  font-size: var(--ccm-text-xs);
+  font-weight: var(--ccm-weight-semibold);
+  letter-spacing: var(--ccm-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ccm-text-muted);
+}
+.ccm-prose .ccm-look-nav-tabs .ccm-jump__link,
+.ccm-prose .ccm-look-nav-tabs .ccm-jump__link:visited {
+  flex: none;
+  padding: 0 var(--ccm-space-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 calc(var(--ccm-border-ring) * -1) 0 transparent;
+  font-weight: var(--ccm-weight-semibold);
+  color: var(--ccm-text);
+  transition: color var(--ccm-duration-fast) var(--ccm-ease),
+              box-shadow var(--ccm-duration-fast) var(--ccm-ease);
+}
+.ccm-prose .ccm-look-nav-tabs .ccm-jump__link:hover,
+.ccm-prose .ccm-look-nav-tabs .ccm-jump__link:focus-visible {
+  background: none;
+  box-shadow: inset 0 calc(var(--ccm-border-ring) * -1) 0 var(--ccm-accent);
+  color: var(--ccm-link);
+}
+/* side headings: the strip starts on the page's left edge, not over the content column */
+@container (min-width: 860px) {
+  .ccm-person.ccm-look-headings .ccm-person__nav.ccm-look-nav-tabs {
+    margin-left: 0;
+  }
+}
+.ccm-person--band .ccm-look-nav-tabs + .ccm-person__sec {
+  margin-top: var(--ccm-space-8);
+}
